@@ -15,6 +15,8 @@ const base = z.object({
       repo: z.url().optional(),
       demo: z.url().optional(),
       externo: z.url().optional(),
+      /** Links a mais, como um segundo repositório. */
+      outros: z.array(z.object({ texto: z.string(), url: z.url() })).optional(),
     })
     .default({}),
   /** Só publica com `rascunho: false` escrito no arquivo. */
@@ -33,6 +35,8 @@ const projeto = base.extend({
   tipo: z.literal('projeto'),
   status: z.enum(['em-desenvolvimento', 'em-producao', 'pausado', 'concluido']),
   stack: z.array(z.string()).min(1),
+  /** Fixa o projeto no topo de Projetos, com card ampliado. Um por vez. */
+  vitrine: z.boolean().default(false),
 });
 
 const nota = base.extend({ tipo: z.literal('nota') });

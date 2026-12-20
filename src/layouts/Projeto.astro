@@ -1,0 +1,37 @@
+---
+import { textoDoStatus, type Projeto } from '../lib/repertorio';
+import Leitura from './Leitura.astro';
+
+interface Props {
+  projeto: Projeto;
+}
+
+const { projeto } = Astro.props;
+const { title, description, rascunho, date, status, stack, tags, links } = projeto.data;
+const mes = date.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const ficha = {
+  linhas: [
+    { termo: 'Início', detalhe: mes },
+    { termo: 'Situação', detalhe: textoDoStatus[status] },
+    { termo: 'Tecnologias', detalhe: stack.join(', ') },
+    { termo: 'Temas', detalhe: tags.join(', ') },
+  ],
+  acoes: [
+    { texto: 'Abrir demo', href: links.demo },
+    { texto: 'Ver repositório', href: links.repo },
+    { texto: 'Abrir link', href: links.externo },
+    ...(links.outros ?? []).map(({ texto, url }) => ({ texto, href: url })),
+  ],
+};
+---
+
+<Leitura
+  titulo={title}
+  descricao={description}
+  {rascunho}
+  {ficha}
+  navegacao="Projetos"
+  voltar={{ texto: 'Todos os projetos', href: '/projetos/' }}
+>
+  <slot />
+</Leitura>

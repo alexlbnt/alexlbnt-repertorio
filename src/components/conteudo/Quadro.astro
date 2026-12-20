@@ -1,7 +1,10 @@
 ---
-/** Quadro de linhas "termo e detalhe". Com `href`, o detalhe vira link. */
+/**
+ * Quadro de linhas "termo e detalhe". Com `href`, o detalhe vira link; com `link`, um link vem
+ * depois do detalhe.
+ */
 interface Props {
-  itens: { termo: string; detalhe: string; href?: string }[];
+  itens: { termo: string; detalhe: string; href?: string; link?: { texto: string; href: string } }[];
 }
 
 const { itens } = Astro.props;
@@ -9,10 +12,18 @@ const { itens } = Astro.props;
 
 <dl>
   {
-    itens.map(({ termo, detalhe, href }) => (
+    itens.map(({ termo, detalhe, href, link }) => (
       <div>
         <dt>{termo}</dt>
-        <dd>{href ? <a href={href}>{detalhe}</a> : detalhe}</dd>
+        <dd>
+          {href ? <a href={href}>{detalhe}</a> : detalhe}
+          {link && (
+            <>
+              {' '}
+              <a href={link.href}>{link.texto}</a>
+            </>
+          )}
+        </dd>
       </div>
     ))
   }

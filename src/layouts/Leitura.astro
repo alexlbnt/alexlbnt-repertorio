@@ -1,0 +1,87 @@
+---
+/** Página de leitura com ficha técnica ao lado: casos e projetos com página própria. */
+import Abertura from '../components/conteudo/Abertura.astro';
+import FichaTecnica from '../components/conteudo/FichaTecnica.astro';
+import Rascunho from '../components/conteudo/Rascunho.astro';
+import { site } from '../config/site';
+import Base from './Base.astro';
+
+type Link = { texto: string; href: string };
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  rascunho: boolean;
+  ficha: {
+    linhas: { termo: string; detalhe?: string }[];
+    acoes: { texto: string; href?: string }[];
+  };
+  /** Rótulo da navegação no fim da página. */
+  navegacao: string;
+  voltar: Link;
+  proximo?: Link;
+}
+
+const { titulo, descricao, rascunho, ficha, navegacao, voltar, proximo } = Astro.props;
+---
+
+<Base titulo={`${titulo} | ${site.nome}`} pagina={titulo} {descricao} tipo="article">
+  <Abertura titulo={titulo}>
+    <p>{descricao}</p>
+    {rascunho && <Rascunho />}
+  </Abertura>
+  <div class="faixa conteudo leitura">
+    <FichaTecnica {...ficha} />
+    <article><slot /></article>
+  </div>
+  <nav class="conteudo" aria-label={navegacao}>
+    <a href={voltar.href}>{voltar.texto}</a>
+    {proximo && <a href={proximo.href}>{proximo.texto}</a>}
+  </nav>
+</Base>
+
+<style>
+  .leitura {
+    display: grid;
+    gap: var(--e-48);
+  }
+
+  article {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  article :global(:is(ul, ol)) {
+    max-width: var(--leitura);
+    margin: 0 0 var(--e-16);
+    padding-left: var(--e-24);
+  }
+
+  article :global(* + h2) {
+    margin-top: var(--e-48);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--e-32);
+    padding-bottom: var(--e-48);
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 60rem) {
+    .leitura {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+    }
+
+    .leitura > :global(aside) {
+      order: 1;
+    }
+  }
+</style>

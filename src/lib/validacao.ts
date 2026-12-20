@@ -28,6 +28,7 @@ export function validar(itens: Publicado[], { bloquearPendencias }: { bloquearPe
   const erros: string[] = [];
   const avisos: string[] = [];
   const destaques = new Map<number, string>();
+  let vitrine: string | undefined;
 
   for (const { id, data, body, fonte } of itens) {
     if (data.destaque) {
@@ -44,6 +45,11 @@ export function validar(itens: Publicado[], { bloquearPendencias }: { bloquearPe
 
     if (data.tipo === 'projeto' && !Object.values(data.links).some(Boolean)) {
       erros.push(`${id}: projeto sem link`);
+    }
+
+    if (data.tipo === 'projeto' && data.vitrine) {
+      if (vitrine) erros.push(`${id}: vitrine já usada em ${vitrine}`);
+      else vitrine = id;
     }
 
     if (fonte.includes('TODO(alex)')) {
