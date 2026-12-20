@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { projeto } = Astro.props;
-const { title, description, status, stack, links, rascunho } = projeto.data;
+const { title, description, status, stack, links, rascunho, cliente } = projeto.data;
 const Titulo = Astro.props.titulo ?? 'h2';
 
 const acoes = [
@@ -24,7 +24,8 @@ const acoes = [
 ].filter(({ href }) => href);
 ---
 
-<article>
+<article class:list={{ cliente }}>
+  {cliente && <p class="det">DET. B · Em uso pela {cliente}</p>}
   <div>
     {rascunho && <Rascunho />}
     <Titulo class="nome">{title}</Titulo>
@@ -57,6 +58,22 @@ const acoes = [
 
   .nome {
     margin-bottom: var(--e-4);
+  }
+
+  /* Projeto em uso por cliente real: traço grosso à esquerda e a anotação técnica no topo. */
+  .cliente {
+    border-left: var(--e-4) solid var(--destaque);
+  }
+
+  .det {
+    color: var(--destaque);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+    letter-spacing: 0.04em;
+  }
+
+  .cliente .nome {
+    font-size: var(--t-28);
   }
 
   h2.nome {
@@ -97,6 +114,11 @@ const acoes = [
       grid-template-columns: 4fr 7fr 10rem;
       gap: var(--e-32);
       padding: var(--e-32);
+    }
+
+    .det {
+      grid-column: 1 / -1;
+      margin-bottom: calc(var(--e-16) * -1);
     }
 
     ul {

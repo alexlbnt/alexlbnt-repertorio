@@ -70,6 +70,13 @@ describe('site gerado', () => {
     }
   });
 
+  it('abre os outros projetos com a Aurora, realçada como projeto de cliente real', () => {
+    const html = ler('projetos/index.html').split('id="outros"')[1]!;
+    const primeiro = html.indexOf('<article');
+    expect(html.indexOf('DET. B · Em uso pela Aurora Sleepwear')).toBeGreaterThan(primeiro);
+    expect(html.indexOf('Aurora Store')).toBeLessThan(html.indexOf('<article', primeiro + 1));
+  });
+
   it('só dá página aos projetos com texto no MDX', () => {
     expect(listar('dist/projetos', '.html').sort()).toEqual(['ezio/index.html', 'index.html']);
   });

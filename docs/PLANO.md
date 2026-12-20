@@ -91,6 +91,7 @@ const projeto = base.extend({
   status: z.enum(['em-desenvolvimento', 'em-producao', 'pausado', 'concluido']),
   stack: z.array(z.string()).min(1),
   vitrine: z.boolean().default(false), // Sprint 6: fixo no topo de Projetos
+  cliente: z.string().optional(), // projeto em uso por cliente real: abre a lista, realçado
 });
 
 const nota = base.extend({ tipo: z.literal('nota') });

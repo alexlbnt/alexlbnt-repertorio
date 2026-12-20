@@ -5,6 +5,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não lançado]
 
+### Adicionado
+
+- Campo `cliente` nos projetos: projeto em uso por cliente real abre a lista de Projetos, com
+  traço grosso à esquerda, título maior e a anotação "DET. B · Em uso pela …". A Aurora Store
+  (Aurora Sleepwear) é o primeiro.
+
 ## [1.1.0] - 2026-12-20
 
 Sprint 6: Ezio e cardápio.

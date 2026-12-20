@@ -104,7 +104,7 @@ Estudos de caso seguem a estrutura:
 |---|---|
 | Início | Apresentação, meta, frase-guia, 3 destaques, linha do tempo em cota |
 | Trabalho | Estudos de caso (MVP: 2 implantações e a live CentiCast do IRRF 2026) |
-| Projetos | Projeto em vitrine no topo (o Ezio, com página própria) e cards dos demais, com link para o repositório ou a demo |
+| Projetos | Projeto em vitrine no topo (o Ezio, com página própria) e cards dos demais, com link para o repositório ou a demo; projetos com cliente real (a Aurora) abrem a lista, com card realçado |
 | Sobre | Versão humana, com o lado B resumido |
 | Contato | LinkedIn, GitHub e e-mail (endereços em `src/config/site.ts`) |
 
