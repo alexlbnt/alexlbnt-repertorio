@@ -1,0 +1,17 @@
+---
+/** Trajetória até a meta. O azul-claro da meta só aparece sobre marinho; no papel, ela fica em marinho. */
+import LinhaDeCota, { type Trecho } from '../blueprint/LinhaDeCota.astro';
+
+const trechos: Trecho[] = [
+  {
+    medida: 'atual',
+    titulo: 'Trabalho',
+    detalhe: 'Analista de Sistemas, Folha e implantações',
+  },
+  { medida: 'até 2027', titulo: 'Estudos', detalhe: 'Ciência da Computação, PUC Goiás' },
+  { medida: 'em curso', titulo: 'Formação em Projetos', detalhe: 'Scrum, Kanban e PMI' },
+  { medida: 'meta', titulo: 'Gerente de Projetos', destaque: true },
+];
+---
+
+<LinhaDeCota trechos={trechos} />

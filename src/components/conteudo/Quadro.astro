@@ -1,0 +1,62 @@
+---
+/** Quadro de linhas "termo e detalhe". Com `href`, o detalhe vira link. */
+interface Props {
+  itens: { termo: string; detalhe: string; href?: string }[];
+}
+
+const { itens } = Astro.props;
+---
+
+<dl>
+  {
+    itens.map(({ termo, detalhe, href }) => (
+      <div>
+        <dt>{termo}</dt>
+        <dd>{href ? <a href={href}>{detalhe}</a> : detalhe}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  dl {
+    margin: 0 0 var(--e-16);
+    border: var(--medio) solid var(--linha);
+    overflow-wrap: anywhere;
+  }
+
+  div {
+    display: grid;
+    gap: 0 var(--e-32);
+    padding: var(--e-16) var(--e-24);
+  }
+
+  div + div {
+    border-top: var(--fino) solid var(--linha);
+  }
+
+  dt {
+    color: var(--titulo);
+    font-family: var(--fonte-titulo);
+    font-size: var(--t-22);
+    line-height: 1.4;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 48rem) {
+    div {
+      grid-template-columns: 2fr 3fr;
+      align-items: center;
+      padding-inline: var(--e-32);
+    }
+  }
+</style>

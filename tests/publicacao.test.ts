@@ -103,6 +103,40 @@ stack: [Astro]
     expect(publicado(copia).match(/(caso|projeto)-(rascunho|sem-campo)/gi)).toBeNull();
   });
 
+  it('os destaques do Início vêm do conteúdo publicado, na ordem do campo', async ({ expect }) => {
+    const copia = copiar();
+    rmSync(join(copia, 'src/content/repertorio'), { recursive: true });
+    escrever(copia, 'casos/terceiro.mdx', caso('TERCEIRO', false, 'destaque: 3\n'));
+    escrever(copia, 'casos/primeiro.mdx', caso('PRIMEIRO', false, 'destaque: 1\n'));
+    escrever(copia, 'casos/segundo.mdx', caso('SEGUNDO', true, 'destaque: 2\n'));
+    escrever(copia, 'casos/comum.mdx', caso('COMUM', false));
+    const { falhou, saida } = await construir(copia);
+    expect(falhou, saida).toBe(false);
+    const inicio = readFileSync(join(copia, 'dist/index.html'), 'utf8');
+    const links = [...inicio.matchAll(/href="\/trabalho\/([\w-]+)\/"/g)].map(([, slug]) => slug);
+    expect(links).toEqual(['primeiro', 'terceiro']);
+  });
+
+  it('pendência numa página avisa antes do lançamento e bloqueia depois', async ({ expect }) => {
+    const copia = copiar();
+    writeFileSync(
+      join(copia, 'src/pages/pendente.astro'),
+      `---\nimport Pendencia from '../components/conteudo/Pendencia.astro';\n---\n<Pendencia texto="FALTA-TEXTO" />\n`,
+    );
+    const antes = await construir(copia);
+    expect(antes.falhou, antes.saida).toBe(false);
+    expect(antes.saida).toContain('/pendente/: TODO(alex): FALTA-TEXTO');
+    expect(publicado(copia)).not.toContain('FALTA-TEXTO');
+
+    // Só a página de teste fica pendente, para o resultado não depender das outras.
+    rmSync(join(copia, 'src/pages/sobre.astro'));
+    const config = join(copia, 'src/config/site.ts');
+    writeFileSync(config, readFileSync(config, 'utf8').replace('indexar: false', 'indexar: true'));
+    const depois = await construir(copia);
+    expect(depois.falhou).toBe(true);
+    expect(depois.saida).toContain('FALTA-TEXTO');
+  });
+
   it('frontmatter inválido quebra o build, mesmo em rascunho', async ({ expect }) => {
     const copia = copiar();
     escrever(copia, 'casos/invalido.mdx', caso('INVALIDO', true).replace('anonimizado: true', 'anonimizado: false'));

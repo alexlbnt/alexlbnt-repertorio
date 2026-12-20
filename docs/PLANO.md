@@ -10,7 +10,7 @@ detalhamento técnico e o andamento.
 | 0. Fundação | Git, Astro, TypeScript, CI, wrangler, changelog, deploy | Um push na `main` publica; rota inexistente devolve a 404; CI verde | Concluída: CI verde e deploy automático pela Cloudflare |
 | 1. Identidade | Tokens, fontes, layout, elementos blueprint | Visual aprovado no celular e no desktop; contraste AA; navegação por teclado | Concluída |
 | 2. Conteúdo | Schema, validações, Trabalho, página de caso, Projetos | Criar um MDX basta para publicar; conteúdo inválido quebra o build; rascunho não sai no site | Concluída; os três casos seguem em rascunho |
-| 3. Páginas | Início, linha do tempo, Sobre, Contato | Rotas navegáveis de 320 px ao desktop; destaques vêm do conteúdo | A fazer |
+| 3. Páginas | Início, linha do tempo, Sobre, Contato | Rotas navegáveis de 320 px ao desktop; destaques vêm do conteúdo | Concluída; o Início mostra 1 dos 3 destaques até os casos saírem do rascunho |
 | 4. Divulgação | Open Graph, sitemap, JSON-LD, meta tags | Prévia validada no LinkedIn Post Inspector; dados estruturados válidos | A fazer |
 | 5. Lançamento | Textos finais, marcas, domínio, auditoria | Nenhum `TODO(alex)`; casos revisados; Lighthouse ≥ 95; `noindex` removido; versão 1.0.0 | A fazer |
 
@@ -18,7 +18,8 @@ detalhamento técnico e o andamento.
 
 - Redirecionar `www.alexlbnt.dev` para `alexlbnt.dev` no painel da Cloudflare.
 - Textos dos três casos, já anonimizados (até a Sprint 5): responder às perguntas dos rascunhos.
-- Foto para o Sobre: usar ou não (Sprint 3).
+- Foto para o Sobre: usar ou não. A página foi feita sem foto.
+- Textos pessoais do Sobre, marcados com `TODO(alex)` na página (até a Sprint 5).
 - Arquivos do selo e do emblema, de preferência em SVG (Sprint 5).
 
 ## Arquitetura
@@ -38,7 +39,8 @@ src/
 ├─ lib/og/                   # modelo das imagens Open Graph
 ├─ styles/                   # tokens.css e global.css
 ├─ components/blueprint/     # Grade, LinhaDeCota, Transferidor, Prancha, Carimbo
-├─ components/conteudo/      # Abertura, Lista, CardCaso, CardProjeto, FichaTecnica, Rascunho
+├─ components/conteudo/      # Abertura, Lista, CardCaso, CardProjeto, FichaTecnica, LinhaDoTempo,
+│                           # Quadro, Rascunho, Pendencia
 ├─ components/layout/        # Cabecalho, Rodape, Seo
 ├─ layouts/                  # Base e Caso
 └─ pages/                    # rotas, 404 e og/[...slug].png.ts
@@ -140,16 +142,22 @@ aparece no menu em produção.
 
 | Rota | Conteúdo | Componentes |
 |---|---|---|
-| `/` | Apresentação, meta, frase-guia, 3 destaques, linha do tempo | `Capa`, `Transferidor`, `CardCaso`, `CardProjeto`, `LinhaDoTempo` |
+| `/` | Apresentação, meta, frase-guia, linha do tempo, 3 destaques | `Prancha`, `LinhaDoTempo`, `Lista`, `CardCaso`, `CardProjeto` |
 | `/trabalho/` | Atuação e lista de casos | `Abertura`, `Lista`, `CardCaso` |
 | `/trabalho/[slug]/` | Caso completo | `FichaTecnica` e layout `Caso`, com o próximo caso |
 | `/projetos/` | 5 cards para o repositório ou a demo | `Abertura`, `Lista`, `CardProjeto` |
-| `/sobre/` | Versão humana e lado B | `Retrato` (opcional), `LadoB` |
-| `/contato/` | LinkedIn, GitHub e e-mail, sem formulário | `ListaContatos` |
+| `/sobre/` | Versão humana e lado B | `Abertura`, `Quadro`, `Pendencia` |
+| `/contato/` | LinkedIn, GitHub e e-mail, sem formulário | `Abertura`, `Quadro` |
 | `/404` | Caminho de volta | `Transferidor` |
 
 A linha do tempo mantém a ordem do CLAUDE.md e indica o estado de cada trecho: "atual",
 "até 2027", "em curso" e "meta".
+
+O Início mostra só os destaques já publicados, na ordem do campo `destaque`. Com um só, o título
+fica no singular e sem "DET. A"; sem nenhum, a seção some. Rascunho nunca vira card vazio.
+
+Texto que falta numa página usa `<Pendencia texto="..." />`: aparece em `npm run dev`, avisa no
+build e o bloqueia quando `indexar` virar `true`.
 
 ## Open Graph (Sprint 4)
 

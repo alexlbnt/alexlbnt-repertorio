@@ -14,8 +14,8 @@ export const site = {
   menu: [
     { texto: 'Trabalho', href: '/trabalho/', pronta: true },
     { texto: 'Projetos', href: '/projetos/', pronta: true },
-    { texto: 'Sobre', href: '/sobre/', pronta: false },
-    { texto: 'Contato', href: '/contato/', pronta: false },
+    { texto: 'Sobre', href: '/sobre/', pronta: true },
+    { texto: 'Contato', href: '/contato/', pronta: true },
   ],
   // Vira true só no lançamento (Sprint 5). Até lá, o site pede para não ser indexado.
   indexar: false,

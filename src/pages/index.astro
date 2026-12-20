@@ -1,13 +1,127 @@
 ---
 import Prancha from '../components/blueprint/Prancha.astro';
+import CardCaso from '../components/conteudo/CardCaso.astro';
+import CardProjeto from '../components/conteudo/CardProjeto.astro';
+import LinhaDoTempo from '../components/conteudo/LinhaDoTempo.astro';
+import Lista from '../components/conteudo/Lista.astro';
 import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
+import { ehCaso, listarDestaques } from '../lib/repertorio';
+
+const destaques = await listarDestaques();
 ---
 
 <Base titulo={`${site.nome} (${site.marca})`} pagina="Início">
   <Prancha>
     <h1>{site.nome}</h1>
-    <p>{site.fraseGuia}</p>
-    <p>Site em construção.</p>
+    <p class="guia">{site.fraseGuia}</p>
+    <p>
+      Sou Analista de Sistemas na Centi, especialista em Folha de Pagamento e Prestação de Contas.
+      Em 2026, lidero duas implantações do sistema de gestão pública.
+    </p>
+    <p class="meta">Minha meta é ser Gerente de Projetos.</p>
+    <p class="acoes">
+      <a class="principal" href="/trabalho/">Conhecer meu trabalho</a>
+      <a href="/contato/">Entrar em contato</a>
+    </p>
   </Prancha>
+
+  <section class="marinho faixa trajetoria">
+    <div class="conteudo">
+      <h2>Trajetória</h2>
+      <LinhaDoTempo />
+    </div>
+  </section>
+
+  {
+    destaques.length > 0 && (
+      <section class="faixa">
+        <div class="conteudo">
+          <h2>{destaques.length > 1 ? 'Destaques' : 'Destaque'}</h2>
+          <Lista>
+            {destaques.map((item, i) => (
+              <li>
+                {destaques.length > 1 && (
+                  <p class="detalhe" aria-hidden="true">
+                    DET. {'ABC'[i]}
+                  </p>
+                )}
+                {ehCaso(item) ? (
+                  <CardCaso caso={item} />
+                ) : (
+                  <CardProjeto projeto={item} titulo="h3" />
+                )}
+              </li>
+            ))}
+          </Lista>
+          <p class="mais">
+            <a href="/projetos/">Ver todos os projetos</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
 </Base>
+
+<style>
+  .guia {
+    font-family: var(--fonte-titulo);
+    font-size: var(--t-28);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .meta {
+    color: var(--destaque);
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-8) var(--e-24);
+    padding-top: var(--e-8);
+  }
+
+  .acoes a,
+  .mais a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .acoes .principal {
+    padding: var(--e-8) var(--e-24);
+    border: var(--medio) solid var(--acao);
+    text-decoration: none;
+  }
+
+  .principal:hover {
+    background: var(--marinho-claro);
+  }
+
+  .trajetoria {
+    border-top: var(--fino) solid var(--linha);
+  }
+
+  .trajetoria h2 {
+    margin-bottom: var(--e-32);
+  }
+
+  .detalhe {
+    margin: 0 0 calc(var(--e-8) * -1);
+    padding: var(--e-16) var(--e-24) 0;
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+  }
+
+  .mais {
+    margin: var(--e-16) 0 0;
+  }
+
+  @media (min-width: 48rem) {
+    .detalhe {
+      padding-inline: var(--e-32);
+    }
+  }
+</style>

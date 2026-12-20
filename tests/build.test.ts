@@ -45,6 +45,28 @@ describe('site gerado', () => {
     ]);
   });
 
+  it('publica Início, Sobre e Contato, todos no menu', () => {
+    for (const pagina of paginas) {
+      for (const { href } of site.menu) expect(ler(pagina)).toContain(`href="${href}"`);
+    }
+    const contato = ler('contato/index.html').split('<main')[1]!.split('</main>')[0];
+    const { email, linkedin, github } = site.contatos;
+    for (const href of [`mailto:${email}`, linkedin, github]) {
+      expect(contato).toContain(`href="${href}"`);
+    }
+  });
+
+  it('mostra a linha do tempo na ordem, terminando na meta', () => {
+    const titulos = [...ler('index.html').matchAll(/<p class="titulo"[^>]*>([^<]+)</g)].map(
+      ([, titulo]) => titulo,
+    );
+    expect(titulos).toEqual(['Trabalho', 'Estudos', 'Formação em Projetos', 'Gerente de Projetos']);
+  });
+
+  it('não mostra TODO(alex) ao visitante', () => {
+    for (const pagina of paginas) expect(ler(pagina)).not.toContain('TODO(alex)');
+  });
+
   it('não publica rascunhos do repositório', () => {
     const pasta = 'src/content/repertorio';
     const rascunhos = listar(pasta, '.mdx').filter(
