@@ -5,6 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não lançado]
 
+### Adicionado
+
+- Selo "A romano" e emblema "ALEXLBNT" em SVG, no lugar das marcas provisórias.
+- `robots.txt` gerado no build, com o endereço do sitemap.
+
 ### Alterado
 
 - Descrições do Início e de Contato com mais de 100 caracteres, como o LinkedIn recomenda.

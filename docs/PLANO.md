@@ -16,11 +16,10 @@ detalhamento técnico e o andamento.
 
 ## Pendências do Alexandre
 
-- Redirecionar `www.alexlbnt.dev` para `alexlbnt.dev` no painel da Cloudflare.
 - Textos dos três casos, já anonimizados (até a Sprint 5): responder às perguntas dos rascunhos.
 - Foto para o Sobre: usar ou não. A página foi feita sem foto.
 - Textos pessoais do Sobre, marcados com `TODO(alex)` na página (até a Sprint 5).
-- Arquivos do selo e do emblema, de preferência em SVG (Sprint 5).
+- Aprovar o selo e o emblema propostos em `src/assets/brand/`, ou trocar os arquivos (Sprint 5).
 
 ## Arquitetura
 
@@ -28,7 +27,7 @@ detalhamento técnico e o andamento.
 src/
 ├─ content.config.ts         # coleção de conteúdo
 ├─ content/repertorio/       # casos/*.mdx e projetos/*.mdx
-├─ assets/brand/             # marcas; placeholders sinalizados até chegarem
+├─ assets/brand/             # selo "A romano" e emblema "ALEXLBNT", em SVG
 ├─ assets/fonts/             # fontes versionadas, usadas no site e no Open Graph
 ├─ config/paginas.ts         # título e descrição das páginas fixas
 ├─ config/site.ts            # nome, frase-guia, menu, contatos, indexação
@@ -45,7 +44,7 @@ src/
 │                           # Quadro, Rascunho, Pendencia
 ├─ components/layout/        # Cabecalho, Rodape, Seo
 ├─ layouts/                  # Base e Caso
-└─ pages/                    # rotas, 404 e og/[...slug].png.ts
+└─ pages/                    # rotas, 404, robots.txt.ts e og/[...slug].png.ts
 ```
 
 CSS próprio com variáveis, sem Tailwind. Seções futuras são páginas novas que filtram a mesma

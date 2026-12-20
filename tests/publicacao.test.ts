@@ -31,6 +31,15 @@ const escrever = (copia: string, arquivo: string, texto: string) => {
   writeFileSync(destino, texto);
 };
 
+/** Simula o site antes (`false`) ou depois (`true`) do lançamento, seja qual for o valor atual. */
+const definirIndexacao = (copia: string, indexar: boolean) => {
+  const config = join(copia, 'src/config/site.ts');
+  const texto = readFileSync(config, 'utf8');
+  const novo = texto.replace(/indexar: (true|false)/, `indexar: ${indexar}`);
+  if (!novo.includes(`indexar: ${indexar}`)) throw new Error('Opção `indexar` não encontrada');
+  writeFileSync(config, novo);
+};
+
 // `DEV` no ambiente não pode fazer o build se comportar como desenvolvimento.
 const construir = (copia: string) =>
   new Promise<{ falhou: boolean; saida: string }>((pronto) => {
@@ -129,6 +138,7 @@ stack: [Astro]
       join(copia, 'src/pages/pendente.astro'),
       `---\nimport Pendencia from '../components/conteudo/Pendencia.astro';\n---\n<Pendencia texto="FALTA-TEXTO" />\n`,
     );
+    definirIndexacao(copia, false);
     const antes = await construir(copia);
     expect(antes.falhou, antes.saida).toBe(false);
     expect(antes.saida).toContain('/pendente/: TODO(alex): FALTA-TEXTO');
@@ -136,8 +146,7 @@ stack: [Astro]
 
     // Só a página de teste fica pendente, para o resultado não depender das outras.
     rmSync(join(copia, 'src/pages/sobre.astro'));
-    const config = join(copia, 'src/config/site.ts');
-    writeFileSync(config, readFileSync(config, 'utf8').replace('indexar: false', 'indexar: true'));
+    definirIndexacao(copia, true);
     const depois = await construir(copia);
     expect(depois.falhou).toBe(true);
     expect(depois.saida).toContain('FALTA-TEXTO');
@@ -164,6 +173,7 @@ stack: [Astro]
   it('TODO(alex) em conteúdo publicado avisa, sem quebrar o build antes do lançamento', async ({ expect }) => {
     const copia = copiar();
     escrever(copia, 'casos/pendente.mdx', caso('PENDENTE', false, '# TODO(alex): conferir a data\n'));
+    definirIndexacao(copia, false);
     const { falhou, saida } = await construir(copia);
     expect(falhou, saida).toBe(false);
     expect(saida).toMatch(/casos\/pendente.*TODO\(alex\)/);
