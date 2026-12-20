@@ -1,0 +1,18 @@
+---
+/** Moldura única em volta dos cards, com uma linha entre eles, como uma lista de peças. */
+---
+
+<ul role="list"><slot /></ul>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    border: var(--medio) solid var(--linha);
+    list-style: none;
+  }
+
+  ul > :global(li + li) {
+    border-top: var(--fino) solid var(--linha);
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import Abertura from '../../components/conteudo/Abertura.astro';
+import CardCaso from '../../components/conteudo/CardCaso.astro';
+import Lista from '../../components/conteudo/Lista.astro';
+import { site } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { listarCasos } from '../../lib/repertorio';
+
+const casos = await listarCasos();
+---
+
+<Base
+  titulo={`Trabalho | ${site.nome}`}
+  pagina="Trabalho"
+  descricao="Atuação e estudos de caso de Alexandre Lopes em folha de pagamento, prestação de contas e implantação de sistemas de gestão pública."
+>
+  <Abertura titulo="Trabalho">
+    <p>
+      Sou Analista de Sistemas na Centi, que desenvolve um sistema de gestão pública, e
+      especialista em Folha de Pagamento e Prestação de Contas.
+    </p>
+  </Abertura>
+
+  <section class="faixa">
+    <div class="conteudo">
+      <h2>Atuação</h2>
+      <p>
+        Na folha, faço a parametrização das fórmulas C# dos eventos e atuo no suporte. Também
+        apresento lives de treinamento, as CentiCast.
+      </p>
+      <p>
+        Em 2026, sou líder em duas implantações: coordeno a equipe, conduzo reuniões com
+        secretários, contadores e prefeitos, acompanho os departamentos e faço a gestão da migração
+        de dados.
+      </p>
+
+      <h2>Estudos de caso</h2>
+      {
+        casos.length > 0 ? (
+          <Lista>
+            {casos.map((caso) => (
+              <li>
+                <CardCaso caso={caso} />
+              </li>
+            ))}
+          </Lista>
+        ) : (
+          <p>Os estudos de caso ainda estão sendo escritos.</p>
+        )
+      }
+    </div>
+  </section>
+</Base>

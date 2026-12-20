@@ -12,8 +12,8 @@ export const site = {
   },
   // Em produção, só aparecem no menu as páginas com `pronta: true`.
   menu: [
-    { texto: 'Trabalho', href: '/trabalho/', pronta: false },
-    { texto: 'Projetos', href: '/projetos/', pronta: false },
+    { texto: 'Trabalho', href: '/trabalho/', pronta: true },
+    { texto: 'Projetos', href: '/projetos/', pronta: true },
     { texto: 'Sobre', href: '/sobre/', pronta: false },
     { texto: 'Contato', href: '/contato/', pronta: false },
   ],
