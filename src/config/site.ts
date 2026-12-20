@@ -17,6 +17,6 @@ export const site = {
     { texto: 'Sobre', href: '/sobre/', pronta: true },
     { texto: 'Contato', href: '/contato/', pronta: true },
   ],
-  // Vira true só no lançamento (Sprint 5). Até lá, o site pede para não ser indexado.
-  indexar: false,
+  // Ligado no lançamento (1.0.0). Com true, TODO(alex) em conteúdo publicado ou em página quebra o build.
+  indexar: true,
 } as const;

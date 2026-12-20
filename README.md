@@ -1,7 +1,7 @@
 # alexlbnt-repertorio
 
 Site pessoal de Alexandre Lopes (alexlbnt): repertório profissional, acadêmico, criativo e
-pessoal. Em construção.
+pessoal. No ar em [alexlbnt.dev](https://alexlbnt.dev).
 
 Astro, TypeScript e MDX, 100% estático, publicado na Cloudflare Workers.
 

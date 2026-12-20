@@ -12,13 +12,14 @@ detalhamento técnico e o andamento.
 | 2. Conteúdo | Schema, validações, Trabalho, página de caso, Projetos | Criar um MDX basta para publicar; conteúdo inválido quebra o build; rascunho não sai no site | Concluída; os três casos seguem em rascunho |
 | 3. Páginas | Início, linha do tempo, Sobre, Contato | Rotas navegáveis de 320 px ao desktop; destaques vêm do conteúdo | Concluída; o Início mostra 1 dos 3 destaques até os casos saírem do rascunho |
 | 4. Divulgação | Open Graph, sitemap, JSON-LD, meta tags | Prévia validada no LinkedIn Post Inspector; dados estruturados válidos | Concluída |
-| 5. Lançamento | Textos finais, marcas, domínio, auditoria | Nenhum `TODO(alex)`; casos revisados; Lighthouse ≥ 95; `noindex` removido; versão 1.0.0 | A fazer |
+| 5. Lançamento | Textos finais, marcas, domínio, auditoria | Nenhum `TODO(alex)`; casos revisados; Lighthouse ≥ 95; `noindex` removido; versão 1.0.0 | Concluída: 1.0.0 no ar, com 2 dos 3 casos; a segunda implantação segue em rascunho |
 
 ## Pendências do Alexandre
 
-- Textos dos três casos, já anonimizados (até a Sprint 5): responder às perguntas dos rascunhos.
-- Foto para o Sobre: usar ou não. A página foi feita sem foto.
-- Textos pessoais do Sobre, marcados com `TODO(alex)` na página (até a Sprint 5).
+- Segunda implantação: escrever as seções Desafio e Abordagem; depois, `rascunho: false`.
+- Foto para o Sobre, tratada em monocromático azul-marinho: enviar o arquivo.
+- Implantação no RPPS: virar caso depois da virada de 22/12/2026, sem datas exatas nem detalhes do
+  prédio. Nesse dia, "duas implantações" vira "três" no site e no CLAUDE.md.
 
 ## Arquitetura
 
@@ -100,8 +101,8 @@ export const collections = {
 
 Validações do conteúdo publicado: posição de destaque sem repetição; todo caso com as seções
 contexto, desafio, meu papel, abordagem, resultado e aprendizado; todo projeto com ao menos um
-link; `TODO(alex)` gera aviso até a Sprint 5 e bloqueia o build depois (quando `indexar` virar
-`true` em `src/config/site.ts`). O schema vale também para rascunhos.
+link; `TODO(alex)` em conteúdo publicado bloqueia o build desde a 1.0.0 (`indexar: true` em
+`src/config/site.ts`); em rascunho, não. O schema vale também para rascunhos.
 
 Os rascunhos aparecem, sinalizados, só em `npm run dev`. Em `date`, o projeto usa o dia do
 primeiro commit.
