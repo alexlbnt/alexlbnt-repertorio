@@ -17,10 +17,7 @@ detalhamento técnico e o andamento.
 ## Pendências do Alexandre
 
 - Redirecionar `www.alexlbnt.dev` para `alexlbnt.dev` no painel da Cloudflare.
-- Link do vídeo da live do IRRF 2026, em `casos/live-irrf-2026.mdx`.
 - Textos dos três casos, já anonimizados (até a Sprint 5): responder às perguntas dos rascunhos.
-- Confirmar o status do Sísifo ("em produção") e do HG Painel ("em desenvolvimento"), que os
-  READMEs não informam.
 - Foto para o Sobre: usar ou não (Sprint 3).
 - Arquivos do selo e do emblema, de preferência em SVG (Sprint 5).
 
