@@ -27,7 +27,7 @@ detalhamento técnico e o andamento.
 src/
 ├─ content.config.ts         # coleção de conteúdo
 ├─ content/repertorio/       # casos/*.mdx e projetos/*.mdx
-├─ assets/brand/             # selo "A romano" em SVG (favicon, cabeçalho, Início e carimbo)
+├─ assets/brand/             # selo "A romano" em SVG (favicon, cabeçalho e carimbo)
 ├─ assets/fonts/             # fontes versionadas, usadas no site e no Open Graph
 ├─ config/paginas.ts         # título e descrição das páginas fixas
 ├─ config/site.ts            # nome, frase-guia, menu, contatos, indexação
