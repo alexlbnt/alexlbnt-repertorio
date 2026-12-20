@@ -11,12 +11,13 @@ detalhamento técnico e o andamento.
 | 1. Identidade | Tokens, fontes, layout, elementos blueprint | Visual aprovado no celular e no desktop; contraste AA; navegação por teclado | Concluída |
 | 2. Conteúdo | Schema, validações, Trabalho, página de caso, Projetos | Criar um MDX basta para publicar; conteúdo inválido quebra o build; rascunho não sai no site | Concluída; os três casos seguem em rascunho |
 | 3. Páginas | Início, linha do tempo, Sobre, Contato | Rotas navegáveis de 320 px ao desktop; destaques vêm do conteúdo | Concluída; o Início mostra 1 dos 3 destaques até os casos saírem do rascunho |
-| 4. Divulgação | Open Graph, sitemap, JSON-LD, meta tags | Prévia validada no LinkedIn Post Inspector; dados estruturados válidos | Implementada; falta validar a prévia no Post Inspector depois do deploy |
+| 4. Divulgação | Open Graph, sitemap, JSON-LD, meta tags | Prévia validada no LinkedIn Post Inspector; dados estruturados válidos | Publicada; Início validado no Post Inspector, faltam as outras páginas |
 | 5. Lançamento | Textos finais, marcas, domínio, auditoria | Nenhum `TODO(alex)`; casos revisados; Lighthouse ≥ 95; `noindex` removido; versão 1.0.0 | A fazer |
 
 ## Pendências do Alexandre
 
-- Validar a prévia de link no LinkedIn Post Inspector, depois do deploy da Sprint 4.
+- Validar no LinkedIn Post Inspector as prévias de Trabalho, Projetos, Sobre e Contato (esta, depois do
+  deploy da nova descrição). A do Início está validada.
 - Redirecionar `www.alexlbnt.dev` para `alexlbnt.dev` no painel da Cloudflare.
 - Textos dos três casos, já anonimizados (até a Sprint 5): responder às perguntas dos rascunhos.
 - Foto para o Sobre: usar ou não. A página foi feita sem foto.
