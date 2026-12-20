@@ -1,0 +1,111 @@
+---
+/** O relógio do Ezio com as peças numeradas e a legenda ao lado, como num desenho de conjunto. */
+import RelogioEzio from './RelogioEzio.astro';
+
+const pecas = [
+  { nome: 'Tela OLED SH1106', detalhe: 'Mostra os olhos, a hora e a música que está tocando.' },
+  { nome: 'LED RGB', detalhe: 'Reage ao estado do sistema e à voz.' },
+  { nome: 'Disco lateral', detalhe: 'Passa a música do PC e troca o que aparece na tela.' },
+  { nome: 'Antena', detalhe: 'Antena flexível do Wi-Fi.' },
+  {
+    nome: 'Placa ESP8266',
+    detalhe: 'Fala com o PC pela rede, acerta a hora pela internet e recebe atualizações sem cabo.',
+  },
+];
+---
+
+<figure class="marinho detalhe" aria-labelledby="relogio-legenda">
+  <div class="desenho"><RelogioEzio baloes /></div>
+  <ol>
+    {
+      pecas.map(({ nome, detalhe }) => (
+        <li>
+          <span class="nome">{nome}</span>
+          <span class="texto">{detalhe}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption id="relogio-legenda">
+    DET. C · Relógio de pulso com a placa à mostra, desenhado a partir de fotos do aparelho.
+  </figcaption>
+</figure>
+
+<style>
+  .detalhe {
+    display: grid;
+    gap: var(--e-24);
+    margin: var(--e-32) 0;
+    padding: var(--e-24) var(--e-16);
+    background-image:
+      linear-gradient(var(--grade) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+    background-size: 24px 24px;
+    font-size: var(--t-16);
+    line-height: 1.5;
+  }
+
+  .desenho {
+    max-width: 24rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  /* Mais específico que o estilo de listas do artigo. */
+  .detalhe ol {
+    display: grid;
+    gap: var(--e-16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: peca;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: var(--e-8);
+    counter-increment: peca;
+  }
+
+  li::before {
+    content: counter(peca);
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: var(--fino) solid var(--texto);
+    border-radius: 50%;
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+  }
+
+  .nome {
+    color: var(--titulo);
+    font-family: var(--fonte-titulo);
+    font-size: var(--t-18);
+  }
+
+  .texto,
+  figcaption {
+    color: var(--texto-suave);
+  }
+
+  figcaption {
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+  }
+
+  @media (min-width: 40rem) {
+    .detalhe {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      padding: var(--e-32);
+    }
+
+    figcaption {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

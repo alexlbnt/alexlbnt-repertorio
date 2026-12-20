@@ -1,0 +1,95 @@
+---
+tipo: projeto
+title: Ezio
+description: >-
+  Assistente pessoal por voz, em português: conversa no Windows com o Claude e ganha um rosto num relógio feito com ESP8266 e tela OLED.
+area: pessoal
+date: 2026-02-15
+status: em-producao
+vitrine: true
+stack: [C#, .NET 10, WPF, C++, ESP8266, Claude, Azure Speech]
+tags: [IA generativa, voz, IoT]
+links:
+  demo: https://ezio-assistente.vercel.app
+  repo: https://github.com/alexlbnt/Ezio-Brain
+  outros:
+    - texto: Ver repositório do site
+      url: https://github.com/alexlbnt/ezio-site
+rascunho: false
+---
+
+import LinhaDeCota from '../../../components/blueprint/LinhaDeCota.astro';
+import EcossistemaEzio from '../../../components/ilustracoes/EcossistemaEzio.astro';
+import RelogioEzioDetalhe from '../../../components/ilustracoes/RelogioEzioDetalhe.astro';
+
+## Por que criei
+
+Eu queria um assistente que fosse meu de verdade, e não um produto pronto que faz só o que a
+empresa permite. A ideia era juntar duas coisas de que eu gosto: software e hardware. O "cérebro"
+roda no meu PC, em C#. O "rosto" é um ESP8266 com uma tela OLED que mostra as reações dele.
+
+Também foi um jeito de aprender na prática coisas que o dia a dia não me dá: voz, IA generativa,
+IoT e integração com o sistema operacional.
+
+<LinhaDeCota
+  trechos={[
+    { medida: 'fev. 2026', titulo: 'Primeira versão', detalhe: 'Cérebro no Gemini, em C#.' },
+    { medida: 'alguns meses', titulo: 'Pausa' },
+    {
+      medida: 'dez. 2026',
+      titulo: 'Retomada',
+      detalhe: 'Claude, voz neural, memória, modo conversa e Google Agenda.',
+    },
+    { medida: 'hoje', titulo: 'Em produção', destaque: true },
+  ]}
+/>
+
+## Como funciona
+
+Um cérebro, dois rostos. O PC ouve, pensa e fala; a ilha, uma janela no topo da tela, mostra os
+olhos dele. O relógio pergunta ao PC, pela rede da casa, como está o computador e qual música toca.
+
+<EcossistemaEzio />
+
+Cada parte tem uma reserva. Se o Claude falha, entra o Gemini. Se o Azure cai, ele fala com a voz
+do Windows. Sem nenhuma IA, os comandos rápidos continuam funcionando.
+
+## O que ele faz
+
+- **Agenda e tarefas:** lê, marca, muda e cancela compromissos no Google Agenda e conclui tarefas
+  no Google Tarefas, sempre depois do meu "sim".
+- **Música, volume e aplicativos:** toca, pausa e troca a música, ajusta o som e abre os programas
+  do menu Iniciar pelo nome.
+- **Memória:** "lembra que..." e ele guarda; "esquece que..." e ele apaga.
+- **Modo conversa:** "Ezio, vamos conversar" vira uma ligação, com respostas frase a frase.
+- **Iniciativa:** resume o dia e avisa antes de cada compromisso, mas fica em silêncio de madrugada.
+
+<RelogioEzioDetalhe />
+
+## A parte mais difícil
+
+Fazer ele ouvir direito. Parece simples: você diz "Ezio" e ele responde. Na prática, ele precisa
+reconhecer o nome offline, separar o nome do pedido e não se ouvir falando. Também não pode
+disparar toda vez que alguém diz algo parecido.
+
+Tive que combinar o reconhecimento do Windows, que é offline e rápido, com o Azure Speech, que é
+mais preciso, mas custa e depende de internet. Também precisei pausar a escuta enquanto ele fala e
+limitar quantas vezes por minuto ele confere com o Azure se era com ele.
+
+A segunda parte difícil foi deixar ele agir no PC sem virar um risco. Decidi que ele tem uma lista
+fechada de ações e nunca roda comandos livres no sistema. As ações sensíveis, como bloquear a tela
+ou mexer na agenda, só acontecem depois do meu "sim".
+
+## O que aprendi
+
+- **Planejar para a falha.** Tudo pode cair: a IA, a voz, a internet. Por isso o Ezio tem reserva
+  para cada parte, e o que não depende de IA continua funcionando sem ela.
+- **Arquitetura importa quando o projeto cresce.** No começo, tudo morava num único `Program.cs`.
+  Quando dividi o código por responsabilidade e criei um barramento de eventos entre o núcleo e a
+  interface, ficou muito mais fácil adicionar coisas novas sem quebrar o resto.
+- **Segurança e consentimento desde o início.** Um token na API do relógio, a confirmação antes de
+  alterar qualquer coisa e um horário de silêncio para ele não falar sozinho de madrugada. Um
+  assistente que toma iniciativa precisa de limites claros.
+- **Usar a IA como ferramenta de desenvolvimento.** Grande parte da retomada foi feita com o Claude
+  Code. Aprendi a escrever bem o que eu quero, a revisar o que ele propõe e a manter as decisões de
+  produto comigo.

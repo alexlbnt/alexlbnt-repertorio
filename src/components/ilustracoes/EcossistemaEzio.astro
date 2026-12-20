@@ -1,0 +1,252 @@
+---
+/**
+ * Diagrama do ecossistema do Ezio em estilo de planta técnica: os serviços na internet, o PC
+ * (núcleo e ilha) e o relógio, com as ligações entre eles. Em HTML, para o texto continuar
+ * legível e acessível no celular, onde as peças ficam em coluna.
+ */
+const servicos = [
+  { nome: 'Claude', funcao: 'conversa e ações', reserva: 'Gemini' },
+  { nome: 'Azure Speech', funcao: 'transcrição e voz neural', reserva: 'voz do Windows' },
+  { nome: 'Google', funcao: 'agenda e tarefas, só depois do “sim”' },
+  { nome: 'Open-Meteo', funcao: 'clima' },
+];
+---
+
+<figure class="marinho ecossistema" aria-labelledby="ecossistema-legenda">
+  <div class="peca servicos">
+    <p class="det">DET. A · Serviços na internet</p>
+    <ul role="list">
+      {
+        servicos.map(({ nome, funcao, reserva }) => (
+          <li>
+            <span class="nome">{nome}</span>
+            <span class="funcao">{funcao}</span>
+            {reserva && <span class="reserva">reserva: {reserva}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <p class="ligacao vertical"><span>pela internet</span></p>
+
+  <div class="base">
+    <div class="peca pc">
+      <p class="det">DET. B · PC com Windows</p>
+      <div class="modulo">
+        <p class="nome">Núcleo <span class="tec">C# · .NET 10</span></p>
+        <p>Ouve, pensa e fala. Executa uma lista fechada de ações, guarda a memória e serve a API do relógio.</p>
+      </div>
+      <p class="ligacao vertical interna"><span>eventos em tempo real</span></p>
+      <div class="modulo ilha">
+        <svg viewBox="0 0 60 24" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="58" height="22" rx="11" />
+          <rect class="olho" x="12" y="7" width="12" height="10" rx="2" />
+          <rect class="olho" x="36" y="7" width="12" height="10" rx="2" />
+        </svg>
+        <p class="nome">Ilha <span class="tec">WPF</span></p>
+        <p>Janela no topo da tela com os olhos e os cartões. Reinicia o núcleo se ele cair.</p>
+      </div>
+    </div>
+
+    <div class="ligacao horizontal">
+      <p><span aria-hidden="true">→ </span>uso do PC, hora e música</p>
+      <p><span aria-hidden="true">← </span>toque nos botões</p>
+      <p class="nota">rede da casa, com token</p>
+    </div>
+
+    <div class="peca relogio">
+      <p class="det">DET. C · Relógio</p>
+      <div class="modulo">
+        <p class="nome">ESP8266 <span class="tec">C++</span></p>
+        <p>Tela OLED com os olhos, a hora e a música. LED RGB, disco lateral, hora pela internet e atualização sem cabo.</p>
+      </div>
+    </div>
+  </div>
+
+  <figcaption id="ecossistema-legenda">
+    Um cérebro, dois rostos: o PC ouve, pensa e fala; o relógio pergunta a ele como está o
+    computador e qual música toca, e devolve o toque nos botões.
+  </figcaption>
+</figure>
+
+<style>
+  .ecossistema {
+    display: grid;
+    margin: var(--e-32) 0;
+    padding: var(--e-24) var(--e-16);
+    background-image:
+      linear-gradient(var(--grade) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+    background-size: 24px 24px;
+    font-size: var(--t-16);
+    line-height: 1.5;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .peca {
+    padding: var(--e-16);
+    border: var(--medio) solid var(--texto);
+    background: var(--fundo);
+  }
+
+  .det {
+    margin-bottom: var(--e-8);
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+    letter-spacing: 0.04em;
+  }
+
+  .nome {
+    color: var(--titulo);
+    font-family: var(--fonte-titulo);
+    font-size: var(--t-18);
+  }
+
+  .tec,
+  .funcao,
+  .reserva {
+    color: var(--texto-suave);
+  }
+
+  .tec {
+    margin-left: var(--e-4);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+  }
+
+  /* Mais específico que o estilo de listas do artigo. */
+  .ecossistema ul {
+    display: grid;
+    gap: var(--e-8) var(--e-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reserva {
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+  }
+
+  .reserva::before {
+    content: '';
+    display: inline-block;
+    width: 1.5em;
+    margin-right: var(--e-8);
+    vertical-align: middle;
+    border-top: var(--medio) dashed var(--linha);
+  }
+
+  .modulo {
+    padding: var(--e-16);
+    border: var(--fino) solid var(--linha);
+  }
+
+  .ilha svg {
+    display: block;
+    width: 60px;
+    margin-bottom: var(--e-8);
+  }
+
+  .ilha rect {
+    fill: none;
+    stroke: var(--texto);
+    stroke-width: 1.5;
+  }
+
+  .ilha .olho {
+    fill: var(--destaque);
+    stroke: none;
+  }
+
+  /* Ligação: traço com o texto no meio, como uma linha de cota. */
+  .ligacao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--e-8) 0;
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+    text-align: center;
+  }
+
+  .vertical::before,
+  .vertical::after {
+    content: '';
+    width: 0;
+    height: var(--e-16);
+    border-left: var(--medio) solid var(--linha);
+  }
+
+  .vertical span {
+    padding: var(--e-4) 0;
+  }
+
+  .interna {
+    padding: 0;
+  }
+
+  .horizontal {
+    gap: var(--e-4);
+    padding: var(--e-16) 0;
+    border-inline: 0;
+    background:
+      linear-gradient(var(--linha), var(--linha)) center top / var(--medio) var(--e-16) no-repeat,
+      linear-gradient(var(--linha), var(--linha)) center bottom / var(--medio) var(--e-16) no-repeat;
+    padding-block: var(--e-24);
+  }
+
+  .horizontal p:not(.nota) {
+    color: var(--texto);
+  }
+
+  .base {
+    display: grid;
+  }
+
+  .pc {
+    display: grid;
+  }
+
+  figcaption {
+    max-width: var(--leitura);
+    margin-top: var(--e-24);
+    color: var(--texto-suave);
+  }
+
+  @media (min-width: 40rem) {
+    .ecossistema {
+      padding: var(--e-32);
+    }
+
+    .ecossistema ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .base {
+      grid-template-columns: minmax(0, 3fr) minmax(9rem, 1.4fr) minmax(0, 2fr);
+      align-items: center;
+    }
+
+    .horizontal {
+      padding: var(--e-16) var(--e-8);
+      background:
+        linear-gradient(var(--linha), var(--linha)) left center / var(--e-8) var(--medio) no-repeat,
+        linear-gradient(var(--linha), var(--linha)) right center / var(--e-8) var(--medio) no-repeat;
+      border-block: var(--fino) solid var(--linha);
+    }
+  }
+</style>
