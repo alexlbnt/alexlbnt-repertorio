@@ -1,0 +1,238 @@
+---
+/**
+ * Sequência de trechos medidos por uma linha de cota: vertical no celular, horizontal a
+ * partir de 48rem. Com JavaScript, o traço se desenha uma vez ao entrar na tela; sem ele
+ * ou com movimento reduzido, já aparece pronto.
+ */
+export interface Trecho {
+  /** Texto que interrompe a linha, no lugar da medida. */
+  medida: string;
+  titulo: string;
+  detalhe?: string;
+  destaque?: boolean;
+}
+
+interface Props {
+  trechos: Trecho[];
+}
+
+const { trechos } = Astro.props;
+---
+
+<ol class="cota" data-cota role="list">
+  {
+    trechos.map(({ medida, titulo, detalhe, destaque }, i) => (
+      <li class:list={{ destaque }} style={`--i:${i}`}>
+        <p class="medida">
+          <span>{medida}</span>
+        </p>
+        <p class="titulo">{titulo}</p>
+        {detalhe && <p class="detalhe">{detalhe}</p>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .cota {
+    --marca: 14px;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: var(--e-16) 0 0;
+    list-style: none;
+  }
+
+  li {
+    --cor: var(--linha);
+    --risco: linear-gradient(
+      -45deg,
+      transparent calc(50% - 1px),
+      var(--cor) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    );
+    position: relative;
+    padding: 0 0 var(--e-32) var(--e-48);
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  .destaque {
+    --cor: var(--destaque);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .medida {
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+  }
+
+  .titulo {
+    margin-top: var(--e-4);
+    color: var(--titulo);
+    font-family: var(--fonte-titulo);
+    font-size: var(--t-22);
+    line-height: 1.25;
+  }
+
+  .detalhe {
+    margin-top: var(--e-4);
+    color: var(--texto-suave);
+    font-size: var(--t-16);
+    line-height: 1.5;
+  }
+
+  .destaque .medida,
+  .destaque .titulo {
+    color: var(--destaque);
+  }
+
+  /* Marca de cada extremo: linha de chamada e risco a 45°. */
+  li::before,
+  li:last-child::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--marca) / -2);
+    left: 0;
+    width: 28px;
+    height: var(--marca);
+    background:
+      var(--risco) center / var(--marca) var(--marca) no-repeat,
+      linear-gradient(var(--cor), var(--cor)) center / 100% 1px no-repeat;
+  }
+
+  li:last-child::after {
+    top: auto;
+    bottom: calc(var(--marca) / -2);
+  }
+
+  /* Traço vertical. */
+  .medida::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 13px;
+    width: 2px;
+    background: linear-gradient(var(--cor), var(--cor)) center / var(--espessura, 1px) 100%
+      no-repeat;
+    transform-origin: top;
+  }
+
+  .destaque .medida {
+    --espessura: 2px;
+  }
+
+  @media (min-width: 48rem) {
+    .cota {
+      flex-direction: row;
+    }
+
+    li {
+      flex: 1;
+      padding: 0;
+    }
+
+    .medida {
+      display: flex;
+      align-items: center;
+      gap: var(--e-8);
+      height: 28px;
+      white-space: nowrap;
+    }
+
+    .medida::before,
+    .medida::after {
+      content: '';
+      position: static;
+      flex: 1;
+      width: auto;
+      height: var(--espessura, 1px);
+      background: var(--cor);
+      transform-origin: left;
+    }
+
+    .titulo,
+    .detalhe {
+      padding-right: var(--e-24);
+    }
+
+    .titulo {
+      margin-top: var(--e-16);
+    }
+
+    li::before,
+    li:last-child::after {
+      top: 0;
+      left: calc(var(--marca) / -2);
+      width: var(--marca);
+      height: 28px;
+      background:
+        var(--risco) center / var(--marca) var(--marca) no-repeat,
+        linear-gradient(var(--cor), var(--cor)) center / 1px 100% no-repeat;
+    }
+
+    li:last-child::after {
+      right: calc(var(--marca) / -2);
+      bottom: auto;
+      left: auto;
+    }
+  }
+
+  /* Desenho único. Só os traços se movem; o texto está sempre visível. */
+  .cota[data-estado='aguardando'] .medida::before,
+  .cota[data-estado='aguardando'] .medida::after {
+    transform: scale(0);
+  }
+
+  .cota[data-estado='desenhando'] .medida::before,
+  .cota[data-estado='desenhando'] .medida::after {
+    animation: tracar-vertical 0.3s ease-out backwards;
+    animation-delay: calc(var(--i) * 0.3s);
+  }
+
+  @media (min-width: 48rem) {
+    .cota[data-estado='desenhando'] .medida::before,
+    .cota[data-estado='desenhando'] .medida::after {
+      animation-name: tracar;
+    }
+  }
+
+  @keyframes tracar {
+    from {
+      transform: scale(0, 1);
+    }
+  }
+
+  @keyframes tracar-vertical {
+    from {
+      transform: scale(1, 0);
+    }
+  }
+</style>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        for (const { isIntersecting, target } of entradas) {
+          if (!isIntersecting) continue;
+          (target as HTMLElement).dataset.estado = 'desenhando';
+          observador.unobserve(target);
+        }
+      },
+      { threshold: 0.3 },
+    );
+    for (const cota of document.querySelectorAll<HTMLElement>('[data-cota]')) {
+      cota.dataset.estado = 'aguardando';
+      observador.observe(cota);
+    }
+  }
+</script>

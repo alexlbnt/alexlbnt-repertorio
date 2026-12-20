@@ -10,6 +10,13 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/alexandre-lopes-97352b287/',
     github: 'https://github.com/alexlbnt',
   },
+  // Em produção, só aparecem no menu as páginas com `pronta: true`.
+  menu: [
+    { texto: 'Trabalho', href: '/trabalho/', pronta: false },
+    { texto: 'Projetos', href: '/projetos/', pronta: false },
+    { texto: 'Sobre', href: '/sobre/', pronta: false },
+    { texto: 'Contato', href: '/contato/', pronta: false },
+  ],
   // Vira true só no lançamento (Sprint 5). Até lá, o site pede para não ser indexado.
   indexar: false,
 } as const;

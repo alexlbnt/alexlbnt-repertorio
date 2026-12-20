@@ -8,7 +8,7 @@ detalhamento técnico e o andamento.
 | Sprint | Entregas | Pronto quando | Situação |
 |---|---|---|---|
 | 0. Fundação | Git, Astro, TypeScript, CI, wrangler, changelog, deploy | Um push na `main` publica; rota inexistente devolve a 404; CI verde | Concluída: CI verde e deploy automático pela Cloudflare |
-| 1. Identidade | Tokens, fontes, layout, elementos blueprint | Visual aprovado no celular e no desktop; contraste AA; navegação por teclado | A fazer |
+| 1. Identidade | Tokens, fontes, layout, elementos blueprint | Visual aprovado no celular e no desktop; contraste AA; navegação por teclado | Concluída |
 | 2. Conteúdo | Schema, validações, Trabalho, página de caso, Projetos | Criar um MDX basta para publicar; conteúdo inválido quebra o build; rascunho não sai no site | A fazer |
 | 3. Páginas | Início, linha do tempo, Sobre, Contato | Rotas navegáveis de 320 px ao desktop; destaques vêm do conteúdo | A fazer |
 | 4. Divulgação | Open Graph, sitemap, JSON-LD, meta tags | Prévia validada no LinkedIn Post Inspector; dados estruturados válidos | A fazer |
@@ -31,10 +31,12 @@ src/
 ├─ assets/brand/             # marcas; placeholders sinalizados até chegarem
 ├─ assets/fonts/             # fontes versionadas, usadas no site e no Open Graph
 ├─ config/site.ts            # nome, frase-guia, menu, contatos, indexação
+├─ demo/                     # demonstração da identidade; só em `npm run dev`
 ├─ lib/repertorio.ts         # filtra rascunhos, ordena, monta URLs
+├─ lib/revisao.ts            # data do último commit, usada no carimbo
 ├─ lib/og/                   # modelo das imagens Open Graph
 ├─ styles/                   # tokens.css e global.css
-├─ components/blueprint/     # Grade, LinhaDeCota, Transferidor, Carimbo
+├─ components/blueprint/     # Grade, LinhaDeCota, Transferidor, Prancha, Carimbo
 ├─ components/conteudo/      # CardCaso, CardProjeto, FichaTecnica
 ├─ components/layout/        # Cabecalho, Rodape, Seo
 ├─ layouts/                  # Base e Caso
@@ -109,6 +111,7 @@ link; `TODO(alex)` gera aviso até a Sprint 5 e bloqueia o build depois.
 | `grafite-suave` | `#5A6669` | Texto secundário no papel | 5,5 |
 | `link` | `#1F5FA8` | Links e foco no papel | 5,9 |
 | `traco-papel` | `#7488A3` | Linhas no papel | 3,3 |
+| `grade` | `#162F54` | Linha fina da grade; a de 40 px usa o `marinho-claro` | decorativo |
 
 - **Tipografia:** Spectral no nome e nos títulos, IBM Plex Sans no texto, IBM Plex Mono só em
   cotas e carimbo (todas OFL).
@@ -119,10 +122,14 @@ link; `TODO(alex)` gera aviso até a Sprint 5 e bloqueia o build depois.
   vertical no celular). Desenha-se uma vez e respeita `prefers-reduced-motion`.
 - **Grade:** módulos de 8 e 40 px, só em áreas marinho, bem discreta.
 - **Transferidor:** arco parcial na capa e na 404.
-- **Carimbo:** rodapé em forma de selo de prancha, com página, autor e data de revisão reais.
+- **Carimbo:** rodapé em forma de selo de prancha, com página, autor e data de revisão reais
+  (a do último commit do site).
 - **"DET. A":** só quando identifica um destaque.
 
 ## Páginas
+
+Ao criar uma página do menu, marque `pronta: true` em `src/config/site.ts`: até lá, ela não
+aparece no menu em produção.
 
 | Rota | Conteúdo | Componentes |
 |---|---|---|

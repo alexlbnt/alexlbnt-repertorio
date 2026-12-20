@@ -1,0 +1,54 @@
+---
+/** Abertura de página: texto à esquerda e transferidor saindo do canto direito. */
+import Grade from './Grade.astro';
+import Transferidor from './Transferidor.astro';
+
+interface Props {
+  /** Ângulo marcado no transferidor. */
+  angulo?: number;
+}
+
+const { angulo } = Astro.props;
+---
+
+<Grade>
+  <div class="prancha conteudo">
+    <div class="texto"><slot /></div>
+    <div class="desenho"><Transferidor angulo={angulo} /></div>
+  </div>
+</Grade>
+
+<style>
+  .prancha {
+    display: grid;
+    padding-top: var(--e-48);
+  }
+
+  .texto > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  .desenho {
+    justify-self: end;
+    width: 280px;
+    margin-top: var(--e-24);
+  }
+
+  @media (min-width: 48rem) {
+    .prancha {
+      grid-template-columns: 1fr minmax(0, 30rem);
+      gap: var(--e-32);
+      padding-top: var(--e-32);
+    }
+
+    .texto {
+      align-self: center;
+      padding-block: var(--e-32);
+    }
+
+    .desenho {
+      width: 100%;
+      margin-top: 0;
+    }
+  }
+</style>

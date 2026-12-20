@@ -1,0 +1,21 @@
+---
+import Carimbo from '../blueprint/Carimbo.astro';
+
+interface Props {
+  pagina: string;
+}
+
+const { pagina } = Astro.props;
+---
+
+<footer class="marinho">
+  <div class="conteudo">
+    <Carimbo pagina={pagina} />
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: var(--e-32);
+  }
+</style>
