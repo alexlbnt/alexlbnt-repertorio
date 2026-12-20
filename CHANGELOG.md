@@ -5,6 +5,25 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não lançado]
 
+## [0.4.0] - 2026-12-20
+
+Sprint 3: páginas.
+
+### Adicionado
+
+- Início com apresentação, meta, linha do tempo em cota e destaques vindos do conteúdo.
+- Página Sobre, com a formação, a situação de cada certificação e o lado B.
+- Página Contato, com LinkedIn, e-mail e GitHub.
+- Sobre e Contato no menu em produção.
+- Texto pendente em página aparece só em `npm run dev`; no build avisa e, quando o site for
+  indexável, bloqueia.
+- Testes dos destaques, da linha do tempo, dos contatos e das pendências.
+
+### Corrigido
+
+- A linha de cota não se redesenha mais ao girar ou redimensionar a tela.
+- A capa não espreme mais o texto em tablets.
+
 ## [0.3.0] - 2026-12-20
 
 Sprint 2: conteúdo.
