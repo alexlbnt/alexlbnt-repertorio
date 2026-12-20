@@ -224,8 +224,12 @@ const { trechos } = Astro.props;
       (entradas) => {
         for (const { isIntersecting, target } of entradas) {
           if (!isIntersecting) continue;
-          (target as HTMLElement).dataset.estado = 'desenhando';
-          observador.unobserve(target);
+          const cota = target as HTMLElement;
+          cota.dataset.estado = 'desenhando';
+          observador.unobserve(cota);
+          // Sem o estado, mudar o tamanho ou girar a tela não repete o desenho.
+          const tracos = cota.getAnimations({ subtree: true }).map(({ finished }) => finished);
+          Promise.allSettled(tracos).then(() => delete cota.dataset.estado);
         }
       },
       { threshold: 0.3 },

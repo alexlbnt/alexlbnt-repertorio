@@ -36,7 +36,7 @@ const { angulo } = Astro.props;
 
   @media (min-width: 48rem) {
     .prancha {
-      grid-template-columns: 1fr minmax(0, 30rem);
+      grid-template-columns: minmax(0, 1fr) min(43%, 30rem);
       gap: var(--e-32);
       padding-top: var(--e-32);
     }
@@ -47,6 +47,7 @@ const { angulo } = Astro.props;
     }
 
     .desenho {
+      align-self: end;
       width: 100%;
       margin-top: 0;
     }
