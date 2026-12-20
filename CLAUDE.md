@@ -45,7 +45,7 @@ Leia-o inteiro antes de qualquer tarefa e mantenha-o atualizado quando uma decis
   - `wrangler.jsonc` com `assets.directory: "./dist"` e
     `assets.not_found_handling: "404-page"` (página `src/pages/404.astro`).
   - Build automático a partir do GitHub: build `npx astro build`, deploy `npx wrangler deploy`.
-- **Domínio:** nome `alexlbnt`; extensão a confirmar (provisório: `alexlbnt.com.br`).
+- **Domínio:** `alexlbnt.dev`, registrado na Name.com; o DNS deve ficar na Cloudflare.
   Configurado em um único lugar (`site` no `astro.config.ts`).
 - **Repositório público.** TypeScript fixado em 6.x até o `@astrojs/check` aceitar o 7.
 - React só é instalado quando surgir a primeira ilha interativa.

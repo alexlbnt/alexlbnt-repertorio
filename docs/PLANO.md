@@ -16,7 +16,8 @@ detalhamento técnico e o andamento.
 
 ## Pendências do Alexandre
 
-- Extensão do domínio (Sprint 5).
+- Apontar os nameservers do `alexlbnt.dev` (Name.com) para a Cloudflare; a rota entra no
+  `wrangler.jsonc` quando a zona estiver ativa.
 - Link do vídeo da live do IRRF 2026 (Sprint 2).
 - Textos dos três casos, já anonimizados (Sprints 2 a 5).
 - Foto para o Sobre: usar ou não (Sprint 3).

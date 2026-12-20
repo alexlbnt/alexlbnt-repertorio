@@ -7,6 +7,6 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   }
-  // Sprint 5, com o domínio ativo na Cloudflare:
-  // "routes": [{ "pattern": "DOMINIO", "custom_domain": true }]
+  // Ativar só quando a zona alexlbnt.dev estiver ativa na Cloudflare:
+  // "routes": [{ "pattern": "alexlbnt.dev", "custom_domain": true }]
 }
