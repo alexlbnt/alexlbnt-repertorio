@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+.dev.vars
+*.log
+.DS_Store
+
+# Textos ainda não anonimizados: nunca entram no repositório público
+/rascunhos/

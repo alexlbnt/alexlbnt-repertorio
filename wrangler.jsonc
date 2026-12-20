@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "alexlbnt-repertorio",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+  // Sprint 5, com o domínio ativo na Cloudflare:
+  // "routes": [{ "pattern": "DOMINIO", "custom_domain": true }]
+}

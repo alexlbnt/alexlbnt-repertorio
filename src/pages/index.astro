@@ -1,0 +1,10 @@
+---
+import { site } from '../config/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo={`${site.nome} (${site.marca})`}>
+  <h1>{site.nome}</h1>
+  <p>{site.fraseGuia}</p>
+  <p>Site em construção.</p>
+</Base>
