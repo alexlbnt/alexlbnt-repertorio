@@ -9,7 +9,7 @@ detalhamento técnico e o andamento.
 |---|---|---|---|
 | 0. Fundação | Git, Astro, TypeScript, CI, wrangler, changelog, deploy | Um push na `main` publica; rota inexistente devolve a 404; CI verde | Concluída: CI verde e deploy automático pela Cloudflare |
 | 1. Identidade | Tokens, fontes, layout, elementos blueprint | Visual aprovado no celular e no desktop; contraste AA; navegação por teclado | Concluída |
-| 2. Conteúdo | Schema, validações, Trabalho, página de caso, Projetos | Criar um MDX basta para publicar; conteúdo inválido quebra o build; rascunho não sai no site | A fazer |
+| 2. Conteúdo | Schema, validações, Trabalho, página de caso, Projetos | Criar um MDX basta para publicar; conteúdo inválido quebra o build; rascunho não sai no site | Concluída; os três casos seguem em rascunho |
 | 3. Páginas | Início, linha do tempo, Sobre, Contato | Rotas navegáveis de 320 px ao desktop; destaques vêm do conteúdo | A fazer |
 | 4. Divulgação | Open Graph, sitemap, JSON-LD, meta tags | Prévia validada no LinkedIn Post Inspector; dados estruturados válidos | A fazer |
 | 5. Lançamento | Textos finais, marcas, domínio, auditoria | Nenhum `TODO(alex)`; casos revisados; Lighthouse ≥ 95; `noindex` removido; versão 1.0.0 | A fazer |
@@ -17,8 +17,10 @@ detalhamento técnico e o andamento.
 ## Pendências do Alexandre
 
 - Redirecionar `www.alexlbnt.dev` para `alexlbnt.dev` no painel da Cloudflare.
-- Link do vídeo da live do IRRF 2026 (Sprint 2).
-- Textos dos três casos, já anonimizados (Sprints 2 a 5).
+- Link do vídeo da live do IRRF 2026, em `casos/live-irrf-2026.mdx`.
+- Textos dos três casos, já anonimizados (até a Sprint 5): responder às perguntas dos rascunhos.
+- Confirmar o status do Sísifo ("em produção") e do HG Painel ("em desenvolvimento"), que os
+  READMEs não informam.
 - Foto para o Sobre: usar ou não (Sprint 3).
 - Arquivos do selo e do emblema, de preferência em SVG (Sprint 5).
 
@@ -26,18 +28,20 @@ detalhamento técnico e o andamento.
 
 ```text
 src/
-├─ content.config.ts         # schema das coleções
+├─ content.config.ts         # coleção de conteúdo
 ├─ content/repertorio/       # casos/*.mdx e projetos/*.mdx
 ├─ assets/brand/             # marcas; placeholders sinalizados até chegarem
 ├─ assets/fonts/             # fontes versionadas, usadas no site e no Open Graph
 ├─ config/site.ts            # nome, frase-guia, menu, contatos, indexação
 ├─ demo/                     # demonstração da identidade; só em `npm run dev`
-├─ lib/repertorio.ts         # filtra rascunhos, ordena, monta URLs
+├─ lib/repertorio.ts         # filtra rascunhos, valida, ordena, monta URLs
+├─ lib/schema.ts             # campos de casos, projetos e notas
+├─ lib/validacao.ts          # regras do conteúdo publicado
 ├─ lib/revisao.ts            # data do último commit, usada no carimbo
 ├─ lib/og/                   # modelo das imagens Open Graph
 ├─ styles/                   # tokens.css e global.css
 ├─ components/blueprint/     # Grade, LinhaDeCota, Transferidor, Prancha, Carimbo
-├─ components/conteudo/      # CardCaso, CardProjeto, FichaTecnica
+├─ components/conteudo/      # Abertura, Lista, CardCaso, CardProjeto, FichaTecnica, Rascunho
 ├─ components/layout/        # Cabecalho, Rodape, Seo
 ├─ layouts/                  # Base e Caso
 └─ pages/                    # rotas, 404 e og/[...slug].png.ts
@@ -47,6 +51,8 @@ CSS próprio com variáveis, sem Tailwind. Seções futuras são páginas novas 
 coleção.
 
 ## Schema (Sprint 2)
+
+O código vigente está em `src/lib/schema.ts`; a coleção, em `src/content.config.ts`.
 
 ```ts
 import { defineCollection } from 'astro:content';
@@ -95,7 +101,11 @@ export const collections = {
 
 Validações do conteúdo publicado: posição de destaque sem repetição; todo caso com as seções
 contexto, desafio, meu papel, abordagem, resultado e aprendizado; todo projeto com ao menos um
-link; `TODO(alex)` gera aviso até a Sprint 5 e bloqueia o build depois.
+link; `TODO(alex)` gera aviso até a Sprint 5 e bloqueia o build depois (quando `indexar` virar
+`true` em `src/config/site.ts`). O schema vale também para rascunhos.
+
+Os rascunhos aparecem, sinalizados, só em `npm run dev`. Em `date`, o projeto usa o dia do
+primeiro commit.
 
 ## Design tokens (Sprint 1)
 
@@ -134,9 +144,9 @@ aparece no menu em produção.
 | Rota | Conteúdo | Componentes |
 |---|---|---|
 | `/` | Apresentação, meta, frase-guia, 3 destaques, linha do tempo | `Capa`, `Transferidor`, `CardCaso`, `CardProjeto`, `LinhaDoTempo` |
-| `/trabalho/` | Atuação e lista de casos | `CardCaso` |
-| `/trabalho/[slug]/` | Caso completo | `FichaTecnica`, `CorpoMdx`, `ProximoCaso` |
-| `/projetos/` | 5 cards para o repositório ou a demo | `CardProjeto`, `Status` |
+| `/trabalho/` | Atuação e lista de casos | `Abertura`, `Lista`, `CardCaso` |
+| `/trabalho/[slug]/` | Caso completo | `FichaTecnica` e layout `Caso`, com o próximo caso |
+| `/projetos/` | 5 cards para o repositório ou a demo | `Abertura`, `Lista`, `CardProjeto` |
 | `/sobre/` | Versão humana e lado B | `Retrato` (opcional), `LadoB` |
 | `/contato/` | LinkedIn, GitHub e e-mail, sem formulário | `ListaContatos` |
 | `/404` | Caminho de volta | `Transferidor` |

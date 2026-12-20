@@ -19,6 +19,15 @@ npm run preview   # site gerado, servido como na Cloudflare (rode o build antes)
 Com o `npm run dev`, a demonstração da identidade visual fica em `/demo/identidade/`. Ela não
 entra no site publicado.
 
+## Como publicar conteúdo
+
+Crie um arquivo `.mdx` em `src/content/repertorio/casos/` ou `projetos/`, seguindo um dos que já
+existem. Ele só vai para o site com `rascunho: false`. O build falha e cita o arquivo quando algo
+está inválido.
+
+Este repositório é público: rascunho também fica visível no GitHub. Texto ainda não anonimizado
+fica em `rascunhos/`, que o Git ignora.
+
 ## Documentação
 
 - [Plano e roadmap](docs/PLANO.md)
