@@ -2,18 +2,14 @@
 import Abertura from '../components/conteudo/Abertura.astro';
 import CardProjeto from '../components/conteudo/CardProjeto.astro';
 import Lista from '../components/conteudo/Lista.astro';
-import { site } from '../config/site';
+import { paginas } from '../config/paginas';
 import Base from '../layouts/Base.astro';
 import { listarProjetos } from '../lib/repertorio';
 
 const projetos = await listarProjetos();
 ---
 
-<Base
-  titulo={`Projetos | ${site.nome}`}
-  pagina="Projetos"
-  descricao="Projetos de software de Alexandre Lopes, com as tecnologias usadas e os links para os repositórios e as demos."
->
+<Base {...paginas.projetos}>
   <Abertura titulo="Projetos">
     <p>Projetos que desenvolvo, com o código disponível no GitHub.</p>
   </Abertura>

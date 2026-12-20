@@ -2,18 +2,14 @@
 import Abertura from '../../components/conteudo/Abertura.astro';
 import CardCaso from '../../components/conteudo/CardCaso.astro';
 import Lista from '../../components/conteudo/Lista.astro';
-import { site } from '../../config/site';
+import { paginas } from '../../config/paginas';
 import Base from '../../layouts/Base.astro';
 import { listarCasos } from '../../lib/repertorio';
 
 const casos = await listarCasos();
 ---
 
-<Base
-  titulo={`Trabalho | ${site.nome}`}
-  pagina="Trabalho"
-  descricao="Atuação e estudos de caso de Alexandre Lopes em folha de pagamento, prestação de contas e implantação de sistemas de gestão pública."
->
+<Base {...paginas.trabalho}>
   <Abertura titulo="Trabalho">
     <p>
       Sou Analista de Sistemas na Centi, que desenvolve um sistema de gestão pública, e

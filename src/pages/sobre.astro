@@ -2,7 +2,7 @@
 import Abertura from '../components/conteudo/Abertura.astro';
 import Pendencia from '../components/conteudo/Pendencia.astro';
 import Quadro from '../components/conteudo/Quadro.astro';
-import { site } from '../config/site';
+import { paginas } from '../config/paginas';
 import Base from '../layouts/Base.astro';
 
 const formacao = [
@@ -25,11 +25,7 @@ const ladoB = [
 ];
 ---
 
-<Base
-  titulo={`Sobre | ${site.nome}`}
-  pagina="Sobre"
-  descricao="Quem é Alexandre Lopes: o trabalho na Centi, a formação em computação e em projetos, e o lado B, com música, moto, cozinha e RPG."
->
+<Base {...paginas.sobre} pessoa>
   <Abertura titulo="Sobre">
     <p>
       Sou Alexandre Lopes, ou alexlbnt. Trabalho com sistemas de gestão pública, estudo Ciência da

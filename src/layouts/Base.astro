@@ -3,6 +3,7 @@ import { Font } from 'astro:assets';
 import selo from '../assets/brand/selo.svg';
 import Cabecalho from '../components/layout/Cabecalho.astro';
 import Rodape from '../components/layout/Rodape.astro';
+import Seo from '../components/layout/Seo.astro';
 import { site } from '../config/site';
 import '../styles/global.css';
 
@@ -11,12 +12,21 @@ interface Props {
   /** Nome curto da página, usado no carimbo. */
   pagina: string;
   descricao?: string;
-  /** Páginas sem endereço próprio, como a 404, não têm canonical. */
+  /** Páginas sem endereço próprio, como a 404, não têm canonical nem prévia de link. */
   canonica?: boolean;
+  tipo?: 'website' | 'article';
+  /** Inclui os dados estruturados (JSON-LD) sobre mim. */
+  pessoa?: boolean;
 }
 
-const { titulo, pagina, descricao = site.descricao, canonica = true } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site);
+const {
+  titulo,
+  pagina,
+  descricao = site.descricao,
+  canonica = true,
+  tipo = 'website',
+  pessoa = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -24,11 +34,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titulo}</title>
-    <meta name="description" content={descricao} />
+    <Seo {titulo} {pagina} {descricao} {canonica} {tipo} {pessoa} />
     <meta name="theme-color" content="#12294b" />
-    {!site.indexar && <meta name="robots" content="noindex" />}
-    {canonica && <link rel="canonical" href={url} />}
     <link rel="icon" type="image/svg+xml" href={selo.src} />
     <Font cssVariable="--fonte-titulo" preload />
     <Font cssVariable="--fonte-texto" preload={[{ weight: '400' }]} />

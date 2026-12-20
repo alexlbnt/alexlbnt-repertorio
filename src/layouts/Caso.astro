@@ -15,7 +15,7 @@ const { caso, proximo } = Astro.props;
 const { title, description, rascunho } = caso.data;
 ---
 
-<Base titulo={`${title} | ${site.nome}`} pagina={title} descricao={description}>
+<Base titulo={`${title} | ${site.nome}`} pagina={title} descricao={description} tipo="article">
   <Abertura titulo={title}>
     <p>{description}</p>
     {rascunho && <Rascunho />}

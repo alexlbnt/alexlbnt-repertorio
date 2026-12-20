@@ -100,6 +100,12 @@ stack: [Astro]
 
     const lista = readFileSync(join(copia, 'dist/trabalho/index.html'), 'utf8');
     expect(lista).toContain('href="/trabalho/caso-publicado/"');
+
+    // O caso publicado ganha imagem e entra no sitemap. A conferência abaixo, que olha nomes e
+    // conteúdo de todos os arquivos, garante que o rascunho não aparece em nenhum dos dois.
+    expect(existsSync(join(copia, 'dist/og/trabalho/caso-publicado.png'))).toBe(true);
+    const sitemap = readFileSync(join(copia, 'dist/sitemap-0.xml'), 'utf8');
+    expect(sitemap).toContain('/trabalho/caso-publicado/</loc>');
     expect(publicado(copia).match(/(caso|projeto)-(rascunho|sem-campo)/gi)).toBeNull();
   });
 

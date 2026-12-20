@@ -1,5 +1,6 @@
 // Confere o resultado do build: rode `npm run build` antes.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import config from '../astro.config';
 import { site } from '../src/config/site';
@@ -10,6 +11,11 @@ const listar = (pasta: string, extensao: string) =>
     .filter((arquivo) => arquivo.endsWith(extensao))
     .map((arquivo) => arquivo.replaceAll('\\', '/'));
 const paginas = listar('dist', '.html');
+// A 404 não tem endereço próprio: fica sem canonical, sem prévia de link e fora do sitemap.
+const comEndereco = paginas.filter((arquivo) => arquivo !== '404.html');
+const enderecoDe = (arquivo: string) => `${config.site}/${arquivo.replace(/index\.html$/, '')}`;
+const meta = (html: string, nome: string) =>
+  html.match(new RegExp(`<meta (?:property|name)="${nome}" content="([^"]*)"`))?.[1];
 
 describe('site gerado', () => {
   it.each(paginas)('%s tem idioma, título e descrição', (arquivo) => {
@@ -97,5 +103,62 @@ describe('site gerado', () => {
   it('é estático: leva os cabeçalhos e nenhum código de servidor', () => {
     expect(existsSync('dist/_headers')).toBe(true);
     expect(existsSync('dist/_worker.js')).toBe(false);
+  });
+
+  it.each(comEndereco)('%s aponta para uma imagem de prévia própria, de 1200x630', async (arquivo) => {
+    const html = ler(arquivo);
+    const imagem = meta(html, 'og:image');
+    expect(imagem).toMatch(new RegExp(`^${config.site}/og/.+\\.png$`));
+    const { format, width, height } = await sharp(`dist${new URL(imagem!).pathname}`).metadata();
+    expect({ format, width, height }).toEqual({ format: 'png', width: 1200, height: 630 });
+    expect(meta(html, 'og:image:width')).toBe('1200');
+    expect(meta(html, 'og:image:height')).toBe('630');
+    expect(meta(html, 'og:image:alt')).toBeTruthy();
+  });
+
+  it.each(listar('dist', '.png').filter((png) => png.startsWith('og/')))(
+    '%s mostra a assinatura dentro do quadro',
+    async (png) => {
+      const faixa = { left: 72, top: 500, width: 660, height: 100 };
+      const { channels } = await sharp(await sharp(`dist/${png}`).extract(faixa).toBuffer()).stats();
+      // O fundo, com a grade, não passa de 102 no canal azul.
+      expect(channels[2]!.max).toBeGreaterThan(200);
+    },
+  );
+
+  it('não repete nem gera imagem de prévia sem página', () => {
+    const usadas = comEndereco.map((arquivo) => new URL(meta(ler(arquivo), 'og:image')!).pathname);
+    expect(usadas.sort()).toEqual(listar('dist/og', '.png').map((png) => `/og/${png}`).sort());
+  });
+
+  it.each(comEndereco)('%s tem as meta tags da prévia de link', (arquivo) => {
+    const html = ler(arquivo);
+    expect(meta(html, 'og:url')).toBe(enderecoDe(arquivo));
+    expect(html).toContain(`<link rel="canonical" href="${enderecoDe(arquivo)}"`);
+    expect(meta(html, 'og:title')).toBe(html.match(/<title>([^<]+)</)![1]);
+    expect(meta(html, 'og:description')).toBe(meta(html, 'description'));
+    expect(meta(html, 'og:locale')).toBe('pt_BR');
+    expect(meta(html, 'twitter:card')).toBe('summary_large_image');
+  });
+
+  it('o sitemap lista todas as páginas com endereço, e só elas', () => {
+    const locais = (arquivo: string) =>
+      [...ler(arquivo).matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+    expect(locais('sitemap-index.xml')).toEqual([`${config.site}/sitemap-0.xml`]);
+    expect(locais('sitemap-0.xml').sort()).toEqual(comEndereco.map(enderecoDe).sort());
+    expect(ler('index.html')).toContain('<link rel="sitemap" href="/sitemap-index.xml"');
+  });
+
+  it.each(['index.html', 'sobre/index.html'])('%s descreve a pessoa em JSON-LD', (arquivo) => {
+    const json = ler(arquivo).match(/<script type="application\/ld\+json">(.+?)<\/script>/s)?.[1];
+    expect(JSON.parse(json ?? '{}')).toMatchObject({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: site.nome,
+      url: `${config.site}/`,
+      jobTitle: 'Analista de Sistemas',
+      worksFor: { '@type': 'Organization', name: 'Centi' },
+      sameAs: [site.contatos.linkedin, site.contatos.github],
+    });
   });
 });
