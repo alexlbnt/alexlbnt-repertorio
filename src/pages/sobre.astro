@@ -1,0 +1,78 @@
+---
+import Abertura from '../components/conteudo/Abertura.astro';
+import Pendencia from '../components/conteudo/Pendencia.astro';
+import Quadro from '../components/conteudo/Quadro.astro';
+import { site } from '../config/site';
+import Base from '../layouts/Base.astro';
+
+const formacao = [
+  {
+    termo: 'Ciência da Computação, PUC Goiás',
+    detalhe: 'Em curso, com formatura prevista para 2027',
+  },
+  { termo: 'Certificado de Gestão de Projetos do Google', detalhe: 'Em curso' },
+  { termo: 'PSM I', detalhe: 'Planejada' },
+  { termo: 'CAPM', detalhe: 'Planejada' },
+  { termo: 'PMP', detalhe: 'Planejada' },
+];
+
+const ladoB = [
+  { termo: 'Música', detalhe: 'Rock, Pink Floyd e MPB' },
+  { termo: 'Estrada', detalhe: 'Motociclismo' },
+  { termo: 'Cozinha', detalhe: 'Italiana' },
+  { termo: 'RPG', detalhe: 'Honra & Egoísmo, de minha autoria' },
+  { termo: 'História', detalhe: 'Alexandre, o Grande, e os Templários' },
+];
+---
+
+<Base
+  titulo={`Sobre | ${site.nome}`}
+  pagina="Sobre"
+  descricao="Quem é Alexandre Lopes: o trabalho na Centi, a formação em computação e em projetos, e o lado B, com música, moto, cozinha e RPG."
+>
+  <Abertura titulo="Sobre">
+    <p>
+      Sou Alexandre Lopes, ou alexlbnt. Trabalho com sistemas de gestão pública, estudo Ciência da
+      Computação e me preparo para ser Gerente de Projetos.
+    </p>
+  </Abertura>
+
+  <div class="faixa">
+    <div class="conteudo">
+      <section>
+        <h2>No trabalho</h2>
+        <Pendencia texto="como você chegou à Centi e por que quer ser Gerente de Projetos, em 2 a 4 frases" />
+        <p>
+          Na Centi, sou Analista de Sistemas. Meu dia a dia passa pelas fórmulas da folha de
+          pagamento, pelo suporte e pela liderança de duas implantações, em que coordeno a equipe e
+          converso com secretários, contadores e prefeitos.
+        </p>
+        <p><a href="/trabalho/">Ver minha atuação em detalhe</a></p>
+      </section>
+
+      <section>
+        <h2>Formação</h2>
+        <Quadro itens={formacao} />
+      </section>
+
+      <section>
+        <h2>Lado B</h2>
+        <p>O que ocupa o meu repertório fora do trabalho.</p>
+        <Pendencia texto="uma frase sua para cada item abaixo (qual moto, que prato, como nasceu o RPG)" />
+        <Quadro itens={ladoB} />
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  section + section {
+    margin-top: var(--e-64);
+  }
+
+  section > p > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

@@ -2,21 +2,10 @@
 /** Demonstração da identidade visual. Só existe em `npm run dev` (veja astro.config.ts). */
 import Emblema from '../assets/brand/emblema.svg';
 import Selo from '../assets/brand/selo.svg';
-import LinhaDeCota from '../components/blueprint/LinhaDeCota.astro';
 import Prancha from '../components/blueprint/Prancha.astro';
+import LinhaDoTempo from '../components/conteudo/LinhaDoTempo.astro';
 import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
-
-const trechos = [
-  {
-    medida: 'atual',
-    titulo: 'Trabalho',
-    detalhe: 'Analista de Sistemas, Folha e implantações',
-  },
-  { medida: 'até 2027', titulo: 'Estudos', detalhe: 'Ciência da Computação, PUC Goiás' },
-  { medida: 'em curso', titulo: 'Formação em Projetos', detalhe: 'Scrum, Kanban e PMI' },
-  { medida: 'meta', titulo: 'Gerente de Projetos', destaque: true },
-];
 
 const cores = [
   ['marinho', 'Capa, cabeçalho e rodapé'],
@@ -41,7 +30,7 @@ const cores = [
   <section class="marinho faixa">
     <div class="conteudo">
       <h2>Linha do tempo</h2>
-      <LinhaDeCota trechos={trechos} />
+      <LinhaDoTempo />
     </div>
   </section>
 
@@ -58,7 +47,7 @@ const cores = [
         Coordenação de equipe, reuniões com secretários, contadores e prefeitos, acompanhamento
         dos departamentos e gestão da migração de dados.
       </p>
-      <div class="cota-papel"><LinhaDeCota trechos={trechos} /></div>
+      <div class="cota-papel"><LinhaDoTempo /></div>
     </div>
   </section>
 

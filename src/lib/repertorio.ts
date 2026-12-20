@@ -35,11 +35,18 @@ async function carregar(): Promise<Item[]> {
 let noBuild: Promise<Item[]> | undefined;
 const repertorio = () => (__DESENVOLVIMENTO__ ? carregar() : (noBuild ??= carregar()));
 
-export const listarCasos = async () =>
-  (await repertorio()).filter((item): item is Caso => item.data.tipo === 'caso');
+export const ehCaso = (item: Item): item is Caso => item.data.tipo === 'caso';
+export const ehProjeto = (item: Item): item is Projeto => item.data.tipo === 'projeto';
 
-export const listarProjetos = async () =>
-  (await repertorio()).filter((item): item is Projeto => item.data.tipo === 'projeto');
+export const listarCasos = async () => (await repertorio()).filter(ehCaso);
+
+export const listarProjetos = async () => (await repertorio()).filter(ehProjeto);
+
+/** Até 3 itens do Início, na ordem do campo `destaque`. Rascunhos só entram em desenvolvimento. */
+export const listarDestaques = async () =>
+  (await repertorio())
+    .filter((item): item is Caso | Projeto => !!item.data.destaque && (ehCaso(item) || ehProjeto(item)))
+    .sort((a, b) => a.data.destaque! - b.data.destaque!);
 
 /** `casos/minha-implantacao` vira `minha-implantacao`. */
 export const slugDe = ({ id }: Item) => id.split('/').pop()!;

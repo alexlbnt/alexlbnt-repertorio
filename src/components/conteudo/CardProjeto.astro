@@ -4,9 +4,12 @@ import Rascunho from './Rascunho.astro';
 
 interface Props {
   projeto: Projeto;
+  /** Nível do título, conforme a seção em que o card aparece. */
+  titulo?: 'h2' | 'h3';
 }
 
 const { title, description, status, stack, links, rascunho } = Astro.props.projeto.data;
+const Titulo = Astro.props.titulo ?? 'h2';
 
 const textoDoStatus = {
   'em-desenvolvimento': 'Em desenvolvimento',
@@ -25,7 +28,7 @@ const acoes = [
 <article>
   <div>
     {rascunho && <Rascunho />}
-    <h2>{title}</h2>
+    <Titulo class="nome">{title}</Titulo>
     <p class="status">{textoDoStatus}</p>
   </div>
   <div>
@@ -53,8 +56,11 @@ const acoes = [
     padding: var(--e-24);
   }
 
-  h2 {
+  .nome {
     margin-bottom: var(--e-4);
+  }
+
+  h2.nome {
     font-size: var(--t-28);
   }
 

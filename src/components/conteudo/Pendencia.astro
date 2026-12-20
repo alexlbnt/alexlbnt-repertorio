@@ -1,0 +1,30 @@
+---
+/**
+ * Texto que falta numa página. Aparece só em `npm run dev`; no build, avisa e não deixa rastro.
+ * Com o site indexável (Sprint 5), quebra o build, como o TODO(alex) do conteúdo em MDX.
+ */
+import { site } from '../../config/site';
+
+interface Props {
+  texto: string;
+}
+
+const { texto } = Astro.props;
+
+if (!__DESENVOLVIMENTO__) {
+  const aviso = `${Astro.url.pathname}: TODO(alex): ${texto}`;
+  if (site.indexar) throw new Error(`Página com texto pendente: ${aviso}`);
+  console.warn(`[página] ${aviso}`);
+}
+---
+
+{__DESENVOLVIMENTO__ && <p>TODO(alex): {texto}</p>}
+
+<style>
+  p {
+    padding: var(--e-8) var(--e-16);
+    border: var(--fino) dashed var(--linha);
+    color: var(--texto-suave);
+    font-size: var(--t-16);
+  }
+</style>

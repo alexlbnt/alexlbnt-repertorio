@@ -1,0 +1,31 @@
+---
+import Abertura from '../components/conteudo/Abertura.astro';
+import Quadro from '../components/conteudo/Quadro.astro';
+import { site } from '../config/site';
+import Base from '../layouts/Base.astro';
+
+const { email, linkedin, github } = site.contatos;
+const semProtocolo = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const canais = [
+  { termo: 'LinkedIn', detalhe: semProtocolo(linkedin), href: linkedin },
+  { termo: 'E-mail', detalhe: email, href: `mailto:${email}` },
+  { termo: 'GitHub', detalhe: semProtocolo(github), href: github },
+];
+---
+
+<Base
+  titulo={`Contato | ${site.nome}`}
+  pagina="Contato"
+  descricao="Fale com Alexandre Lopes pelo LinkedIn ou por e-mail e veja o código dos projetos no GitHub."
+>
+  <Abertura titulo="Contato">
+    <p>Fale comigo pelo LinkedIn ou por e-mail. O código dos meus projetos está no GitHub.</p>
+  </Abertura>
+
+  <div class="faixa">
+    <div class="conteudo">
+      <Quadro itens={canais} />
+    </div>
+  </div>
+</Base>
