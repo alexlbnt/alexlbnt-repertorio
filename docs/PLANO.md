@@ -11,11 +11,12 @@ detalhamento técnico e o andamento.
 | 1. Identidade | Tokens, fontes, layout, elementos blueprint | Visual aprovado no celular e no desktop; contraste AA; navegação por teclado | Concluída |
 | 2. Conteúdo | Schema, validações, Trabalho, página de caso, Projetos | Criar um MDX basta para publicar; conteúdo inválido quebra o build; rascunho não sai no site | Concluída; os três casos seguem em rascunho |
 | 3. Páginas | Início, linha do tempo, Sobre, Contato | Rotas navegáveis de 320 px ao desktop; destaques vêm do conteúdo | Concluída; o Início mostra 1 dos 3 destaques até os casos saírem do rascunho |
-| 4. Divulgação | Open Graph, sitemap, JSON-LD, meta tags | Prévia validada no LinkedIn Post Inspector; dados estruturados válidos | A fazer |
+| 4. Divulgação | Open Graph, sitemap, JSON-LD, meta tags | Prévia validada no LinkedIn Post Inspector; dados estruturados válidos | Implementada; falta validar a prévia no Post Inspector depois do deploy |
 | 5. Lançamento | Textos finais, marcas, domínio, auditoria | Nenhum `TODO(alex)`; casos revisados; Lighthouse ≥ 95; `noindex` removido; versão 1.0.0 | A fazer |
 
 ## Pendências do Alexandre
 
+- Validar a prévia de link no LinkedIn Post Inspector, depois do deploy da Sprint 4.
 - Redirecionar `www.alexlbnt.dev` para `alexlbnt.dev` no painel da Cloudflare.
 - Textos dos três casos, já anonimizados (até a Sprint 5): responder às perguntas dos rascunhos.
 - Foto para o Sobre: usar ou não. A página foi feita sem foto.
@@ -30,6 +31,7 @@ src/
 ├─ content/repertorio/       # casos/*.mdx e projetos/*.mdx
 ├─ assets/brand/             # marcas; placeholders sinalizados até chegarem
 ├─ assets/fonts/             # fontes versionadas, usadas no site e no Open Graph
+├─ config/paginas.ts         # título e descrição das páginas fixas
 ├─ config/site.ts            # nome, frase-guia, menu, contatos, indexação
 ├─ demo/                     # demonstração da identidade; só em `npm run dev`
 ├─ lib/repertorio.ts         # filtra rascunhos, valida, ordena, monta URLs
@@ -37,6 +39,7 @@ src/
 ├─ lib/validacao.ts          # regras do conteúdo publicado
 ├─ lib/revisao.ts            # data do último commit, usada no carimbo
 ├─ lib/og/                   # modelo das imagens Open Graph
+├─ lib/transferidor.ts       # geometria do transferidor, no site e no Open Graph
 ├─ styles/                   # tokens.css e global.css
 ├─ components/blueprint/     # Grade, LinhaDeCota, Transferidor, Prancha, Carimbo
 ├─ components/conteudo/      # Abertura, Lista, CardCaso, CardProjeto, FichaTecnica, LinhaDoTempo,
@@ -137,6 +140,7 @@ primeiro commit.
 
 ## Páginas
 
+Toda página fixa tem título e descrição em `src/config/paginas.ts`; a imagem de prévia sai dali.
 Ao criar uma página do menu, marque `pronta: true` em `src/config/site.ts`: até lá, ela não
 aparece no menu em produção.
 
@@ -161,6 +165,8 @@ build e o bloqueia quando `indexar` virar `true`.
 
 ## Open Graph (Sprint 4)
 
-Rota estática `/og/[...slug].png`: Satori monta o desenho e Sharp converte para PNG de
-1200×630. Uma imagem por página e por caso (8 no MVP). O CI confere se cada página aponta para
+Rota estática `/og/[...slug].png`: Satori monta o texto e Sharp junta o fundo e gera o PNG de
+1200×630. Uma imagem por página e por caso (8 no MVP; 5 enquanto os casos são rascunho). A 404 não
+tem endereço próprio, então fica sem prévia e fora do sitemap. O Satori não lê WOFF2: por isso as
+três fontes usadas na imagem também estão versionadas em WOFF. O CI confere se cada página aponta para
 uma imagem existente, com URL absoluta e dimensões corretas.

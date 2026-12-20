@@ -5,6 +5,23 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não lançado]
 
+## [0.5.0] - 2026-12-20
+
+Sprint 4: divulgação.
+
+### Adicionado
+
+- Imagem de prévia de link (Open Graph) para cada página e cada caso, gerada no build em estilo
+  blueprint, com 1200x630.
+- Meta tags de prévia de link em todas as páginas, menos na 404.
+- Sitemap com as páginas publicadas.
+- Dados estruturados (JSON-LD `Person`) no Início e no Sobre.
+- Testes das imagens, das meta tags, do sitemap e dos dados estruturados, inclusive com rascunhos.
+
+### Alterado
+
+- Títulos e descrições das páginas fixas ficam em `src/config/paginas.ts`.
+
 ## [0.4.0] - 2026-12-20
 
 Sprint 3: páginas.
