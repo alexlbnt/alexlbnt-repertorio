@@ -10,7 +10,10 @@ import { listarProjetos, slugDe } from '../../lib/repertorio';
 
 const projetos = await listarProjetos();
 const vitrine = projetos.find(({ data }) => data.vitrine);
-const demais = projetos.filter((projeto) => projeto !== vitrine);
+// Projetos com cliente real abrem a lista; o resto segue a ordem por data.
+const demais = projetos
+  .filter((projeto) => projeto !== vitrine)
+  .sort((a, b) => Number(!!b.data.cliente) - Number(!!a.data.cliente));
 
 /** Ilustração da vitrine, por projeto. Sem uma, a vitrine fica só com o texto. */
 const ilustracoes: Record<string, typeof RelogioEzio> = { ezio: RelogioEzio };

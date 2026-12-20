@@ -37,6 +37,8 @@ const projeto = base.extend({
   stack: z.array(z.string()).min(1),
   /** Fixa o projeto no topo de Projetos, com card ampliado. Um por vez. */
   vitrine: z.boolean().default(false),
+  /** Cliente real que usa o projeto. Com ele, o card abre a lista de Projetos, realçado. */
+  cliente: z.string().optional(),
 });
 
 const nota = base.extend({ tipo: z.literal('nota') });
