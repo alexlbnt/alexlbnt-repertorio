@@ -51,3 +51,16 @@ export const listarDestaques = async () =>
 /** `casos/minha-implantacao` vira `minha-implantacao`. */
 export const slugDe = ({ id }: Item) => id.split('/').pop()!;
 export const urlDoCaso = (caso: Caso) => `/trabalho/${slugDe(caso)}/`;
+
+/** Projeto com texto no corpo do MDX ganha página própria; sem texto, é só card. */
+export const temPagina = ({ body = '' }: Projeto) =>
+  body.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').trim().length > 0;
+export const urlDoProjeto = (projeto: Projeto) => `/projetos/${slugDe(projeto)}/`;
+export const listarProjetosComPagina = async () => (await listarProjetos()).filter(temPagina);
+
+export const textoDoStatus: Record<Projeto['data']['status'], string> = {
+  'em-desenvolvimento': 'Em desenvolvimento',
+  'em-producao': 'Em produção',
+  pausado: 'Pausado',
+  concluido: 'Concluído',
+};

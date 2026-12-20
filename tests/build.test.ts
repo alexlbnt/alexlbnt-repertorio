@@ -35,7 +35,7 @@ describe('site gerado', () => {
     expect(ler('404.html')).not.toContain('rel="canonical"');
   });
 
-  it('publica as páginas de Trabalho e Projetos, com os 5 projetos e seus links', () => {
+  it('publica as páginas de Trabalho e Projetos, com os 7 projetos e seus links', () => {
     expect(paginas).toContain('trabalho/index.html');
     const html = ler('projetos/index.html');
     const links = [...html.matchAll(/<a [^>]*href="(https:[^"]+)"[^>]*data-link="(\w+)"/g)].map(
@@ -43,13 +43,39 @@ describe('site gerado', () => {
     );
     expect(links.sort()).toEqual([
       'demo https://aurora-store-web.vercel.app',
+      'demo https://ezio-assistente.vercel.app',
+      'demo https://la-cucina-brasiliana.vercel.app',
       'demo https://sisifo-two.vercel.app',
+      'repo https://github.com/alexlbnt/Ezio-Brain',
       'repo https://github.com/alexlbnt/UpOn',
       'repo https://github.com/alexlbnt/aurora-store-web',
       'repo https://github.com/alexlbnt/hg-painel',
+      'repo https://github.com/alexlbnt/la-cucina-brasiliana',
       'repo https://github.com/alexlbnt/painel-de-implantacao',
       'repo https://github.com/alexlbnt/sisifo',
     ]);
+  });
+
+  it('abre Projetos com o Ezio na vitrine, ligado à página dele', () => {
+    const html = ler('projetos/index.html').split('<main')[1]!;
+    const vitrine = html.indexOf('id="vitrine"');
+    expect(vitrine).toBeGreaterThan(-1);
+    expect(vitrine).toBeLessThan(html.indexOf('id="outros"'));
+    expect(html.slice(vitrine, html.indexOf('id="outros"'))).toContain('href="/projetos/ezio/"');
+
+    const ezio = ler('projetos/ezio/index.html');
+    expect(ezio).toContain('href="https://github.com/alexlbnt/ezio-site"');
+    for (const secao of ['Por que criei', 'Como funciona', 'A parte mais difícil', 'O que aprendi']) {
+      expect(ezio).toContain(`>${secao}</h2>`);
+    }
+  });
+
+  it('só dá página aos projetos com texto no MDX', () => {
+    expect(listar('dist/projetos', '.html').sort()).toEqual(['ezio/index.html', 'index.html']);
+  });
+
+  it('liga a cozinha do Sobre ao cardápio', () => {
+    expect(ler('sobre/index.html')).toContain('href="https://la-cucina-brasiliana.vercel.app"');
   });
 
   it('publica Início, Sobre e Contato, todos no menu', () => {

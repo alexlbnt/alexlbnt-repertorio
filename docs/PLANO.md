@@ -13,6 +13,7 @@ detalhamento técnico e o andamento.
 | 3. Páginas | Início, linha do tempo, Sobre, Contato | Rotas navegáveis de 320 px ao desktop; destaques vêm do conteúdo | Concluída; o Início mostra 1 dos 3 destaques até os casos saírem do rascunho |
 | 4. Divulgação | Open Graph, sitemap, JSON-LD, meta tags | Prévia validada no LinkedIn Post Inspector; dados estruturados válidos | Concluída |
 | 5. Lançamento | Textos finais, marcas, domínio, auditoria | Nenhum `TODO(alex)`; casos revisados; Lighthouse ≥ 95; `noindex` removido; versão 1.0.0 | Concluída: 1.0.0 no ar, com 2 dos 3 casos; a segunda implantação segue em rascunho |
+| 6. Ezio e cardápio | Projeto com página própria, vitrine em Projetos, página do Ezio com diagrama e desenho do relógio, card do La cucina brasiliana, link no Sobre | Ezio no topo de Projetos e em `/projetos/ezio/`; 7 projetos; prévia de link própria; versão 1.1.0 | Concluída |
 
 ## Pendências do Alexandre
 
@@ -41,9 +42,10 @@ src/
 ├─ styles/                   # tokens.css e global.css
 ├─ components/blueprint/     # Grade, LinhaDeCota, Transferidor, Prancha, Carimbo
 ├─ components/conteudo/      # Abertura, Lista, CardCaso, CardProjeto, FichaTecnica, LinhaDoTempo,
-│                           # Quadro, Rascunho, Pendencia
+│                           # Quadro, Rascunho, Pendencia, VitrineProjeto
+├─ components/ilustracoes/   # desenhos de um projeto: EcossistemaEzio, RelogioEzio e o detalhe
 ├─ components/layout/        # Cabecalho, Rodape, Seo
-├─ layouts/                  # Base e Caso
+├─ layouts/                  # Base, Leitura (ficha ao lado) e, sobre ela, Caso e Projeto
 └─ pages/                    # rotas, 404, robots.txt.ts e og/[...slug].png.ts
 ```
 
@@ -71,6 +73,7 @@ const base = z.object({
     repo: z.url().optional(),
     demo: z.url().optional(),
     externo: z.url().optional(),
+    outros: z.array(z.object({ texto: z.string(), url: z.url() })).optional(), // Sprint 6
   }).default({}),
   rascunho: z.boolean().default(true),
 });
@@ -87,6 +90,7 @@ const projeto = base.extend({
   tipo: z.literal('projeto'),
   status: z.enum(['em-desenvolvimento', 'em-producao', 'pausado', 'concluido']),
   stack: z.array(z.string()).min(1),
+  vitrine: z.boolean().default(false), // Sprint 6: fixo no topo de Projetos
 });
 
 const nota = base.extend({ tipo: z.literal('nota') });
@@ -101,11 +105,16 @@ export const collections = {
 
 Validações do conteúdo publicado: posição de destaque sem repetição; todo caso com as seções
 contexto, desafio, meu papel, abordagem, resultado e aprendizado; todo projeto com ao menos um
-link; `TODO(alex)` em conteúdo publicado bloqueia o build desde a 1.0.0 (`indexar: true` em
+link; no máximo um projeto em vitrine; `TODO(alex)` em conteúdo publicado bloqueia o build desde a 1.0.0 (`indexar: true` em
 `src/config/site.ts`); em rascunho, não. O schema vale também para rascunhos.
 
 Os rascunhos aparecem, sinalizados, só em `npm run dev`. Em `date`, o projeto usa o dia do
 primeiro commit.
+
+Projeto com texto no corpo do MDX ganha página em `/projetos/[slug]/`, com ficha técnica e
+prévia de link próprias (Sprint 6); sem texto, é só card. Não há seções obrigatórias: cada
+projeto conta a própria história. Os desenhos de um projeto ficam em `components/ilustracoes/`
+e são importados pelo MDX.
 
 ## Design tokens (Sprint 1)
 
@@ -147,7 +156,8 @@ aparece no menu em produção.
 | `/` | Apresentação, meta, frase-guia, linha do tempo, 3 destaques | `Prancha`, `LinhaDoTempo`, `Lista`, `CardCaso`, `CardProjeto` |
 | `/trabalho/` | Atuação e lista de casos | `Abertura`, `Lista`, `CardCaso` |
 | `/trabalho/[slug]/` | Caso completo | `FichaTecnica` e layout `Caso`, com o próximo caso |
-| `/projetos/` | 5 cards para o repositório ou a demo | `Abertura`, `Lista`, `CardProjeto` |
+| `/projetos/` | Vitrine (Ezio) e 6 cards para o repositório ou a demo | `Abertura`, `VitrineProjeto`, `Lista`, `CardProjeto` |
+| `/projetos/[slug]/` | Projeto com página: hoje, só o Ezio | `FichaTecnica` e layout `Projeto` |
 | `/sobre/` | Versão humana e lado B | `Abertura`, `Quadro`, `Pendencia` |
 | `/contato/` | LinkedIn, GitHub e e-mail, sem formulário | `Abertura`, `Quadro` |
 | `/404` | Caminho de volta | `Transferidor` |
@@ -164,7 +174,7 @@ build e o bloqueia quando `indexar` virar `true`.
 ## Open Graph (Sprint 4)
 
 Rota estática `/og/[...slug].png`: Satori monta o texto e Sharp junta o fundo e gera o PNG de
-1200×630. Uma imagem por página e por caso (8 no MVP; 5 enquanto os casos são rascunho). A 404 não
+1200×630. Uma imagem por página, por caso e por projeto com página (desde a Sprint 6). A 404 não
 tem endereço próprio, então fica sem prévia e fora do sitemap. O Satori não lê WOFF2: por isso as
 três fontes usadas na imagem também estão versionadas em WOFF. O CI confere se cada página aponta para
 uma imagem existente, com URL absoluta e dimensões corretas.

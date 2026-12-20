@@ -5,6 +5,24 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não lançado]
 
+## [1.1.0] - 2026-12-20
+
+Sprint 6: Ezio e cardápio.
+
+### Adicionado
+
+- Ezio em vitrine no topo de Projetos, com o desenho do relógio, e página própria em
+  `/projetos/ezio/`: por que criei, trajetória em cota, diagrama do ecossistema (serviços, PC e
+  relógio), o relógio com as peças numeradas, a parte mais difícil e o que aprendi.
+- La cucina brasiliana, o cardápio, como card de projeto; a "Cozinha" do Sobre leva a ele.
+- Projeto com texto no MDX ganha página, ficha técnica e prévia de link próprias.
+- Campos `vitrine` (um projeto por vez) e `links.outros`, para um segundo repositório.
+
+### Alterado
+
+- Casos e projetos compartilham o layout `Leitura`; a ficha técnica recebe as linhas prontas.
+- A página Projetos passou para `src/pages/projetos/index.astro`.
+
 ### Removido
 
 - Selo repetido no topo do Início; a marca continua no cabeçalho, no favicon e no carimbo.

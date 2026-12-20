@@ -1,5 +1,5 @@
 ---
-import type { Projeto } from '../../lib/repertorio';
+import { temPagina, textoDoStatus, urlDoProjeto, type Projeto } from '../../lib/repertorio';
 import Rascunho from './Rascunho.astro';
 
 interface Props {
@@ -8,17 +8,16 @@ interface Props {
   titulo?: 'h2' | 'h3';
 }
 
-const { title, description, status, stack, links, rascunho } = Astro.props.projeto.data;
+const { projeto } = Astro.props;
+const { title, description, status, stack, links, rascunho } = projeto.data;
 const Titulo = Astro.props.titulo ?? 'h2';
 
-const textoDoStatus = {
-  'em-desenvolvimento': 'Em desenvolvimento',
-  'em-producao': 'Em produção',
-  pausado: 'Pausado',
-  concluido: 'Concluído',
-}[status];
-
 const acoes = [
+  {
+    tipo: 'pagina',
+    texto: 'Conhecer o projeto',
+    href: temPagina(projeto) ? urlDoProjeto(projeto) : undefined,
+  },
   { tipo: 'demo', texto: 'Abrir demo', href: links.demo },
   { tipo: 'repo', texto: 'Ver repositório', href: links.repo },
   { tipo: 'externo', texto: 'Abrir link', href: links.externo },
@@ -29,7 +28,7 @@ const acoes = [
   <div>
     {rascunho && <Rascunho />}
     <Titulo class="nome">{title}</Titulo>
-    <p class="status">{textoDoStatus}</p>
+    <p class="status">{textoDoStatus[status]}</p>
   </div>
   <div>
     <p>{description}</p>

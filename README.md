@@ -23,7 +23,8 @@ entra no site publicado.
 
 Crie um arquivo `.mdx` em `src/content/repertorio/casos/` ou `projetos/`, seguindo um dos que já
 existem. Ele só vai para o site com `rascunho: false`. O build falha e cita o arquivo quando algo
-está inválido.
+está inválido. Um projeto com texto no corpo do MDX ganha página própria, como o
+`projetos/ezio.mdx`; sem texto, aparece só como card.
 
 Este repositório é público: rascunho também fica visível no GitHub. Texto ainda não anonimizado
 fica em `rascunhos/`, que o Git ignora.

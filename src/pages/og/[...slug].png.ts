@@ -3,7 +3,12 @@ import { paginas } from '../../config/paginas';
 import { site } from '../../config/site';
 import { nomeDaImagem } from '../../lib/og/endereco';
 import { desenhar, type Cartao } from '../../lib/og/imagem';
-import { listarCasos, urlDoCaso } from '../../lib/repertorio';
+import {
+  listarCasos,
+  listarProjetosComPagina,
+  urlDoCaso,
+  urlDoProjeto,
+} from '../../lib/repertorio';
 
 type Conteudo = Omit<Cartao, 'dominio'>;
 
@@ -26,6 +31,10 @@ export const getStaticPaths = (async () => {
     ...(await listarCasos()).map((caso): [string, Conteudo] => [
       urlDoCaso(caso),
       { titulo: caso.data.title, texto: caso.data.description, assinatura: site.nome },
+    ]),
+    ...(await listarProjetosComPagina()).map((projeto): [string, Conteudo] => [
+      urlDoProjeto(projeto),
+      { titulo: projeto.data.title, texto: projeto.data.description, assinatura: site.nome },
     ]),
   ];
   return cartoes.map(([caminho, cartao]) => ({

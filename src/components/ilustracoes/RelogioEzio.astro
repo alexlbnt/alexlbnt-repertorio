@@ -1,0 +1,163 @@
+---
+/**
+ * O relógio do Ezio em traço de planta técnica, redesenhado a partir do desenho do site do Ezio
+ * (alexlbnt/ezio-site), que foi feito com base em fotos do aparelho. Na tela, os olhos na
+ * expressão "normal", com as proporções de Ezio.Ilha/Visual/Olhos.xaml.cs (quadro de 40 x 16).
+ * Feito para fundo marinho. Com `baloes`, numera as peças para a legenda que vem ao lado.
+ */
+interface Props {
+  baloes?: boolean;
+}
+
+const { baloes = false } = Astro.props;
+
+// Tela útil de 316 x 126,4 (proporção 40:16), com o canto em (50, 206): escala 7,9.
+const escala = 7.9;
+const olho = { largura: 12 * escala, altura: 9 * escala };
+const olhos = [9, 31].map((centro) => ({
+  x: 50 + centro * escala - olho.largura / 2,
+  y: 206 + 8 * escala - olho.altura / 2,
+}));
+
+const pecas = [
+  { n: 1, ponto: [207, 154], cotovelo: [207, -24], balao: [207, -24] },
+  { n: 2, ponto: [267, 86], cotovelo: [267, -24], balao: [267, -24] },
+  { n: 3, ponto: [448, 265], cotovelo: [520, 200], balao: [600, 200] },
+  { n: 4, ponto: [548, 380], cotovelo: [548, 380], balao: [600, 380] },
+  { n: 5, ponto: [279, 480], cotovelo: [279, 590], balao: [279, 590] },
+];
+---
+
+<svg
+  class="relogio"
+  viewBox={baloes ? '0 -56 640 676' : '0 -12 600 572'}
+  aria-hidden="true"
+  focusable="false"
+>
+  <g class="traco">
+    <!-- hastes, onde prende a pulseira -->
+    <path d="M70 60V14h49v46M317 60V14h39v46M70 500v46h49v-46M317 500v46h39v-46" />
+    <!-- antena flexível -->
+    <path d="M400 316C440 318 455 322 494 344" />
+    <g transform="rotate(-9 515 425)">
+      <rect x="484" y="338" width="62" height="178" rx="4" />
+      <path d="M515 350V410M505 410h20v16h-20zM505 440h20v16h-20z" />
+    </g>
+    <!-- disco lateral -->
+    <circle class="serrilha" cx="402" cy="265" r="46" />
+    <circle cx="402" cy="265" r="38" />
+  </g>
+
+  <!-- placa frontal -->
+  <rect class="placa" x="10" y="50" width="396" height="460" rx="24" />
+  <g class="traco">
+    <g>
+      <circle cx="38" cy="78" r="15" /><path d="M31 71l14 14M45 71l-14 14" />
+      <circle cx="370" cy="78" r="15" /><path d="M363 71l14 14M377 71l-14 14" />
+      <circle cx="42" cy="480" r="15" /><path d="M35 473l14 14M49 473l-14 14" />
+      <circle cx="370" cy="478" r="15" /><path d="M363 471l14 14M377 471l-14 14" />
+    </g>
+    <rect x="103" y="78" width="81" height="58" />
+    <rect x="121" y="84" width="46" height="46" rx="3" />
+    <rect x="230" y="78" width="74" height="58" />
+    <path d="M152 382V404M269 382V404M152 393H269" />
+    <g>
+      {
+        [243, 267, 291, 315].flatMap((x) => [
+          <circle cx={x} cy="445" r="6" />,
+          <circle cx={x} cy="469" r="6" />,
+        ])
+      }
+    </g>
+  </g>
+  <!-- vidro da tela OLED -->
+  <path class="tela" d="M37 154H378V385H286V412H135V385H37Z" />
+  <g class="olhos">
+    {olhos.map(({ x, y }) => <rect {x} {y} width={olho.largura} height={olho.altura} rx="6" />)}
+  </g>
+  <!-- LED RGB -->
+  <circle class="led" cx="267" cy="107" r="21" />
+
+  {
+    baloes && (
+      <g class="baloes">
+        {pecas.map(({ n, ponto, cotovelo, balao }) => (
+          <g>
+            <path d={`M${ponto.join(' ')}L${cotovelo.join(' ')}L${balao.join(' ')}`} />
+            <circle cx={balao[0]} cy={balao[1]} r="18" />
+            <text x={balao[0]} y={balao[1]} dy="0.35em">
+              {n}
+            </text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .relogio {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .traco,
+  .placa,
+  .tela,
+  .led,
+  .baloes path,
+  .baloes circle {
+    fill: none;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .traco {
+    stroke: var(--linha);
+    stroke-width: 1.5;
+  }
+
+  .serrilha {
+    stroke-dasharray: 5 4.63;
+    stroke-width: 6;
+  }
+
+  .placa,
+  .tela {
+    stroke: var(--texto);
+    stroke-width: 1.5;
+  }
+
+  .tela {
+    fill: var(--marinho-claro);
+  }
+
+  .olhos,
+  .led {
+    fill: var(--destaque);
+  }
+
+  .led {
+    stroke: var(--texto);
+    stroke-width: 1.5;
+  }
+
+  .baloes path,
+  .baloes circle {
+    stroke: var(--texto);
+    stroke-width: 1;
+  }
+
+  .baloes circle {
+    fill: var(--fundo);
+  }
+
+  .baloes text {
+    fill: var(--texto);
+    font-family: var(--fonte-cota);
+    font-size: 20px;
+    text-anchor: middle;
+  }
+</style>

@@ -55,6 +55,7 @@ describe('schema', () => {
     ['destaque fora de 1 a 3', { ...caso, destaque: 4 }],
     ['projeto sem stack', { ...projeto, stack: [] }],
     ['link que não é URL', { ...projeto, links: { repo: 'meu-repo' } }],
+    ['link extra sem texto', { ...projeto, links: { outros: [{ url: 'https://example.com' }] } }],
   ])('recusa %s', (_, dados) => {
     expect(schema.safeParse(dados).success).toBe(false);
   });
@@ -94,6 +95,16 @@ describe('validações do conteúdo publicado', () => {
   it('recusa projeto sem link', () => {
     const [erro] = erros(item({ ...projeto, links: {} }, '', 'projetos/teste'));
     expect(erro).toContain('projetos/teste');
+  });
+
+  it('recusa duas vitrines e cita os dois arquivos', () => {
+    const [erro, ...resto] = erros(
+      item({ ...projeto, vitrine: true }, '', 'projetos/a'),
+      item({ ...projeto, vitrine: true }, '', 'projetos/b'),
+    );
+    expect(erro).toContain('projetos/a');
+    expect(erro).toContain('projetos/b');
+    expect(resto).toEqual([]);
   });
 
   it('TODO(alex) avisa antes do lançamento e bloqueia depois', () => {

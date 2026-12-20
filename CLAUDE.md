@@ -104,17 +104,22 @@ Estudos de caso seguem a estrutura:
 |---|---|
 | Início | Apresentação, meta, frase-guia, 3 destaques, linha do tempo em cota |
 | Trabalho | Estudos de caso (MVP: 2 implantações e a live CentiCast do IRRF 2026) |
-| Projetos | Cards dos projetos com link para o repositório ou a demo |
+| Projetos | Projeto em vitrine no topo (o Ezio, com página própria) e cards dos demais, com link para o repositório ou a demo |
 | Sobre | Versão humana, com o lado B resumido |
 | Contato | LinkedIn, GitHub e e-mail (endereços em `src/config/site.ts`) |
 
-**Fora do MVP:** seção Criativo completa (Honra & Egoísmo, cardápio, música, moto),
+**Fora do MVP:** seção Criativo completa (Honra & Egoísmo, cardápio, música, moto; o cardápio
+entra só como card de projeto, desde 2026-12-20),
 seção Acadêmico (TCC de 2027 e trabalhos), notas/blog e página "Agora".
 A arquitetura deve permitir adicioná-las sem refatoração.
 
 Projetos que entram como cards/casos (hub, sem reimplementar): UpOn, hg-painel,
-aurora-store-web (em produção na loja Aurora Sleepwear), sisifo, painel-de-implantacao (Marco).
-Demos que podem ser divulgadas: Aurora e Sísifo. Os demais apontam para o repositório.
+aurora-store-web (em produção na loja Aurora Sleepwear), sisifo, painel-de-implantacao (Marco),
+**Ezio** (ecossistema: Ezio-Brain e ezio-site) e La cucina brasiliana (o cardápio, ligado à
+"Cozinha" do Sobre). O Ezio é o projeto em vitrine: fixo no topo de Projetos, com página própria
+(Sprint 6). Não entra nos destaques do Início.
+Demos que podem ser divulgadas: Aurora, Sísifo, Ezio e La cucina brasiliana. Os demais apontam
+para o repositório.
 
 Destaques do Início: 1) uma implantação, 2) painel-de-implantacao, 3) live do IRRF 2026.
 

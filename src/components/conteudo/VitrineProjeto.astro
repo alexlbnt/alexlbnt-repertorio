@@ -1,0 +1,127 @@
+---
+/** Projeto fixado no topo de Projetos: faixa marinho, card ampliado e, no slot, uma ilustração. */
+import { temPagina, textoDoStatus, urlDoProjeto, type Projeto } from '../../lib/repertorio';
+import Rascunho from './Rascunho.astro';
+
+interface Props {
+  projeto: Projeto;
+}
+
+const { projeto } = Astro.props;
+const { title, description, status, stack, links, rascunho } = projeto.data;
+const pagina = temPagina(projeto) ? urlDoProjeto(projeto) : undefined;
+const acoes = [
+  { tipo: 'demo', texto: 'Abrir demo', href: links.demo },
+  { tipo: 'repo', texto: 'Ver repositório', href: links.repo },
+  { tipo: 'externo', texto: 'Abrir link', href: links.externo },
+].filter(({ href }) => href);
+const temIlustracao = Astro.slots.has('default');
+---
+
+<section class="marinho faixa vitrine" aria-labelledby="vitrine">
+  <div class="conteudo grade">
+    <div class="texto">
+      <p class="det">DET. A · Projeto em destaque</p>
+      {rascunho && <Rascunho />}
+      <h2 id="vitrine">{title}</h2>
+      <p class="status">{textoDoStatus[status]}</p>
+      <p>{description}</p>
+      <p class="stack"><span class="oculto">Tecnologias: </span>{stack.join(', ')}</p>
+      <ul role="list">
+        {
+          pagina && (
+            <li>
+              <a class="principal" href={pagina}>
+                Conhecer o projeto
+              </a>
+            </li>
+          )
+        }
+        {
+          acoes.map(({ tipo, texto, href }) => (
+            <li>
+              <a href={href} data-link={tipo}>
+                {texto}
+                <span class="oculto"> de {title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    {
+      temIlustracao && (
+        <div class="desenho">
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .grade {
+    display: grid;
+    gap: var(--e-48);
+  }
+
+  .det {
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+    letter-spacing: 0.04em;
+  }
+
+  h2 {
+    margin-bottom: var(--e-4);
+    font-size: var(--t-56);
+  }
+
+  .status,
+  .stack {
+    color: var(--texto-suave);
+    font-size: var(--t-16);
+  }
+
+  .status {
+    color: var(--destaque);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-8) var(--e-24);
+    margin: var(--e-24) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .principal {
+    padding: var(--e-8) var(--e-24);
+    border: var(--medio) solid var(--acao);
+    text-decoration: none;
+  }
+
+  .principal:hover {
+    background: var(--marinho-claro);
+  }
+
+  .desenho {
+    width: min(100%, 22rem);
+    justify-self: center;
+  }
+
+  @media (min-width: 48rem) {
+    .grade {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: center;
+    }
+  }
+</style>

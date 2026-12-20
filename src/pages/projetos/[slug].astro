@@ -1,0 +1,15 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Projeto.astro';
+import { listarProjetosComPagina, slugDe } from '../../lib/repertorio';
+
+export async function getStaticPaths() {
+  const projetos = await listarProjetosComPagina();
+  return projetos.map((projeto) => ({ params: { slug: slugDe(projeto) }, props: { projeto } }));
+}
+
+const { projeto } = Astro.props;
+const { Content } = await render(projeto);
+---
+
+<Layout projeto={projeto}><Content /></Layout>

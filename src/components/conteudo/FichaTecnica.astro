@@ -1,31 +1,24 @@
 ---
-import type { Caso } from '../../lib/repertorio';
-
+/** Quadro lateral de casos e projetos: linhas "termo e detalhe" e, abaixo, os links. */
 interface Props {
-  caso: Caso;
+  linhas: { termo: string; detalhe?: string }[];
+  acoes: { texto: string; href?: string }[];
 }
 
-const { papel, periodo, resultado, tags, links } = Astro.props.caso.data;
-const acoes = [
-  { texto: 'Abrir material externo', href: links.externo },
-  { texto: 'Abrir demo', href: links.demo },
-  { texto: 'Ver repositório', href: links.repo },
-].filter(({ href }) => href);
+const linhas = Astro.props.linhas.filter(({ detalhe }) => detalhe);
+const acoes = Astro.props.acoes.filter(({ href }) => href);
 ---
 
 <aside aria-labelledby="ficha">
   <h2 id="ficha">Ficha técnica</h2>
   <dl>
-    <div><dt>Papel</dt><dd>{papel}</dd></div>
-    <div><dt>Período</dt><dd>{periodo}</dd></div>
-    <div><dt>Resultado</dt><dd>{resultado}</dd></div>
     {
-      tags.length > 0 && (
+      linhas.map(({ termo, detalhe }) => (
         <div>
-          <dt>Temas</dt>
-          <dd>{tags.join(', ')}</dd>
+          <dt>{termo}</dt>
+          <dd>{detalhe}</dd>
         </div>
-      )
+      ))
     }
   </dl>
   {acoes.map(({ texto, href }) => <a href={href}>{texto}</a>)}
