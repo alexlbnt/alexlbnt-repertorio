@@ -1,5 +1,5 @@
 ---
-import Emblema from '../../assets/brand/emblema.svg';
+import Selo from '../../assets/brand/selo.svg';
 import { site } from '../../config/site';
 
 // Em desenvolvimento o menu aparece completo, para conferir o visual.
@@ -10,8 +10,9 @@ const atual = (href: string) => Astro.url.pathname.startsWith(href);
 <header class="marinho">
   <div class="conteudo barra">
     <a class="marca" href="/">
-      <Emblema aria-hidden="true" />
-      <span class="oculto">{site.marca}, ir para o início</span>
+      <Selo aria-hidden="true" />
+      <span class="nome">{site.marca}</span>
+      <span class="oculto">, ir para o início</span>
     </a>
     {
       itens.length > 0 && (
@@ -45,9 +46,31 @@ const atual = (href: string) => Astro.url.pathname.startsWith(href);
     padding-block: var(--e-16) var(--e-8);
   }
 
-  .marca,
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: var(--e-8);
+    min-height: 44px;
+    color: var(--titulo);
+    text-decoration: none;
+  }
+
   .marca :global(svg) {
     display: block;
+    width: 40px;
+    height: 40px;
+  }
+
+  .nome {
+    font-family: var(--fonte-titulo);
+    font-size: var(--t-22);
+    letter-spacing: 0.04em;
+  }
+
+  .marca:hover .nome {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 
   nav {

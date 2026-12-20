@@ -5,9 +5,31 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não lançado]
 
+## [1.0.0] - 2026-12-20
+
+Sprint 5: lançamento.
+
+### Adicionado
+
+- Texto do Sobre: a chegada à Centi, a meta de Gerente de Projetos e uma frase para cada item do
+  lado B.
+- Estudos de caso publicados: a live CentiCast do IRRF 2026 e a primeira implantação, anonimizada.
+- Selo "A romano" em SVG no favicon, no cabeçalho, no Início e no carimbo, no lugar das marcas
+  provisórias.
+- `robots.txt` gerado no build, com o endereço do sitemap.
+
 ### Alterado
 
+- O site passa a ser indexado: sem `noindex`, e `TODO(alex)` em conteúdo publicado ou em página
+  quebra o build.
+- O emblema "ALEXLBNT" foi descartado; o cabeçalho usa o selo com o nome "alexlbnt".
 - Descrições do Início e de Contato com mais de 100 caracteres, como o LinkedIn recomenda.
+- Testes de publicação definem a indexação de cada cópia, sem depender do valor atual.
+
+### Verificado
+
+- Lighthouse 100 em desempenho, acessibilidade, boas práticas e SEO; axe sem violações WCAG 2.1 AA
+  em 320, 768 e 1280 px; foco visível em todos os links.
 
 ## [0.5.0] - 2026-12-20
 

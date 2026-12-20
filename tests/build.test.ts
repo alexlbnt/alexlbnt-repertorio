@@ -156,6 +156,13 @@ describe('site gerado', () => {
     expect(ler('index.html')).toContain('<link rel="sitemap" href="/sitemap-index.xml"');
   });
 
+  it('o robots.txt libera a leitura e aponta para o sitemap', () => {
+    const robots = ler('robots.txt');
+    expect(robots).toMatch(/^User-agent: \*\nAllow: \/$/m);
+    expect(robots).not.toContain('Disallow');
+    expect(robots).toContain(`Sitemap: ${config.site}/sitemap-index.xml`);
+  });
+
   it.each(['index.html', 'sobre/index.html'])('%s descreve a pessoa em JSON-LD', (arquivo) => {
     const json = ler(arquivo).match(/<script type="application\/ld\+json">(.+?)<\/script>/s)?.[1];
     expect(JSON.parse(json ?? '{}')).toMatchObject({
