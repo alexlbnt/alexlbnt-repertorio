@@ -1,0 +1,33 @@
+---
+/** Abertura das páginas internas, mais baixa que a Prancha. */
+import Grade from '../blueprint/Grade.astro';
+
+interface Props {
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+---
+
+<Grade>
+  <div class="conteudo abertura">
+    <h1>{titulo}</h1>
+    <slot />
+  </div>
+</Grade>
+
+<style>
+  .abertura {
+    padding-block: var(--e-48);
+  }
+
+  .abertura > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .abertura {
+      padding-block: var(--e-64);
+    }
+  }
+</style>

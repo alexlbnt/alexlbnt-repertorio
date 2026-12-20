@@ -3,7 +3,7 @@ import Emblema from '../../assets/brand/emblema.svg';
 import { site } from '../../config/site';
 
 // Em desenvolvimento o menu aparece completo, para conferir o visual.
-const itens = site.menu.filter(({ pronta }) => pronta || import.meta.env.DEV);
+const itens = site.menu.filter(({ pronta }) => pronta || __DESENVOLVIMENTO__);
 const atual = (href: string) => Astro.url.pathname.startsWith(href);
 ---
 

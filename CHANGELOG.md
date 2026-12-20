@@ -5,9 +5,25 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não lançado]
 
+## [0.3.0] - 2026-12-20
+
+Sprint 2: conteúdo.
+
 ### Adicionado
 
+- Conteúdo em MDX, com schema validado para casos, projetos e notas.
+- Validações que quebram o build: destaque repetido, caso sem uma das seis seções e projeto sem
+  link. `TODO(alex)` em conteúdo publicado avisa e, quando o site for indexável, bloqueia.
+- Página Trabalho, com a atuação e os estudos de caso, e página de caso com ficha técnica.
+- Página Projetos, com UpOn, HG Painel, Aurora, Sísifo e o painel de implantação.
+- Três casos em rascunho, com perguntas para orientar a escrita.
+- Rascunhos visíveis e sinalizados só em `npm run dev`.
+- Testes que geram o site de verdade para provar o que publica e o que quebra o build.
 - Domínio `alexlbnt.dev` ligado ao Worker, com deploy automático a partir da `main`.
+
+### Corrigido
+
+- Uma variável de ambiente `DEV` não faz mais o build se comportar como desenvolvimento.
 
 ## [0.2.0] - 2026-12-20
 

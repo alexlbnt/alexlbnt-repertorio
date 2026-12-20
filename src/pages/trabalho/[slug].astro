@@ -1,0 +1,19 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Caso.astro';
+import { listarCasos, slugDe } from '../../lib/repertorio';
+
+export async function getStaticPaths() {
+  const casos = await listarCasos();
+  return casos.map((caso, i) => ({
+    params: { slug: slugDe(caso) },
+    // Depois do último, volta ao primeiro. Caso único não tem próximo.
+    props: { caso, proximo: casos.length > 1 ? casos[(i + 1) % casos.length] : undefined },
+  }));
+}
+
+const { caso, proximo } = Astro.props;
+const { Content } = await render(caso);
+---
+
+<Layout caso={caso} proximo={proximo}><Content /></Layout>

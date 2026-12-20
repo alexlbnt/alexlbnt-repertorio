@@ -1,3 +1,4 @@
+import mdx from '@astrojs/mdx';
 import type { AstroIntegration } from 'astro';
 import { defineConfig, fontProviders } from 'astro/config';
 
@@ -15,6 +16,21 @@ const demonstracao: AstroIntegration = {
   },
 };
 
+/**
+ * Diz ao site se é `npm run dev`, pelo comando do Astro. O `import.meta.env.DEV` não serve para
+ * esconder rascunhos: uma variável de ambiente `DEV` qualquer o torna verdadeiro no build.
+ */
+const modo: AstroIntegration = {
+  name: 'modo',
+  hooks: {
+    'astro:config:setup': ({ command, updateConfig }) => {
+      updateConfig({
+        vite: { define: { __DESENVOLVIMENTO__: JSON.stringify(command === 'dev') } },
+      });
+    },
+  },
+};
+
 const fonte = (arquivo: string, weight: number) => ({
   weight,
   style: 'normal' as const,
@@ -27,7 +43,7 @@ export default defineConfig({
   output: 'static',
   // Combina com html_handling "auto-trailing-slash" do wrangler.jsonc.
   trailingSlash: 'always',
-  integrations: [demonstracao],
+  integrations: [mdx(), modo, demonstracao],
   fonts: [
     {
       provider: fontProviders.local(),

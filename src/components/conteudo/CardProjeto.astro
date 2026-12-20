@@ -1,0 +1,103 @@
+---
+import type { Projeto } from '../../lib/repertorio';
+import Rascunho from './Rascunho.astro';
+
+interface Props {
+  projeto: Projeto;
+}
+
+const { title, description, status, stack, links, rascunho } = Astro.props.projeto.data;
+
+const textoDoStatus = {
+  'em-desenvolvimento': 'Em desenvolvimento',
+  'em-producao': 'Em produção',
+  pausado: 'Pausado',
+  concluido: 'Concluído',
+}[status];
+
+const acoes = [
+  { tipo: 'demo', texto: 'Abrir demo', href: links.demo },
+  { tipo: 'repo', texto: 'Ver repositório', href: links.repo },
+  { tipo: 'externo', texto: 'Abrir link', href: links.externo },
+].filter(({ href }) => href);
+---
+
+<article>
+  <div>
+    {rascunho && <Rascunho />}
+    <h2>{title}</h2>
+    <p class="status">{textoDoStatus}</p>
+  </div>
+  <div>
+    <p>{description}</p>
+    <p class="stack"><span class="oculto">Tecnologias: </span>{stack.join(', ')}</p>
+  </div>
+  <ul role="list">
+    {
+      acoes.map(({ tipo, texto, href }) => (
+        <li>
+          <a href={href} data-link={tipo}>
+            {texto}
+            <span class="oculto"> de {title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</article>
+
+<style>
+  article {
+    display: grid;
+    gap: var(--e-16);
+    padding: var(--e-24);
+  }
+
+  h2 {
+    margin-bottom: var(--e-4);
+    font-size: var(--t-28);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .status,
+  .stack {
+    color: var(--texto-suave);
+    font-size: var(--t-16);
+  }
+
+  .stack {
+    margin-top: var(--e-8);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--e-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 48rem) {
+    article {
+      grid-template-columns: 4fr 7fr 10rem;
+      gap: var(--e-32);
+      padding: var(--e-32);
+    }
+
+    ul {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      margin-top: calc(var(--e-8) * -1);
+    }
+  }
+</style>

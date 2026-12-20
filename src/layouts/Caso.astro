@@ -1,0 +1,77 @@
+---
+import Abertura from '../components/conteudo/Abertura.astro';
+import FichaTecnica from '../components/conteudo/FichaTecnica.astro';
+import Rascunho from '../components/conteudo/Rascunho.astro';
+import { site } from '../config/site';
+import { urlDoCaso, type Caso } from '../lib/repertorio';
+import Base from './Base.astro';
+
+interface Props {
+  caso: Caso;
+  proximo?: Caso;
+}
+
+const { caso, proximo } = Astro.props;
+const { title, description, rascunho } = caso.data;
+---
+
+<Base titulo={`${title} | ${site.nome}`} pagina={title} descricao={description}>
+  <Abertura titulo={title}>
+    <p>{description}</p>
+    {rascunho && <Rascunho />}
+  </Abertura>
+  <div class="faixa conteudo caso">
+    <FichaTecnica caso={caso} />
+    <article><slot /></article>
+  </div>
+  <nav class="conteudo" aria-label="Casos">
+    <a href="/trabalho/">Todos os casos</a>
+    {proximo && <a href={urlDoCaso(proximo)}>Próximo caso: {proximo.data.title}</a>}
+  </nav>
+</Base>
+
+<style>
+  .caso {
+    display: grid;
+    gap: var(--e-48);
+  }
+
+  article {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  article :global(:is(ul, ol)) {
+    max-width: var(--leitura);
+    margin: 0 0 var(--e-16);
+    padding-left: var(--e-24);
+  }
+
+  article :global(* + h2) {
+    margin-top: var(--e-48);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--e-32);
+    padding-bottom: var(--e-48);
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 60rem) {
+    .caso {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+    }
+
+    .caso > :global(aside) {
+      order: 1;
+    }
+  }
+</style>
