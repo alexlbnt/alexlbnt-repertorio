@@ -19,7 +19,6 @@ detalhamento técnico e o andamento.
 - Textos dos três casos, já anonimizados (até a Sprint 5): responder às perguntas dos rascunhos.
 - Foto para o Sobre: usar ou não. A página foi feita sem foto.
 - Textos pessoais do Sobre, marcados com `TODO(alex)` na página (até a Sprint 5).
-- Aprovar o selo e o emblema propostos em `src/assets/brand/`, ou trocar os arquivos (Sprint 5).
 
 ## Arquitetura
 
@@ -27,7 +26,7 @@ detalhamento técnico e o andamento.
 src/
 ├─ content.config.ts         # coleção de conteúdo
 ├─ content/repertorio/       # casos/*.mdx e projetos/*.mdx
-├─ assets/brand/             # selo "A romano" e emblema "ALEXLBNT", em SVG
+├─ assets/brand/             # selo "A romano" em SVG (favicon, cabeçalho, Início e carimbo)
 ├─ assets/fonts/             # fontes versionadas, usadas no site e no Open Graph
 ├─ config/paginas.ts         # título e descrição das páginas fixas
 ├─ config/site.ts            # nome, frase-guia, menu, contatos, indexação

@@ -84,7 +84,8 @@ Estudos de caso seguem a estrutura:
 - Tipografia: **serifada** para o nome e os títulos; sans ou mono legível para o texto
   e os detalhes técnicos.
 - Marcas: selo **"A romano"** (A em capital romana na coroa de louros) como favicon e
-  ícone; emblema **"ALEXLBNT"** (asas com o nome no centro) discreto no cabeçalho.
+  ícone, também no cabeçalho (com "alexlbnt" ao lado) e no Início. O emblema "ALEXLBNT"
+  (asas) foi descartado em 2026-12-20.
 - Frase-guia: **"Traduzir o técnico em valor para quem decide."**
 - Linha do tempo em forma de cota:
   Trabalho (Analista de Sistemas, Folha e implantações) → Estudos (Ciência da Computação,

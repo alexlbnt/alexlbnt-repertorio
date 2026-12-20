@@ -1,6 +1,5 @@
 ---
 import Abertura from '../components/conteudo/Abertura.astro';
-import Pendencia from '../components/conteudo/Pendencia.astro';
 import Quadro from '../components/conteudo/Quadro.astro';
 import { paginas } from '../config/paginas';
 import Base from '../layouts/Base.astro';
@@ -17,11 +16,30 @@ const formacao = [
 ];
 
 const ladoB = [
-  { termo: 'Música', detalhe: 'Rock, Pink Floyd e MPB' },
-  { termo: 'Estrada', detalhe: 'Motociclismo' },
-  { termo: 'Cozinha', detalhe: 'Italiana' },
-  { termo: 'RPG', detalhe: 'Honra & Egoísmo, de minha autoria' },
-  { termo: 'História', detalhe: 'Alexandre, o Grande, e os Templários' },
+  {
+    termo: 'Música',
+    detalhe:
+      'Rock, Pink Floyd e MPB. Wish You Were Here, do Pink Floyd, é tão importante para mim que virou tatuagem no braço.',
+  },
+  {
+    termo: 'Estrada',
+    detalhe:
+      'Motociclismo. A Royal Enfield Shotgun 650 é a próxima da garagem e a desculpa perfeita para pegar a estrada sem destino.',
+  },
+  {
+    termo: 'Cozinha',
+    detalhe: 'Italiana. Meu macarrão com molho caseiro muda toda vez, mas sempre sai bom.',
+  },
+  {
+    termo: 'RPG',
+    detalhe:
+      'Honra & Egoísmo, de minha autoria. Nasceu da vontade de criar um mundo meu para jogar com os amigos, em que cada personagem escolhe entre o que deve aos outros e o que quer para si. Cresceu até ganhar wiki e um painel próprio para o mestre e os jogadores.',
+  },
+  {
+    termo: 'História',
+    detalhe:
+      'Alexandre, o Grande, pela coragem de liderar à frente da tropa, sem mandar de longe. Os Templários pela disciplina, pela organização e por seguirem um código de honra.',
+  },
 ];
 ---
 
@@ -37,11 +55,21 @@ const ladoB = [
     <div class="conteudo">
       <section>
         <h2>No trabalho</h2>
-        <Pendencia texto="como você chegou à Centi e por que quer ser Gerente de Projetos, em 2 a 4 frases" />
         <p>
-          Na Centi, sou Analista de Sistemas. Meu dia a dia passa pelas fórmulas da folha de
-          pagamento, pelo suporte e pela liderança de duas implantações, em que coordeno a equipe e
-          converso com secretários, contadores e prefeitos.
+          Entrei na Centi como estagiário, no suporte da Folha de Pagamento. Aprendi o sistema
+          atendendo cliente, um chamado de cada vez, e acabei me especializando nos módulos de Folha
+          e Prestação de Contas. Hoje faço a parametrização das fórmulas C# dos eventos da folha e
+          lidero implantações.
+        </p>
+        <p>
+          Quero ser Gerente de Projetos porque descobri que gosto mais de conduzir do que só de
+          executar. Gosto de levantar requisitos, alinhar quem decide com quem faz e levar o projeto
+          até o fim. Senti isso nas implantações que liderei e na coordenação de cerca de 80 colegas
+          no Meet Up 2026.
+        </p>
+        <p>
+          Ter o lado técnico e a gestão juntos é o meu diferencial: traduzo o técnico em valor para
+          quem decide.
         </p>
         <p><a href="/trabalho/">Ver minha atuação em detalhe</a></p>
       </section>
@@ -54,7 +82,6 @@ const ladoB = [
       <section>
         <h2>Lado B</h2>
         <p>O que ocupa o meu repertório fora do trabalho.</p>
-        <Pendencia texto="uma frase sua para cada item abaixo (qual moto, que prato, como nasceu o RPG)" />
         <Quadro itens={ladoB} />
       </section>
     </div>

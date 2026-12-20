@@ -7,7 +7,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ### Adicionado
 
-- Selo "A romano" e emblema "ALEXLBNT" em SVG, no lugar das marcas provisórias.
+- Selo "A romano" em SVG no favicon, no cabeçalho, no Início e no carimbo, no lugar das marcas
+  provisórias.
 - `robots.txt` gerado no build, com o endereço do sitemap.
 
 ### Alterado
