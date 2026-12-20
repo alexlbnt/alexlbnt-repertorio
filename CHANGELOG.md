@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não lançado]
 
+### Adicionado
+
+- Domínio `alexlbnt.dev` ligado ao Worker, com deploy automático a partir da `main`.
+
 ## [0.2.0] - 2026-12-20
 
 Sprint 1: identidade visual.

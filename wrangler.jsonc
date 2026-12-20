@@ -6,7 +6,6 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
-  // Ativar só quando a zona alexlbnt.dev estiver ativa na Cloudflare:
-  // "routes": [{ "pattern": "alexlbnt.dev", "custom_domain": true }]
+  },
+  "routes": [{ "pattern": "alexlbnt.dev", "custom_domain": true }]
 }
