@@ -1,5 +1,4 @@
 ---
-import Selo from '../assets/brand/selo.svg';
 import Prancha from '../components/blueprint/Prancha.astro';
 import CardCaso from '../components/conteudo/CardCaso.astro';
 import CardProjeto from '../components/conteudo/CardProjeto.astro';
@@ -15,7 +14,6 @@ const destaques = await listarDestaques();
 
 <Base {...paginas.inicio} pessoa>
   <Prancha>
-    <Selo class="selo" aria-hidden="true" />
     <h1>{site.nome}</h1>
     <p class="guia">{site.fraseGuia}</p>
     <p>
@@ -67,13 +65,6 @@ const destaques = await listarDestaques();
 </Base>
 
 <style>
-  .selo {
-    display: block;
-    width: 72px;
-    height: 72px;
-    margin-bottom: var(--e-24);
-  }
-
   .guia {
     font-family: var(--fonte-titulo);
     font-size: var(--t-28);
