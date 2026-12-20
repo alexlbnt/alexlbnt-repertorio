@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não lançado]
 
+### Alterado
+
+- Descrições do Início e de Contato com mais de 100 caracteres, como o LinkedIn recomenda.
+
 ## [0.5.0] - 2026-12-20
 
 Sprint 4: divulgação.

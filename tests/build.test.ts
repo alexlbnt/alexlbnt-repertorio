@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import config from '../astro.config';
+import { paginas as fixas } from '../src/config/paginas';
 import { site } from '../src/config/site';
 
 const ler = (arquivo: string) => readFileSync(`dist/${arquivo}`, 'utf8');
@@ -139,6 +140,12 @@ describe('site gerado', () => {
     expect(meta(html, 'og:description')).toBe(meta(html, 'description'));
     expect(meta(html, 'og:locale')).toBe('pt_BR');
     expect(meta(html, 'twitter:card')).toBe('summary_large_image');
+  });
+
+  it.each(Object.values(fixas))('$pagina tem descrição de 100 a 160 caracteres', ({ descricao }) => {
+    // Abaixo de 100, o LinkedIn Post Inspector avisa; acima de 160, os buscadores cortam.
+    expect(descricao.length).toBeGreaterThanOrEqual(100);
+    expect(descricao.length).toBeLessThanOrEqual(160);
   });
 
   it('o sitemap lista todas as páginas com endereço, e só elas', () => {

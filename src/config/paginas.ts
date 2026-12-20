@@ -37,6 +37,6 @@ export const paginas = {
     titulo: `Contato | ${site.nome}`,
     pagina: 'Contato',
     descricao:
-      'Fale com Alexandre Lopes pelo LinkedIn ou por e-mail e veja o código dos projetos no GitHub.',
+      'Canais de contato de Alexandre Lopes: LinkedIn e e-mail para conversar, e GitHub para ver o código dos projetos.',
   },
 } as const;
