@@ -1,0 +1,111 @@
+---
+import Emblema from '../../assets/brand/emblema.svg';
+import { site } from '../../config/site';
+
+// Em desenvolvimento o menu aparece completo, para conferir o visual.
+const itens = site.menu.filter(({ pronta }) => pronta || import.meta.env.DEV);
+const atual = (href: string) => Astro.url.pathname.startsWith(href);
+---
+
+<header class="marinho">
+  <div class="conteudo barra">
+    <a class="marca" href="/">
+      <Emblema aria-hidden="true" />
+      <span class="oculto">{site.marca}, ir para o início</span>
+    </a>
+    {
+      itens.length > 0 && (
+        <nav aria-label="Principal">
+          <ul role="list">
+            {itens.map(({ texto, href }) => (
+              <li>
+                <a href={href} aria-current={atual(href) ? 'page' : undefined}>
+                  {texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  header {
+    border-bottom: var(--fino) solid var(--linha);
+  }
+
+  .barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-4) var(--e-32);
+    padding-block: var(--e-16) var(--e-8);
+  }
+
+  .marca,
+  .marca :global(svg) {
+    display: block;
+  }
+
+  nav {
+    flex: 1 1 100%;
+  }
+
+  ul {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--t-16);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  /* A página atual aparece cotada: traço com um risco em cada ponta. */
+  nav a[aria-current]::after {
+    --risco: linear-gradient(
+      -45deg,
+      transparent calc(50% - 1px),
+      var(--destaque) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    );
+    content: '';
+    position: absolute;
+    right: -4px;
+    bottom: 2px;
+    left: -4px;
+    height: 8px;
+    background:
+      var(--risco) left / 8px 8px no-repeat,
+      var(--risco) right / 8px 8px no-repeat,
+      linear-gradient(var(--destaque), var(--destaque)) center / calc(100% - 8px) 1px no-repeat;
+  }
+
+  @media (min-width: 48rem) {
+    .barra {
+      padding-block: var(--e-16);
+    }
+
+    nav {
+      flex: 0 1 auto;
+    }
+
+    ul {
+      gap: var(--e-32);
+    }
+  }
+</style>

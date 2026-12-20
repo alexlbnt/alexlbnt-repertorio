@@ -1,0 +1,144 @@
+---
+/** Selo de prancha: identifica a página, o autor e a revisão, e reúne os contatos. */
+import Selo from '../../assets/brand/selo.svg';
+import { site } from '../../config/site';
+import { revisao } from '../../lib/revisao';
+
+interface Props {
+  pagina: string;
+}
+
+const { pagina } = Astro.props;
+const { email, linkedin, github } = site.contatos;
+---
+
+<div class="carimbo">
+  <div class="selo"><Selo aria-hidden="true" /></div>
+  <dl>
+    <div class="pagina">
+      <dt>Página</dt>
+      <dd>{pagina}</dd>
+    </div>
+    <div>
+      <dt>Autor</dt>
+      <dd>{site.nome}</dd>
+    </div>
+    <div>
+      <dt>Revisão</dt>
+      <dd><time datetime={revisao}>{revisao.split('-').reverse().join('/')}</time></dd>
+    </div>
+  </dl>
+  <ul role="list">
+    <li><a href={linkedin}>LinkedIn</a></li>
+    <li><a href={github}>GitHub</a></li>
+    <li><a href={`mailto:${email}`}>E-mail</a></li>
+  </ul>
+</div>
+
+<style>
+  .carimbo {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    border: var(--medio) solid var(--linha);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+    line-height: 1.4;
+  }
+
+  .selo {
+    display: grid;
+    place-items: center;
+    padding: var(--e-16);
+    border-right: var(--fino) solid var(--linha);
+  }
+
+  .selo :global(svg) {
+    display: block;
+    width: 80px;
+    height: 80px;
+  }
+
+  dl {
+    display: grid;
+    margin: 0;
+  }
+
+  dl > div {
+    padding: var(--e-8) var(--e-16);
+  }
+
+  dl > div + div {
+    border-top: var(--fino) solid var(--linha);
+  }
+
+  dt {
+    color: var(--texto-suave);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  ul {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding: 0;
+    border-top: var(--fino) solid var(--linha);
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+  }
+
+  li + li {
+    border-left: var(--fino) solid var(--linha);
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    outline-offset: -4px;
+  }
+
+  @media (min-width: 48rem) {
+    .carimbo {
+      grid-template-columns: auto 1fr auto;
+      width: min(100%, 44rem);
+      margin-left: auto;
+    }
+
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pagina {
+      grid-column: 1 / -1;
+    }
+
+    dl > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    dl > div:last-child {
+      border-left: var(--fino) solid var(--linha);
+    }
+
+    ul {
+      grid-column: auto;
+      grid-template-columns: 8rem;
+      border-top: 0;
+      border-left: var(--fino) solid var(--linha);
+    }
+
+    li + li {
+      border-top: var(--fino) solid var(--linha);
+      border-left: 0;
+    }
+  }
+</style>

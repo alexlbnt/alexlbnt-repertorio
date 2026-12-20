@@ -1,15 +1,21 @@
 ---
+import { Font } from 'astro:assets';
+import selo from '../assets/brand/selo.svg';
+import Cabecalho from '../components/layout/Cabecalho.astro';
+import Rodape from '../components/layout/Rodape.astro';
 import { site } from '../config/site';
 import '../styles/global.css';
 
 interface Props {
   titulo: string;
+  /** Nome curto da página, usado no carimbo. */
+  pagina: string;
   descricao?: string;
   /** Páginas sem endereço próprio, como a 404, não têm canonical. */
   canonica?: boolean;
 }
 
-const { titulo, descricao = site.descricao, canonica = true } = Astro.props;
+const { titulo, pagina, descricao = site.descricao, canonica = true } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -20,12 +26,30 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#12294b" />
     {!site.indexar && <meta name="robots" content="noindex" />}
     {canonica && <link rel="canonical" href={url} />}
+    <link rel="icon" type="image/svg+xml" href={selo.src} />
+    <Font cssVariable="--fonte-titulo" preload />
+    <Font cssVariable="--fonte-texto" preload={[{ weight: '400' }]} />
+    <Font cssVariable="--fonte-cota" />
   </head>
-  <body>
-    <main>
+  <body class="papel">
+    <a class="pular oculto marinho" href="#conteudo">Ir para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo" tabindex="-1">
       <slot />
     </main>
+    <Rodape pagina={pagina} />
   </body>
 </html>
+
+<style>
+  .pular:focus {
+    position: absolute;
+    z-index: 2;
+    top: var(--e-8);
+    left: var(--e-8);
+    padding: var(--e-8) var(--e-16);
+  }
+</style>

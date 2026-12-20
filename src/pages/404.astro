@@ -1,10 +1,17 @@
 ---
+import Prancha from '../components/blueprint/Prancha.astro';
 import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
 ---
 
-<Base titulo={`Página não encontrada | ${site.nome}`} canonica={false}>
-  <h1>Esta página não existe</h1>
-  <p>O endereço pode ter mudado ou ter sido digitado errado.</p>
-  <p><a href="/">Ir para o início</a></p>
+<Base
+  titulo={`Página não encontrada | ${site.nome}`}
+  pagina="Página não encontrada"
+  canonica={false}
+>
+  <Prancha angulo={404}>
+    <h1>Esta página não existe</h1>
+    <p>O endereço pode ter mudado ou ter sido digitado errado.</p>
+    <p><a href="/">Ir para o início</a></p>
+  </Prancha>
 </Base>

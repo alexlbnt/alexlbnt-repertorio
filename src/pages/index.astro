@@ -1,10 +1,13 @@
 ---
+import Prancha from '../components/blueprint/Prancha.astro';
 import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
 ---
 
-<Base titulo={`${site.nome} (${site.marca})`}>
-  <h1>{site.nome}</h1>
-  <p>{site.fraseGuia}</p>
-  <p>Site em construção.</p>
+<Base titulo={`${site.nome} (${site.marca})`} pagina="Início">
+  <Prancha>
+    <h1>{site.nome}</h1>
+    <p>{site.fraseGuia}</p>
+    <p>Site em construção.</p>
+  </Prancha>
 </Base>

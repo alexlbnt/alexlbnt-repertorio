@@ -1,0 +1,133 @@
+---
+/** Demonstração da identidade visual. Só existe em `npm run dev` (veja astro.config.ts). */
+import Emblema from '../assets/brand/emblema.svg';
+import Selo from '../assets/brand/selo.svg';
+import LinhaDeCota from '../components/blueprint/LinhaDeCota.astro';
+import Prancha from '../components/blueprint/Prancha.astro';
+import { site } from '../config/site';
+import Base from '../layouts/Base.astro';
+
+const trechos = [
+  {
+    medida: 'atual',
+    titulo: 'Trabalho',
+    detalhe: 'Analista de Sistemas, Folha e implantações',
+  },
+  { medida: 'até 2027', titulo: 'Estudos', detalhe: 'Ciência da Computação, PUC Goiás' },
+  { medida: 'em curso', titulo: 'Formação em Projetos', detalhe: 'Scrum, Kanban e PMI' },
+  { medida: 'meta', titulo: 'Gerente de Projetos', destaque: true },
+];
+
+const cores = [
+  ['marinho', 'Capa, cabeçalho e rodapé'],
+  ['marinho-claro', 'Painéis sobre a capa'],
+  ['neve', 'Texto secundário no marinho'],
+  ['traco', 'Linhas no marinho'],
+  ['meta', 'Meta e foco no marinho'],
+  ['papel', 'Fundo de leitura'],
+  ['grafite', 'Texto principal'],
+  ['grafite-suave', 'Texto secundário'],
+  ['link', 'Links e foco no papel'],
+  ['traco-papel', 'Linhas no papel'],
+];
+---
+
+<Base titulo="Identidade visual (demonstração)" pagina="Identidade visual">
+  <Prancha>
+    <h1>{site.nome}</h1>
+    <p class="guia">{site.fraseGuia}</p>
+  </Prancha>
+
+  <section class="marinho faixa">
+    <div class="conteudo">
+      <h2>Linha do tempo</h2>
+      <LinhaDeCota trechos={trechos} />
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="conteudo">
+      <h2>Leitura em papel claro</h2>
+      <p>
+        Analista de Sistemas na Centi, especialista em Folha de Pagamento e Prestação de Contas.
+        Faço a parametrização das fórmulas dos eventos da folha, atuo no suporte e lidero
+        implantações. Este é um <a href="#cores">link no meio do texto</a>.
+      </p>
+      <h3>Título de terceiro nível</h3>
+      <p>
+        Coordenação de equipe, reuniões com secretários, contadores e prefeitos, acompanhamento
+        dos departamentos e gestão da migração de dados.
+      </p>
+      <div class="cota-papel"><LinhaDeCota trechos={trechos} /></div>
+    </div>
+  </section>
+
+  <section class="faixa" id="cores">
+    <div class="conteudo">
+      <h2>Cores</h2>
+      <ul class="cores" role="list">
+        {
+          cores.map(([nome, uso]) => (
+            <li>
+              <span class="amostra" style={`background:var(--${nome})`} />
+              <strong>{nome}</strong>
+              <span>{uso}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="marinho faixa">
+    <div class="conteudo">
+      <h2>Marcas provisórias</h2>
+      <p>O tracejado indica que o arquivo definitivo ainda não chegou.</p>
+      <div class="marcas"><Emblema aria-hidden="true" /><Selo aria-hidden="true" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .guia {
+    font-size: var(--t-22);
+    line-height: 1.4;
+  }
+
+  .cota-papel {
+    margin-top: var(--e-48);
+  }
+
+  #cores {
+    padding-top: 0;
+  }
+
+  .cores {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: var(--e-24);
+    margin: 0;
+    padding: 0;
+    font-size: var(--t-16);
+    line-height: 1.4;
+    list-style: none;
+  }
+
+  .cores li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .amostra {
+    height: 64px;
+    margin-bottom: var(--e-8);
+    border: 1px solid var(--linha);
+  }
+
+  .marcas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-32);
+  }
+</style>

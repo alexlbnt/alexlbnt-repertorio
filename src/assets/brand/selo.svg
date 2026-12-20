@@ -1,0 +1,6 @@
+<!-- TODO(alex): marca provisória. Substitua este arquivo pelo selo "A romano" definitivo, com o mesmo nome. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <circle cx="40" cy="40" r="38" fill="#12294b" stroke="#6f8fb8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="40" y="49" text-anchor="middle" fill="#fff" font-family="var(--fonte-titulo, Georgia, serif)" font-size="40">A</text>
+  <text x="40" y="61" text-anchor="middle" fill="#c3d0e2" font-family="var(--fonte-cota, monospace)" font-size="8">provisório</text>
+</svg>

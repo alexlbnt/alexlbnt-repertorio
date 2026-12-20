@@ -23,6 +23,19 @@ describe('site gerado', () => {
     expect(ler('404.html')).not.toContain('rel="canonical"');
   });
 
+  it('não publica a demonstração', () => {
+    expect(existsSync('dist/demo')).toBe(false);
+  });
+
+  it.each(['index.html', '404.html'])('%s só tem links internos que existem', (arquivo) => {
+    const links = [...ler(arquivo).matchAll(/href="(\/[^"#]*)"/g)].map(([, href]) => href!);
+    expect(links.length).toBeGreaterThan(0);
+    for (const href of links) {
+      const destino = `dist${href}${href.endsWith('/') ? 'index.html' : ''}`;
+      expect(existsSync(destino), href).toBe(true);
+    }
+  });
+
   it('é estático: leva os cabeçalhos e nenhum código de servidor', () => {
     expect(existsSync('dist/_headers')).toBe(true);
     expect(existsSync('dist/_worker.js')).toBe(false);
