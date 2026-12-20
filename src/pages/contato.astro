@@ -1,6 +1,7 @@
 ---
 import Abertura from '../components/conteudo/Abertura.astro';
 import Quadro from '../components/conteudo/Quadro.astro';
+import { paginas } from '../config/paginas';
 import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
 
@@ -14,11 +15,7 @@ const canais = [
 ];
 ---
 
-<Base
-  titulo={`Contato | ${site.nome}`}
-  pagina="Contato"
-  descricao="Fale com Alexandre Lopes pelo LinkedIn ou por e-mail e veja o código dos projetos no GitHub."
->
+<Base {...paginas.contato}>
   <Abertura titulo="Contato">
     <p>Fale comigo pelo LinkedIn ou por e-mail. O código dos meus projetos está no GitHub.</p>
   </Abertura>

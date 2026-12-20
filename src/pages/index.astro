@@ -4,6 +4,7 @@ import CardCaso from '../components/conteudo/CardCaso.astro';
 import CardProjeto from '../components/conteudo/CardProjeto.astro';
 import LinhaDoTempo from '../components/conteudo/LinhaDoTempo.astro';
 import Lista from '../components/conteudo/Lista.astro';
+import { paginas } from '../config/paginas';
 import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
 import { ehCaso, listarDestaques } from '../lib/repertorio';
@@ -11,7 +12,7 @@ import { ehCaso, listarDestaques } from '../lib/repertorio';
 const destaques = await listarDestaques();
 ---
 
-<Base titulo={`${site.nome} (${site.marca})`} pagina="Início">
+<Base {...paginas.inicio} pessoa>
   <Prancha>
     <h1>{site.nome}</h1>
     <p class="guia">{site.fraseGuia}</p>

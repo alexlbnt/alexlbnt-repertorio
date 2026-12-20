@@ -1,4 +1,5 @@
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import type { AstroIntegration } from 'astro';
 import { defineConfig, fontProviders } from 'astro/config';
 
@@ -43,7 +44,7 @@ export default defineConfig({
   output: 'static',
   // Combina com html_handling "auto-trailing-slash" do wrangler.jsonc.
   trailingSlash: 'always',
-  integrations: [mdx(), modo, demonstracao],
+  integrations: [mdx(), sitemap(), modo, demonstracao],
   fonts: [
     {
       provider: fontProviders.local(),

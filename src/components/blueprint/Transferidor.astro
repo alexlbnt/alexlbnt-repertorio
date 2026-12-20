@@ -1,4 +1,6 @@
 ---
+import { arcos, eixos, lado, ponto, raio, risco, tracejado } from '../../lib/transferidor';
+
 /**
  * Transferidor de 0° (à esquerda) a 180°, com o centro no canto inferior direito do SVG. A
  * metade direita vaza do quadro e é cortada pela borda da tela, o que pede um contêiner com
@@ -10,21 +12,6 @@ interface Props {
 }
 
 const { angulo } = Astro.props;
-const lado = 480;
-const raio = 440;
-
-const ponto = (graus: number, r: number) => {
-  const rad = (graus * Math.PI) / 180;
-  return [lado - r * Math.cos(rad), lado - r * Math.sin(rad)].map((n) => n.toFixed(2));
-};
-
-const risco = (graus: number, de: number, ate: number) =>
-  `M${ponto(graus, de).join(' ')}L${ponto(graus, ate).join(' ')}`;
-
-const arco = (r: number) => `M${ponto(0, r).join(' ')}A${r} ${r} 0 0 1 ${ponto(180, r).join(' ')}`;
-
-const tamanho = (g: number) => (g % 10 === 0 ? 24 : g % 5 === 0 ? 16 : 8);
-const escala = Array.from({ length: 181 }, (_, g) => risco(g, raio - tamanho(g), raio)).join('');
 const dezenas = Array.from({ length: 17 }, (_, i) => (i + 1) * 10).map((g) => ({
   g,
   p: ponto(g, raio - 44),
@@ -34,10 +21,8 @@ const raioMarcado =
 ---
 
 <svg viewBox={`0 0 ${lado} ${lado}`} aria-hidden="true" focusable="false">
-  <path d={arco(raio) + arco(raio - 64) + arco(120) + escala}></path>
-  <path
-    d={[30, 60, 90, 120, 150].map((g) => risco(g, 120, raio - 64)).join('')}
-    stroke-dasharray="12 4 2 4"></path>
+  <path d={arcos}></path>
+  <path d={eixos} stroke-dasharray={tracejado}></path>
   {
     dezenas.map(({ g, p: [x, y] }) => (
       <text x={x} y={y} transform={`rotate(${g - 90} ${x} ${y})`}>
