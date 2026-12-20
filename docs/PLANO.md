@@ -7,7 +7,7 @@ detalhamento técnico e o andamento.
 
 | Sprint | Entregas | Pronto quando | Situação |
 |---|---|---|---|
-| 0. Fundação | Git, Astro, TypeScript, CI, wrangler, changelog, deploy | Um push na `main` publica; rota inexistente devolve a 404; CI verde | Código pronto; falta publicar |
+| 0. Fundação | Git, Astro, TypeScript, CI, wrangler, changelog, deploy | Um push na `main` publica; rota inexistente devolve a 404; CI verde | No GitHub, com CI verde; falta conectar à Cloudflare |
 | 1. Identidade | Tokens, fontes, layout, elementos blueprint | Visual aprovado no celular e no desktop; contraste AA; navegação por teclado | A fazer |
 | 2. Conteúdo | Schema, validações, Trabalho, página de caso, Projetos | Criar um MDX basta para publicar; conteúdo inválido quebra o build; rascunho não sai no site | A fazer |
 | 3. Páginas | Início, linha do tempo, Sobre, Contato | Rotas navegáveis de 320 px ao desktop; destaques vêm do conteúdo | A fazer |
@@ -16,7 +16,7 @@ detalhamento técnico e o andamento.
 
 ## Pendências do Alexandre
 
-- Apontar os nameservers do `alexlbnt.dev` (Name.com) para a Cloudflare; a rota entra no
+- Conectar o repositório à Cloudflare. DNS do `alexlbnt.dev` já delegado; a rota entra no
   `wrangler.jsonc` quando a zona estiver ativa.
 - Link do vídeo da live do IRRF 2026 (Sprint 2).
 - Textos dos três casos, já anonimizados (Sprints 2 a 5).
