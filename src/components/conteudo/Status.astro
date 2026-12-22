@@ -1,0 +1,37 @@
+---
+/**
+ * Situação do projeto como anotação técnica. O marcador cheio (em produção, concluído) ou
+ * vazado (em desenvolvimento, pausado) diferencia sem depender só da cor.
+ */
+import { textoDoStatus, type Projeto } from '../../lib/repertorio';
+
+interface Props {
+  status: Projeto['data']['status'];
+}
+
+const { status } = Astro.props;
+const entregue = status === 'em-producao' || status === 'concluido';
+---
+
+<p class:list={['status', { entregue }]}>
+  <span aria-hidden="true">{entregue ? '●' : '○'}</span>
+  {textoDoStatus[status]}
+</p>
+
+<style>
+  .status {
+    display: flex;
+    align-items: center;
+    gap: var(--e-8);
+    margin: 0;
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .entregue {
+    color: var(--destaque);
+  }
+</style>

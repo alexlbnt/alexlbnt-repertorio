@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import Decisao from '../../components/conteudo/Decisao.astro';
 import Layout from '../../layouts/Caso.astro';
 import { listarCasos, slugDe } from '../../lib/repertorio';
 
@@ -16,4 +17,4 @@ const { caso, proximo } = Astro.props;
 const { Content } = await render(caso);
 ---
 
-<Layout caso={caso} proximo={proximo}><Content /></Layout>
+<Layout caso={caso} proximo={proximo}><Content components={{ Decisao }} /></Layout>

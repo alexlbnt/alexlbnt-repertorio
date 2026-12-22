@@ -19,8 +19,9 @@ detalhamento técnico e o andamento.
 
 - Segunda implantação: escrever as seções Desafio e Abordagem; depois, `rascunho: false`.
 - Foto para o Sobre, tratada em monocromático azul-marinho: enviar o arquivo.
-- Implantação no RPPS: virar caso depois da virada de 22/12/2026, sem datas exatas nem detalhes do
-  prédio. Nesse dia, "duas implantações" vira "três" no site e no CLAUDE.md.
+- Implantação no RPPS: virada concluída. O caso está em rascunho (`casos/implantacao-rpps.mdx`),
+  com `TODO(alex)` nas seções; sem datas exatas nem detalhes do prédio. O site não cita a
+  quantidade de implantações.
 
 ## Arquitetura
 
@@ -31,7 +32,7 @@ src/
 ├─ assets/brand/             # selo "A romano" em SVG (favicon, cabeçalho e carimbo)
 ├─ assets/fonts/             # fontes versionadas, usadas no site e no Open Graph
 ├─ config/paginas.ts         # título e descrição das páginas fixas
-├─ config/site.ts            # nome, frase-guia, menu, contatos, indexação
+├─ config/site.ts            # nome, descrição, menu, contatos, indexação
 ├─ demo/                     # demonstração da identidade; só em `npm run dev`
 ├─ lib/repertorio.ts         # filtra rascunhos, valida, ordena, monta URLs
 ├─ lib/schema.ts             # campos de casos, projetos e notas
@@ -42,7 +43,8 @@ src/
 ├─ styles/                   # tokens.css e global.css
 ├─ components/blueprint/     # Grade, LinhaDeCota, Transferidor, Prancha, Carimbo
 ├─ components/conteudo/      # Abertura, Lista, CardCaso, CardProjeto, FichaTecnica, LinhaDoTempo,
-│                           # Quadro, Rascunho, Pendencia, VitrineProjeto
+│                           # Quadro, Rascunho, Pendencia, VitrineProjeto, Frentes, Status,
+│                           # Fechamento, Decisao, Notas
 ├─ components/ilustracoes/   # desenhos de um projeto: EcossistemaEzio, RelogioEzio e o detalhe
 ├─ components/layout/        # Cabecalho, Rodape, Seo
 ├─ layouts/                  # Base, Leitura (ficha ao lado) e, sobre ela, Caso e Projeto
@@ -90,7 +92,7 @@ const projeto = base.extend({
   tipo: z.literal('projeto'),
   status: z.enum(['em-desenvolvimento', 'em-producao', 'pausado', 'concluido']),
   stack: z.array(z.string()).min(1),
-  vitrine: z.boolean().default(false), // Sprint 6: fixo no topo de Projetos
+  vitrine: z.boolean().default(false), // Sprint 6: faixa em destaque em Projetos (depois da lista desde 2026-12-22)
   cliente: z.string().optional(), // projeto em uso por cliente real: abre a lista, realçado
 });
 
@@ -125,7 +127,7 @@ e são importados pelo MDX.
 | `marinho-claro` | `#1B3A66` | Painéis sobre a capa | 11,4 com branco |
 | `neve` | `#C3D0E2` | Texto secundário no marinho | 9,3 |
 | `traco` | `#6F8FB8` | Linhas e cotas no marinho; nunca texto pequeno | 4,4 |
-| `meta` | `#8CC8F2` | Meta de carreira e foco no marinho | 8,1 |
+| `meta` | `#8CC8F2` | Próximo passo da trajetória e foco no marinho | 8,1 |
 | `papel` | `#F3F6FA` | Fundo de leitura | – |
 | `grafite` | `#343C3E` | Texto principal no papel | 10,4 |
 | `grafite-suave` | `#5A6669` | Texto secundário no papel | 5,5 |
@@ -154,17 +156,17 @@ aparece no menu em produção.
 
 | Rota | Conteúdo | Componentes |
 |---|---|---|
-| `/` | Apresentação, meta, frase-guia, linha do tempo, 3 destaques | `Prancha`, `LinhaDoTempo`, `Lista`, `CardCaso`, `CardProjeto` |
-| `/trabalho/` | Atuação e lista de casos | `Abertura`, `Lista`, `CardCaso` |
-| `/trabalho/[slug]/` | Caso completo | `FichaTecnica` e layout `Caso`, com o próximo caso |
-| `/projetos/` | Vitrine (Ezio) e 6 cards para o repositório ou a demo | `Abertura`, `VitrineProjeto`, `Lista`, `CardProjeto` |
+| `/` | Apresentação com foco em liderança, frentes de atuação, 3 destaques, linha do tempo | `Prancha`, `Frentes`, `Lista`, `CardCaso`, `CardProjeto`, `LinhaDoTempo` |
+| `/trabalho/` | 01 Liderança, 02 Especialidade técnica, 03 Estudos de caso e fechamento | `Abertura`, `Quadro`, `Frentes`, `Lista`, `CardCaso`, `Fechamento` |
+| `/trabalho/[slug]/` | Caso completo, com a decisão-chave destacada e fechamento | `FichaTecnica`, `Decisao`, `Fechamento` e layout `Caso`, com o próximo caso |
+| `/projetos/` | 6 cards (cliente real, em produção, em desenvolvimento), vitrine do Ezio e fechamento com GitHub e contato | `Abertura`, `Lista`, `CardProjeto`, `Status`, `VitrineProjeto` |
 | `/projetos/[slug]/` | Projeto com página: hoje, só o Ezio | `FichaTecnica` e layout `Projeto` |
-| `/sobre/` | Versão humana e lado B | `Abertura`, `Quadro`, `Pendencia` |
-| `/contato/` | LinkedIn, GitHub e e-mail, sem formulário | `Abertura`, `Quadro` |
+| `/sobre/` | Versão humana, formação com trilha em cota, lado B e fechamento | `Abertura`, `Quadro`, `LinhaDeCota`, `Notas`, `Fechamento` |
+| `/contato/` | E-mail e LinkedIn como ações principais, GitHub secundário, sem formulário; script mínimo para copiar o e-mail | `Abertura` |
 | `/404` | Caminho de volta | `Transferidor` |
 
 A linha do tempo mantém a ordem do CLAUDE.md e indica o estado de cada trecho: "atual",
-"até 2027", "em curso" e "meta".
+"até 2027", "em curso" e "próximo passo".
 
 O Início mostra só os destaques já publicados, na ordem do campo `destaque`. Com um só, o título
 fica no singular e sem "DET. A"; sem nenhum, a seção some. Rascunho nunca vira card vazio.

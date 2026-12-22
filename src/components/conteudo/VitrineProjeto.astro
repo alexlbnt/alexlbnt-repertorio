@@ -1,7 +1,11 @@
 ---
-/** Projeto fixado no topo de Projetos: faixa marinho, card ampliado e, no slot, uma ilustração. */
-import { temPagina, textoDoStatus, urlDoProjeto, type Projeto } from '../../lib/repertorio';
+/**
+ * Projeto em vitrine, depois da lista de Projetos: faixa marinho entre faixas de papel, card
+ * ampliado e, no slot, uma ilustração.
+ */
+import { temPagina, urlDoProjeto, type Projeto } from '../../lib/repertorio';
 import Rascunho from './Rascunho.astro';
+import Status from './Status.astro';
 
 interface Props {
   projeto: Projeto;
@@ -21,10 +25,10 @@ const temIlustracao = Astro.slots.has('default');
 <section class="marinho faixa vitrine" aria-labelledby="vitrine">
   <div class="conteudo grade">
     <div class="texto">
-      <p class="det">DET. A · Projeto em destaque</p>
+      <p class="det">DET. B · Projeto autoral em destaque</p>
       {rascunho && <Rascunho />}
       <h2 id="vitrine">{title}</h2>
-      <p class="status">{textoDoStatus[status]}</p>
+      <Status status={status} />
       <p>{description}</p>
       <p class="stack"><span class="oculto">Tecnologias: </span>{stack.join(', ')}</p>
       <ul role="list">
@@ -73,18 +77,17 @@ const temIlustracao = Astro.slots.has('default');
   }
 
   h2 {
-    margin-bottom: var(--e-4);
+    margin-bottom: var(--e-8);
     font-size: var(--t-56);
   }
 
-  .status,
   .stack {
     color: var(--texto-suave);
     font-size: var(--t-16);
   }
 
-  .status {
-    color: var(--destaque);
+  .texto > :global(.status) {
+    margin-bottom: var(--e-16);
   }
 
   ul {

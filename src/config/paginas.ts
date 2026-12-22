@@ -16,7 +16,7 @@ export const paginas = {
     titulo: `Trabalho | ${site.nome}`,
     pagina: 'Trabalho',
     descricao:
-      'Atuação e estudos de caso de Alexandre Lopes em folha de pagamento, prestação de contas e implantação de sistemas de gestão pública.',
+      'Liderança de implantações de sistemas de gestão pública e estudos de caso de Alexandre Lopes em folha de pagamento e prestação de contas.',
   },
   projetos: {
     caminho: '/projetos/',

@@ -12,19 +12,25 @@ Leia-o inteiro antes de qualquer tarefa e mantenha-o atualizado quando uma decis
 - Analista de Sistemas na **Centi** (sistema de gestão pública), especialista em Folha de
   Pagamento (módulo FP) e Prestação de Contas (PC). Faço a parametrização das fórmulas C#
   dos eventos da folha, atuo no suporte e lidero implantações.
-- Líder de Implantação (papel, não cargo) em duas implantações (2026): coordenação de equipe, reuniões com
-  secretários, contadores e prefeitos, acompanhamento dos departamentos e gestão da
-  migração de dados.
+- Líder de Implantação (papel, não cargo) em prefeituras:
+  coordenação de equipe, reuniões com secretários, contadores e prefeitos, acompanhamento dos
+  departamentos e gestão da migração de dados. **O site não cita a quantidade de implantações**:
+  diz que ele lidera implantações e usa os casos como exemplo (desde 2026-12-22).
+- Na equipe de analistas, assume a liderança em entregas e momentos críticos (prática, não cargo
+  formal). Coordenou cerca de 80 colegas no Meet Up 2026.
 - Apresentador de lives de treinamento (CentiCast), como a do IRRF 2026 (vídeo público).
 - Estudante de Ciência da Computação na PUC Goiás (formatura prevista em 2027).
-- **Meta de carreira: Gerente de Projetos.** Formação em projetos: Scrum, Kanban e PMI
+- **Próximo passo: Gestão de Projetos.** O site apresenta isso como continuação natural da
+  liderança que já exerce, nunca como "meta" ou desejo ("quero ser", "me preparo para").
+  Formação em projetos: Scrum, Kanban e PMI
   (Google PM → PSM I → CAPM → PMP).
 - Lado B: rock, Pink Floyd e MPB, motociclismo, cozinha italiana, RPG autoral
   (Honra & Egoísmo), Alexandre, o Grande, e os Templários.
 
 ## 2. Objetivo do site
 
-1. Mostrar em 30 segundos quem sou, o que entrego e para onde vou (Gerente de Projetos).
+1. Mostrar em 30 segundos quem sou, que já lidero e o que entrego; para onde vou (Gestão de
+   Projetos) vem como próximo passo.
 2. Publicar estudos de caso, projetos e textos com baixo esforço (publicar = escrever).
 3. Servir de destino para a divulgação no LinkedIn (boa prévia de link em cada página).
 4. Funcionar como hub dos meus outros projetos, sem reimplementá-los.
@@ -87,26 +93,30 @@ Estudos de caso seguem a estrutura:
   ícone, também no cabeçalho (com "alexlbnt" ao lado) e no carimbo do rodapé. Não repetir
   o selo no topo do Início (removido em 2026-12-20). O emblema "ALEXLBNT" (asas) foi
   descartado em 2026-12-20.
-- Frase-guia: **"Traduzir o técnico em valor para quem decide."**
+- Sem frase-guia: "Traduzir o técnico em valor para quem decide." foi removida do site em
+  2026-12-22.
 - Linha do tempo em forma de cota:
   Trabalho (Analista de Sistemas, Folha e implantações) → Estudos (Ciência da Computação,
-  PUC Goiás) → Formação em Projetos (Scrum, Kanban e PMI) → **Meta: Gerente de Projetos**
-  (destaque em azul-claro).
+  PUC Goiás) → Formação em Projetos (Scrum, Kanban e PMI) → **Próximo passo: Gestão de
+  Projetos** (destaque em azul-claro).
 - Os arquivos das marcas (SVG/PNG) serão adicionados por mim em `src/assets/brand/`.
   Até lá, use placeholders claramente marcados.
 - Abordagem aprovada: **capa em marinho e leitura em papel claro**. Tokens em `docs/PLANO.md`.
-- #343C3E só sobre fundo claro; azul-claro da meta só sobre marinho (contraste AA).
+- #343C3E só sobre fundo claro; azul-claro do destaque só sobre marinho (contraste AA).
 - Visual sóbrio e elegante, sem cara de template.
 
 ## 7. Escopo do MVP (fechado)
 
 | Página | Conteúdo |
 |---|---|
-| Início | Apresentação, meta, frase-guia, 3 destaques, linha do tempo em cota |
-| Trabalho | Estudos de caso (MVP: 2 implantações e a live CentiCast do IRRF 2026) |
-| Projetos | Projeto em vitrine no topo (o Ezio, com página própria) e cards dos demais, com link para o repositório ou a demo; projetos com cliente real (a Aurora) abrem a lista, com card realçado |
-| Sobre | Versão humana, com o lado B resumido |
-| Contato | LinkedIn, GitHub e e-mail (endereços em `src/config/site.ts`) |
+| Início | Apresentação com foco em liderança, frentes de atuação, 3 destaques, linha do tempo em cota |
+| Trabalho | Liderança, especialidade técnica e estudos de caso (implantações e a live CentiCast do IRRF 2026) |
+| Projetos | Lista de cards com link para o repositório ou a demo (cliente real primeiro, com card realçado; depois em produção; depois em desenvolvimento), o projeto em vitrine (o Ezio, com página própria) em faixa marinho **depois da lista** e uma faixa de fechamento em papel com o GitHub e o contato |
+| Sobre | Versão humana, formação com a trilha de certificações em cota, lado B em grade leve |
+| Contato | "Aberto a oportunidades em gestão de projetos e PMO"; e-mail (com botão de copiar) e LinkedIn como ações principais, GitHub como secundário (endereços em `src/config/site.ts`) |
+
+Trabalho, Sobre e as páginas de caso terminam numa faixa de fechamento (`Fechamento`) com o
+contato; Projetos também, com o GitHub. Num caso, a decisão-chave vai em `<Decisao>` no MDX.
 
 **Fora do MVP:** seção Criativo completa (Honra & Egoísmo, cardápio, música, moto; o cardápio
 entra só como card de projeto, desde 2026-12-20),
@@ -116,7 +126,8 @@ A arquitetura deve permitir adicioná-las sem refatoração.
 Projetos que entram como cards/casos (hub, sem reimplementar): UpOn, hg-painel,
 aurora-store-web (em produção na loja Aurora Sleepwear), sisifo, painel-de-implantacao (Marco),
 **Ezio** (ecossistema: Ezio-Brain e ezio-site) e La cucina brasiliana (o cardápio, ligado à
-"Cozinha" do Sobre). O Ezio é o projeto em vitrine: fixo no topo de Projetos, com página própria
+"Cozinha" do Sobre). O Ezio é o projeto em vitrine: em faixa marinho depois da lista de Projetos (desde 2026-12-22,
+para não emendar com o cabeçalho marinho), com página própria
 (Sprint 6). Não entra nos destaques do Início.
 Demos que podem ser divulgadas: Aurora, Sísifo, Ezio e La cucina brasiliana. Os demais apontam
 para o repositório.
@@ -134,7 +145,8 @@ Destaques do Início: 1) uma implantação, 2) painel-de-implantacao, 3) live do
 ## 9. Restrições de conteúdo (importante)
 
 - A Centi autorizou citar o nome dela e publicar os casos.
-- Estudos de caso da Centi sempre **anonimizados**: sem nomes de clientes ou municípios,
+- Estudos de caso da Centi sempre **anonimizados**: sem nomes de clientes ou municípios, sem porte
+  do cliente ("pequeno porte"),
   sem dados de servidores, sem telas internas, sem detalhes de contrato.
 - O repositório é público e `rascunho: true` não esconde o arquivo no GitHub. Texto ainda não
   anonimizado fica só em `rascunhos/` (ignorada pelo Git) e nunca é commitado.

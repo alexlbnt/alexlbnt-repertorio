@@ -1,0 +1,36 @@
+---
+/**
+ * Decisão-chave de um caso, destacada no meio do texto como anotação de planta. Usada no MDX
+ * como `<Decisao>...</Decisao>`; a página do caso a fornece, sem import no arquivo.
+ */
+---
+
+<aside aria-label="Decisão-chave">
+  <p class="det" aria-hidden="true">DET. · Decisão-chave</p>
+  <div class="texto"><slot /></div>
+</aside>
+
+<style>
+  aside {
+    max-width: var(--leitura);
+    margin: var(--e-32) 0;
+    padding: var(--e-16) 0 var(--e-16) var(--e-24);
+    border-left: var(--e-4) solid var(--destaque);
+  }
+
+  .det {
+    margin: 0 0 var(--e-8);
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+    letter-spacing: 0.04em;
+  }
+
+  .texto :global(p) {
+    margin: 0;
+    color: var(--titulo);
+    font-family: var(--fonte-titulo);
+    font-size: var(--t-22);
+    line-height: 1.4;
+  }
+</style>

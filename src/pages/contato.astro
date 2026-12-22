@@ -1,28 +1,172 @@
 ---
 import Abertura from '../components/conteudo/Abertura.astro';
-import Quadro from '../components/conteudo/Quadro.astro';
 import { paginas } from '../config/paginas';
 import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
 
 const { email, linkedin, github } = site.contatos;
 const semProtocolo = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
-
-const canais = [
-  { termo: 'LinkedIn', detalhe: semProtocolo(linkedin), href: linkedin },
-  { termo: 'E-mail', detalhe: email, href: `mailto:${email}` },
-  { termo: 'GitHub', detalhe: semProtocolo(github), href: github },
-];
 ---
 
 <Base {...paginas.contato}>
   <Abertura titulo="Contato">
-    <p>Fale comigo pelo LinkedIn ou por e-mail. O código dos meus projetos está no GitHub.</p>
+    <p>
+      Aberto a oportunidades em gestão de projetos e PMO. Também gosto de conversar sobre
+      implantação de sistemas e sobre os meus projetos.
+    </p>
   </Abertura>
 
   <div class="faixa">
     <div class="conteudo">
-      <Quadro itens={canais} />
+      <ul class="canais" role="list">
+        <li>
+          <p class="det" aria-hidden="true">DET. A · E-mail</p>
+          <h2>Por e-mail</h2>
+          <p class="endereco">{email}</p>
+          <p class="acoes">
+            <a class="principal" href={`mailto:${email}`}>Enviar e-mail</a>
+            <button type="button" class="copiar" data-copiar={email} hidden>Copiar e-mail</button>
+            <span class="aviso" role="status" aria-live="polite"></span>
+          </p>
+        </li>
+        <li>
+          <p class="det" aria-hidden="true">DET. B · LinkedIn</p>
+          <h2>No LinkedIn</h2>
+          <p class="endereco">{semProtocolo(linkedin)}</p>
+          <p class="acoes">
+            <a class="principal" href={linkedin}>Conversar no LinkedIn</a>
+          </p>
+        </li>
+      </ul>
+
+      <p class="codigo">
+        O código dos meus projetos está no GitHub:{' '}
+        <a href={github}>{semProtocolo(github)}</a>
+      </p>
     </div>
   </div>
 </Base>
+
+<script>
+  // Sem JavaScript, o botão fica escondido e o link de e-mail basta.
+  for (const botao of document.querySelectorAll<HTMLButtonElement>('[data-copiar]')) {
+    const aviso = botao.parentElement?.querySelector('.aviso');
+    botao.hidden = !navigator.clipboard;
+    botao.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(botao.dataset.copiar!);
+        if (aviso) aviso.textContent = 'E-mail copiado.';
+      } catch {
+        if (aviso) aviso.textContent = 'Não deu para copiar. Selecione o endereço acima.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .canais {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    border: var(--medio) solid var(--linha);
+    list-style: none;
+  }
+
+  .canais li {
+    padding: var(--e-24);
+  }
+
+  .canais li + li {
+    border-top: var(--fino) solid var(--linha);
+  }
+
+  .det {
+    margin-bottom: var(--e-8);
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+    letter-spacing: 0.04em;
+  }
+
+  h2 {
+    margin-bottom: var(--e-8);
+    font-size: var(--t-28);
+  }
+
+  .endereco {
+    color: var(--texto-suave);
+    overflow-wrap: anywhere;
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-8) var(--e-24);
+    margin: var(--e-24) 0 0;
+  }
+
+  .principal,
+  .copiar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--e-8) var(--e-24);
+    border: var(--medio) solid var(--acao);
+    font: inherit;
+  }
+
+  .principal {
+    text-decoration: none;
+  }
+
+  .principal:hover {
+    background: var(--marinho);
+    color: var(--branco);
+  }
+
+  .copiar {
+    border-color: var(--linha);
+    background: transparent;
+    color: var(--acao);
+    cursor: pointer;
+  }
+
+  .copiar:hover {
+    border-color: var(--acao);
+  }
+
+  .copiar[hidden] {
+    display: none;
+  }
+
+  .aviso {
+    color: var(--texto-suave);
+    font-size: var(--t-14);
+  }
+
+  .codigo {
+    margin: var(--e-32) 0 0;
+  }
+
+  .codigo a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 48rem) {
+    .canais {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .canais li {
+      padding: var(--e-32);
+    }
+
+    .canais li + li {
+      border-top: 0;
+      border-left: var(--fino) solid var(--linha);
+    }
+  }
+</style>

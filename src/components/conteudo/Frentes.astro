@@ -1,0 +1,105 @@
+---
+/**
+ * Blocos curtos lado a lado, cada um aberto por uma cota. Com `numerada` (padrão), a cota leva o
+ * número do bloco; sem ela, só o traço.
+ */
+interface Props {
+  itens: { titulo: string; detalhe: string }[];
+  numerada?: boolean;
+}
+
+const { itens, numerada = true } = Astro.props;
+---
+
+<ul role="list">
+  {
+    itens.map(({ titulo, detalhe }, i) => (
+      <li>
+        <p class="cota" aria-hidden="true">
+          {numerada && String(i + 1).padStart(2, '0')}
+        </p>
+        <h3>{titulo}</h3>
+        <p>{detalhe}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: var(--medio) solid var(--linha);
+    list-style: none;
+  }
+
+  li {
+    padding: var(--e-24);
+  }
+
+  li + li {
+    border-top: var(--fino) solid var(--linha);
+  }
+
+  .cota {
+    display: flex;
+    align-items: center;
+    gap: var(--e-8);
+    margin: 0 0 var(--e-16);
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+  }
+
+  /* Traço de cota depois do número, com um risco na ponta. */
+  .cota::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--linha);
+  }
+
+  h3 {
+    margin: 0 0 var(--e-8);
+    font-size: var(--t-22);
+  }
+
+  li > p:last-child {
+    margin: 0;
+    color: var(--texto-suave);
+  }
+
+  @media (min-width: 40rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    li + li {
+      border-top: 0;
+    }
+
+    li:nth-child(n + 3) {
+      border-top: var(--fino) solid var(--linha);
+    }
+
+    li:nth-child(even) {
+      border-left: var(--fino) solid var(--linha);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    li:nth-child(n + 3) {
+      border-top: 0;
+    }
+
+    li + li {
+      border-left: var(--fino) solid var(--linha);
+    }
+  }
+</style>

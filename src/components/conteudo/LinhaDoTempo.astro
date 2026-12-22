@@ -1,16 +1,19 @@
 ---
-/** Trajetória até a meta. O azul-claro da meta só aparece sobre marinho; no papel, ela fica em marinho. */
+/**
+ * Trajetória até o próximo passo. O azul-claro do destaque só aparece sobre marinho; no papel,
+ * ele fica em marinho.
+ */
 import LinhaDeCota, { type Trecho } from '../blueprint/LinhaDeCota.astro';
 
 const trechos: Trecho[] = [
   {
     medida: 'atual',
     titulo: 'Trabalho',
-    detalhe: 'Analista de Sistemas, Folha e implantações',
+    detalhe: 'Liderança de implantações, Folha e Prestação de Contas',
   },
   { medida: 'até 2027', titulo: 'Estudos', detalhe: 'Ciência da Computação, PUC Goiás' },
   { medida: 'em curso', titulo: 'Formação em Projetos', detalhe: 'Scrum, Kanban e PMI' },
-  { medida: 'meta', titulo: 'Gerente de Projetos', destaque: true },
+  { medida: 'próximo passo', titulo: 'Gestão de Projetos', destaque: true },
 ];
 ---
 

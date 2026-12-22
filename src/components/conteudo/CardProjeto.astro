@@ -1,6 +1,7 @@
 ---
-import { temPagina, textoDoStatus, urlDoProjeto, type Projeto } from '../../lib/repertorio';
+import { temPagina, urlDoProjeto, type Projeto } from '../../lib/repertorio';
 import Rascunho from './Rascunho.astro';
+import Status from './Status.astro';
 
 interface Props {
   projeto: Projeto;
@@ -25,11 +26,11 @@ const acoes = [
 ---
 
 <article class:list={{ cliente }}>
-  {cliente && <p class="det">DET. B · Em uso pela {cliente}</p>}
+  {cliente && <p class="det">DET. A · Em uso pela {cliente}</p>}
   <div>
     {rascunho && <Rascunho />}
     <Titulo class="nome">{title}</Titulo>
-    <p class="status">{textoDoStatus[status]}</p>
+    <Status status={status} />
   </div>
   <div>
     <p>{description}</p>
@@ -57,7 +58,7 @@ const acoes = [
   }
 
   .nome {
-    margin-bottom: var(--e-4);
+    margin-bottom: var(--e-8);
   }
 
   /* Projeto em uso por cliente real: traço grosso à esquerda e a anotação técnica no topo. */
@@ -84,14 +85,10 @@ const acoes = [
     margin: 0;
   }
 
-  .status,
-  .stack {
-    color: var(--texto-suave);
-    font-size: var(--t-16);
-  }
-
   .stack {
     margin-top: var(--e-8);
+    color: var(--texto-suave);
+    font-size: var(--t-16);
   }
 
   ul {

@@ -38,6 +38,7 @@ const { titulo, descricao, rascunho, ficha, navegacao, voltar, proximo } = Astro
     <a href={voltar.href}>{voltar.texto}</a>
     {proximo && <a href={proximo.href}>{proximo.texto}</a>}
   </nav>
+  <slot name="fechamento" />
 </Base>
 
 <style>

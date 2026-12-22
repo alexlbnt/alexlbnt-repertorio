@@ -1,4 +1,5 @@
 ---
+import Fechamento from '../components/conteudo/Fechamento.astro';
 import { urlDoCaso, type Caso } from '../lib/repertorio';
 import Leitura from './Leitura.astro';
 
@@ -34,4 +35,13 @@ const ficha = {
   proximo={proximo && { texto: `Próximo caso: ${proximo.data.title}`, href: urlDoCaso(proximo) }}
 >
   <slot />
+  <Fechamento
+    slot="fechamento"
+    titulo="Vamos conversar?"
+    texto="Se você conduz uma implantação ou um projeto parecido, ou quer saber mais sobre este caso, fale comigo."
+    acoes={[
+      { texto: 'Entrar em contato', href: '/contato/' },
+      { texto: 'Ver projetos', href: '/projetos/' },
+    ]}
+  />
 </Leitura>

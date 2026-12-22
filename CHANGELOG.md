@@ -5,11 +5,43 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), 
 
 ## [Não lançado]
 
+Reestruturação em torno da liderança: o site passa a mostrar quem já lidera, e a gestão de
+projetos vira o próximo passo, não uma meta.
+
 ### Adicionado
 
 - Campo `cliente` nos projetos: projeto em uso por cliente real abre a lista de Projetos, com
-  traço grosso à esquerda, título maior e a anotação "DET. B · Em uso pela …". A Aurora Store
+  traço grosso à esquerda, título maior e a anotação "DET. A · Em uso pela …". A Aurora Store
   (Aurora Sleepwear) é o primeiro.
+- Início: faixa "Frentes de atuação" (liderança de implantação, relação com quem decide,
+  fórmulas da folha e migração de dados).
+- Trabalho: seções numeradas (01 Liderança, 02 Especialidade técnica, 03 Estudos de caso), com a
+  liderança na equipe de analistas e no Meet Up 2026.
+- Faixa de fechamento (`Fechamento`) com o próximo passo do visitante em Trabalho, Projetos,
+  Sobre e nas páginas de caso.
+- Decisão-chave de um caso destacada com `<Decisao>` no MDX; a primeira implantação já usa.
+- Contato: "Aberto a oportunidades em gestão de projetos e PMO", e-mail e LinkedIn como ações
+  principais e botão para copiar o e-mail (script mínimo, sem React).
+- Situação dos projetos como etiqueta técnica (`Status`): marcador cheio para o que está no ar,
+  vazado para o que está em desenvolvimento.
+- Caso da implantação no regime próprio de previdência, em rascunho.
+
+### Alterado
+
+- Início: capa com um resumo de liderança e ordem capa → frentes → destaques → trajetória.
+- Linha do tempo termina em "próximo passo: Gestão de Projetos", no lugar de "meta".
+- Projetos: lista com cliente real primeiro, depois em produção e em desenvolvimento; o Ezio
+  desceu para depois da lista, para não emendar a faixa marinho com o cabeçalho.
+- Sobre: trilha de certificações em cota (Google PM → PSM I → CAPM → PMP) e lado B em grade
+  leve, sem disputar com a parte profissional.
+- Card de caso com o papel acima do título e o resultado em destaque.
+- Textos sem "meta", "quero ser", contagem de implantações ou porte do cliente; a primeira
+  implantação passou a se chamar "Implantação da Folha de Pagamento numa prefeitura".
+- Prévia de link do Início assinada "Analista de Sistemas · Centi".
+
+### Removido
+
+- A frase-guia "Traduzir o técnico em valor para quem decide.", da capa, do Sobre e da prévia.
 
 ## [1.1.0] - 2026-12-20
 

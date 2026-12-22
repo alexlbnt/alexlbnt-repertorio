@@ -58,6 +58,25 @@ export const temPagina = ({ body = '' }: Projeto) =>
 export const urlDoProjeto = (projeto: Projeto) => `/projetos/${slugDe(projeto)}/`;
 export const listarProjetosComPagina = async () => (await listarProjetos()).filter(temPagina);
 
+/** Peso de cada situação na lista de Projetos: o que já está no ar vem antes. */
+const pesoDoStatus: Record<Projeto['data']['status'], number> = {
+  'em-producao': 0,
+  concluido: 1,
+  'em-desenvolvimento': 2,
+  pausado: 3,
+};
+
+/**
+ * Ordem da lista de Projetos: cliente real primeiro, depois pela situação. Dentro de cada grupo,
+ * mantém a ordem recebida (por data), porque o `sort` é estável.
+ */
+export const ordenarProjetos = (projetos: Projeto[]) =>
+  [...projetos].sort(
+    (a, b) =>
+      Number(!!b.data.cliente) - Number(!!a.data.cliente) ||
+      pesoDoStatus[a.data.status] - pesoDoStatus[b.data.status],
+  );
+
 export const textoDoStatus: Record<Projeto['data']['status'], string> = {
   'em-desenvolvimento': 'Em desenvolvimento',
   'em-producao': 'Em produção',

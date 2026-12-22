@@ -2,6 +2,7 @@
 import Prancha from '../components/blueprint/Prancha.astro';
 import CardCaso from '../components/conteudo/CardCaso.astro';
 import CardProjeto from '../components/conteudo/CardProjeto.astro';
+import Frentes from '../components/conteudo/Frentes.astro';
 import LinhaDoTempo from '../components/conteudo/LinhaDoTempo.astro';
 import Lista from '../components/conteudo/Lista.astro';
 import { paginas } from '../config/paginas';
@@ -10,33 +11,57 @@ import Base from '../layouts/Base.astro';
 import { ehCaso, listarDestaques } from '../lib/repertorio';
 
 const destaques = await listarDestaques();
+
+const frentes = [
+  {
+    titulo: 'Liderança de implantação',
+    detalhe:
+      'Equipe, cronograma, ordem dos departamentos e a decisão de quando virar o sistema.',
+  },
+  {
+    titulo: 'Relação com quem decide',
+    detalhe: 'Reuniões com prefeitos, secretários e contadores, do levantamento à virada.',
+  },
+  {
+    titulo: 'Fórmulas da folha',
+    detalhe: 'Programo e parametrizo as fórmulas C# que calculam os eventos da folha de pagamento.',
+  },
+  {
+    titulo: 'Migração de dados',
+    detalhe: 'Folha migrada e conferida servidor a servidor antes de entrar em produção.',
+  },
+];
 ---
 
 <Base {...paginas.inicio} pessoa>
   <Prancha>
     <h1>{site.nome}</h1>
-    <p class="guia">{site.fraseGuia}</p>
-    <p>
-      Sou Analista de Sistemas na Centi, especialista em Folha de Pagamento e Prestação de Contas.
-      Em 2026, lidero duas implantações do sistema de gestão pública.
+    <p class="resumo">
+      Analista de Sistemas na Centi, especialista em Folha de Pagamento e Prestação de Contas.
+      Lidero implantações do sistema de gestão pública em prefeituras: coordeno a equipe, conduzo as
+      reuniões com prefeitos, secretários e contadores, coleto requisitos, identifico falhas e
+      respondo pela migração de dados até a virada.
     </p>
-    <p class="meta">Minha meta é ser Gerente de Projetos.</p>
     <p class="acoes">
-      <a class="principal" href="/trabalho/">Conhecer meu trabalho</a>
+      <a class="principal" href="/trabalho/">Ver estudos de caso</a>
       <a href="/contato/">Entrar em contato</a>
     </p>
   </Prancha>
 
-  <section class="marinho faixa trajetoria">
+  <section class="faixa frentes">
     <div class="conteudo">
-      <h2>Trajetória</h2>
-      <LinhaDoTempo />
+      <h2>Frentes de atuação</h2>
+      <p class="intro">
+        O que eu conduzo nas implantações que lidero. Na equipe de analistas, também assumo a
+        liderança em entregas e momentos críticos.
+      </p>
+      <Frentes itens={frentes} />
     </div>
   </section>
 
   {
     destaques.length > 0 && (
-      <section class="faixa">
+      <section class="faixa destaques">
         <div class="conteudo">
           <h2>{destaques.length > 1 ? 'Destaques' : 'Destaque'}</h2>
           <Lista>
@@ -62,18 +87,32 @@ const destaques = await listarDestaques();
       </section>
     )
   }
+
+  <section class="marinho faixa trajetoria">
+    <div class="conteudo">
+      <h2>Trajetória</h2>
+      <LinhaDoTempo />
+    </div>
+  </section>
 </Base>
 
 <style>
-  .guia {
-    font-family: var(--fonte-titulo);
-    font-size: var(--t-28);
-    line-height: 1.3;
-    text-wrap: balance;
+  .resumo {
+    max-width: 60ch;
+    font-size: var(--t-18);
   }
 
-  .meta {
-    color: var(--destaque);
+  .frentes h2 {
+    margin-bottom: var(--e-8);
+  }
+
+  .destaques {
+    border-top: var(--fino) solid var(--linha);
+  }
+
+  .intro {
+    margin-bottom: var(--e-32);
+    color: var(--texto-suave);
   }
 
   .acoes {
