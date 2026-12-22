@@ -56,25 +56,41 @@ describe('site gerado', () => {
     ]);
   });
 
-  it('abre Projetos com o Ezio na vitrine, ligado à página dele', () => {
+  it('lista os projetos com a Aurora à frente, depois os em produção e os em desenvolvimento', () => {
+    const html = ler('projetos/index.html').split('<main')[1]!;
+    const lista = html.slice(0, html.indexOf('id="vitrine"'));
+    const titulos = [...lista.matchAll(/<h2 class="nome"[^>]*>([^<]+)</g)].map(([, t]) => t);
+    expect(titulos).toEqual([
+      'Aurora Store',
+      'La cucina brasiliana',
+      'Sísifo',
+      'UpOn',
+      'Marco, painel de implantação',
+      'HG Painel',
+    ]);
+    expect(lista.indexOf('DET. A · Em uso pela Aurora Sleepwear')).toBeLessThan(
+      lista.indexOf('Aurora Store'),
+    );
+  });
+
+  it('mostra o Ezio na vitrine depois da lista e fecha a página com o convite ao GitHub', () => {
     const html = ler('projetos/index.html').split('<main')[1]!;
     const vitrine = html.indexOf('id="vitrine"');
-    expect(vitrine).toBeGreaterThan(-1);
-    expect(vitrine).toBeLessThan(html.indexOf('id="outros"'));
-    expect(html.slice(vitrine, html.indexOf('id="outros"'))).toContain('href="/projetos/ezio/"');
+    const fechamento = html.indexOf('id="fechamento"');
+    expect(vitrine).toBeGreaterThan(html.indexOf('HG Painel'));
+    expect(fechamento).toBeGreaterThan(vitrine);
+    expect(html.slice(vitrine, fechamento)).toContain('href="/projetos/ezio/"');
+    expect(html.slice(html.indexOf('HG Painel'), vitrine)).toContain(
+      'DET. B · Projeto autoral em destaque',
+    );
+    expect(html.slice(fechamento)).toContain(`href="${site.contatos.github}"`);
+    expect(html).not.toContain('Outros projetos');
 
     const ezio = ler('projetos/ezio/index.html');
     expect(ezio).toContain('href="https://github.com/alexlbnt/ezio-site"');
     for (const secao of ['Por que criei', 'Como funciona', 'A parte mais difícil', 'O que aprendi']) {
       expect(ezio).toContain(`>${secao}</h2>`);
     }
-  });
-
-  it('abre os outros projetos com a Aurora, realçada como projeto de cliente real', () => {
-    const html = ler('projetos/index.html').split('id="outros"')[1]!;
-    const primeiro = html.indexOf('<article');
-    expect(html.indexOf('DET. B · Em uso pela Aurora Sleepwear')).toBeGreaterThan(primeiro);
-    expect(html.indexOf('Aurora Store')).toBeLessThan(html.indexOf('<article', primeiro + 1));
   });
 
   it('só dá página aos projetos com texto no MDX', () => {
@@ -96,11 +112,38 @@ describe('site gerado', () => {
     }
   });
 
-  it('mostra a linha do tempo na ordem, terminando na meta', () => {
+  it('mostra a linha do tempo na ordem, terminando no próximo passo', () => {
     const titulos = [...ler('index.html').matchAll(/<p class="titulo"[^>]*>([^<]+)</g)].map(
       ([, titulo]) => titulo,
     );
-    expect(titulos).toEqual(['Trabalho', 'Estudos', 'Formação em Projetos', 'Gerente de Projetos']);
+    expect(titulos).toEqual(['Trabalho', 'Estudos', 'Formação em Projetos', 'Gestão de Projetos']);
+  });
+
+  it('apresenta a liderança já exercida, sem falar em meta nem em porte de cliente', () => {
+    expect(ler('index.html')).toContain('Frentes de atuação');
+    expect(ler('trabalho/index.html')).toContain('Liderança');
+    for (const pagina of paginas) {
+      const html = ler(pagina);
+      expect(html).not.toMatch(/minha meta|quero ser|me preparo para ser|pequeno porte/i);
+      expect(html).not.toContain('Gerente de Projetos');
+    }
+  });
+
+  it('fecha Trabalho, Sobre e os casos com o convite ao contato', () => {
+    for (const pagina of ['trabalho/index.html', 'sobre/index.html', 'trabalho/implantacao-1/index.html']) {
+      const html = ler(pagina);
+      expect(html.slice(html.indexOf('id="fechamento"'))).toContain('href="/contato/"');
+    }
+  });
+
+  it('destaca a decisão-chave no caso que a marca', () => {
+    expect(ler('trabalho/implantacao-1/index.html')).toMatch(
+      /aria-label="Decisão-chave"[\s\S]*segurar a virada/,
+    );
+  });
+
+  it('abre o Contato dizendo que está aberto a oportunidades', () => {
+    expect(ler('contato/index.html')).toContain('Aberto a oportunidades em gestão de projetos e PMO');
   });
 
   it('não mostra TODO(alex) ao visitante', () => {

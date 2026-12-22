@@ -1,49 +1,119 @@
 ---
 import Abertura from '../../components/conteudo/Abertura.astro';
 import CardCaso from '../../components/conteudo/CardCaso.astro';
+import Fechamento from '../../components/conteudo/Fechamento.astro';
+import Frentes from '../../components/conteudo/Frentes.astro';
 import Lista from '../../components/conteudo/Lista.astro';
+import Quadro from '../../components/conteudo/Quadro.astro';
 import { paginas } from '../../config/paginas';
 import Base from '../../layouts/Base.astro';
 import { listarCasos } from '../../lib/repertorio';
 
 const casos = await listarCasos();
+
+const lideranca = [
+  {
+    termo: 'Implantações',
+    detalhe:
+      'Lidero implantações do sistema em prefeituras, do levantamento à virada. Uma nova implantação está em andamento.',
+  },
+  {
+    termo: 'Equipe de analistas',
+    detalhe: 'Assumo a liderança da equipe de analistas em entregas e momentos críticos.',
+  },
+  {
+    termo: 'Meet Up 2026',
+    detalhe: 'Coordenei cerca de 80 colegas no encontro da empresa.',
+  },
+];
+
+const especialidade = [
+  {
+    titulo: 'Fórmulas C# da folha',
+    detalhe: 'Programo e parametrizo as fórmulas C# que calculam os eventos da folha de pagamento.',
+  },
+  {
+    titulo: 'Prestação de Contas',
+    detalhe: 'Especialista no módulo de Prestação de Contas do sistema de gestão pública.',
+  },
+  {
+    titulo: 'Suporte',
+    detalhe: 'Atendo os clientes da Folha de Pagamento e da Prestação de Contas.',
+  },
+  {
+    titulo: 'Treinamento',
+    detalhe: 'Apresento as lives CentiCast para os clientes, como a do novo IRRF em 2026.',
+  },
+];
 ---
 
 <Base {...paginas.trabalho}>
   <Abertura titulo="Trabalho">
     <p>
-      Sou Analista de Sistemas na Centi, que desenvolve um sistema de gestão pública, e
-      especialista em Folha de Pagamento e Prestação de Contas.
+      Lidero implantações de sistemas de gestão pública na Centi e sou especialista em Folha de
+      Pagamento e Prestação de Contas.
     </p>
   </Abertura>
 
-  <section class="faixa">
+  <div class="faixa">
     <div class="conteudo">
-      <h2>Atuação</h2>
-      <p>
-        Na folha, faço a parametrização das fórmulas C# dos eventos e atuo no suporte. Também
-        apresento lives de treinamento, as CentiCast.
-      </p>
-      <p>
-        Em 2026, sou líder em duas implantações: coordeno a equipe, conduzo reuniões com
-        secretários, contadores e prefeitos, acompanho os departamentos e faço a gestão da migração
-        de dados.
-      </p>
+      <section aria-labelledby="lideranca">
+        <h2 id="lideranca"><span class="num" aria-hidden="true">01</span>Liderança</h2>
+        <p>
+          Numa implantação, coordeno a equipe, conduzo as reuniões com prefeitos, secretários e
+          contadores, coleto requisitos, identifico falhas e respondo pela migração de dados até a
+          virada.
+        </p>
+        <Quadro itens={lideranca} />
+      </section>
 
-      <h2>Estudos de caso</h2>
-      {
-        casos.length > 0 ? (
-          <Lista>
-            {casos.map((caso) => (
-              <li>
-                <CardCaso caso={caso} />
-              </li>
-            ))}
-          </Lista>
-        ) : (
-          <p>Os estudos de caso ainda estão sendo escritos.</p>
-        )
-      }
+      <section aria-labelledby="especialidade">
+        <h2 id="especialidade">
+          <span class="num" aria-hidden="true">02</span>Especialidade técnica
+        </h2>
+        <Frentes itens={especialidade} numerada={false} />
+      </section>
+
+      <section aria-labelledby="casos">
+        <h2 id="casos"><span class="num" aria-hidden="true">03</span>Estudos de caso</h2>
+        {
+          casos.length > 0 ? (
+            <Lista>
+              {casos.map((caso) => (
+                <li>
+                  <CardCaso caso={caso} />
+                </li>
+              ))}
+            </Lista>
+          ) : (
+            <p>Os estudos de caso ainda estão sendo escritos.</p>
+          )
+        }
+      </section>
     </div>
-  </section>
+  </div>
+
+  <Fechamento
+    titulo="Vamos conversar?"
+    texto="Se você conduz uma implantação ou um projeto e quer trocar uma ideia, fale comigo. Também dá para ver o que desenvolvo fora da Centi."
+    acoes={[
+      { texto: 'Entrar em contato', href: '/contato/' },
+      { texto: 'Ver projetos', href: '/projetos/' },
+    ]}
+  />
 </Base>
+
+<style>
+  section + section {
+    margin-top: var(--e-64);
+  }
+
+  .num {
+    display: block;
+    margin-bottom: var(--e-4);
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+    letter-spacing: 0.04em;
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+/**
+ * Grade leve de notas curtas (título e texto), sem moldura: só um traço fino em cima de cada
+ * uma. Para conteúdo secundário, como o lado B, que não deve disputar com a parte profissional.
+ */
+interface Props {
+  itens: { titulo: string; detalhe: string; link?: { texto: string; href: string } }[];
+}
+
+const { itens } = Astro.props;
+---
+
+<ul role="list">
+  {
+    itens.map(({ titulo, detalhe, link }) => (
+      <li>
+        <h3>{titulo}</h3>
+        <p>
+          {detalhe}
+          {link && (
+            <>
+              {' '}
+              <a href={link.href}>{link.texto}</a>
+            </>
+          )}
+        </p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--e-32) var(--e-48);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-top: var(--e-16);
+    border-top: var(--fino) solid var(--linha);
+  }
+
+  h3 {
+    margin-bottom: var(--e-8);
+    font-size: var(--t-18);
+  }
+
+  p {
+    margin: 0;
+    color: var(--texto-suave);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 48rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

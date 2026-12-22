@@ -19,8 +19,8 @@ export const getStaticPaths = (async () => {
       inicio.caminho,
       {
         titulo: site.nome,
-        texto: site.fraseGuia,
-        assinatura: 'Meta: Gerente de Projetos',
+        texto: 'Lidero implantações de sistemas de gestão pública.',
+        assinatura: 'Analista de Sistemas · Centi',
         capa: true,
       },
     ],

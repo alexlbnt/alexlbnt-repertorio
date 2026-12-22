@@ -12,7 +12,7 @@ export interface Cartao {
   /** Linha inferior: à esquerda, quem assina; à direita, o domínio. */
   assinatura: string;
   dominio: string;
-  /** Cartão do Início: a frase-guia em destaque e a assinatura na cor da meta de carreira. */
+  /** Cartão do Início: o texto em destaque e a assinatura em azul-claro. */
   capa?: boolean;
 }
 

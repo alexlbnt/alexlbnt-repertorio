@@ -13,18 +13,13 @@ const { title, description, papel, periodo, resultado, rascunho } = caso.data;
 <article>
   <div>
     {rascunho && <Rascunho />}
+    <p class="papel-caso">{papel} · {periodo}</p>
     <h3><a href={urlDoCaso(caso)}>{title}</a></h3>
     <p>{description}</p>
   </div>
   <dl>
-    <div>
-      <dt>Papel</dt>
-      <dd>{papel}, {periodo}</dd>
-    </div>
-    <div>
-      <dt>Resultado</dt>
-      <dd>{resultado}</dd>
-    </div>
+    <dt>Resultado</dt>
+    <dd>{resultado}</dd>
   </dl>
 </article>
 
@@ -40,21 +35,39 @@ const { title, description, papel, periodo, resultado, rascunho } = caso.data;
     margin: 0;
   }
 
+  .papel-caso {
+    margin-bottom: var(--e-8);
+    color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
+    letter-spacing: 0.02em;
+  }
+
+  h3 {
+    margin-top: 0;
+  }
+
   dl {
     display: grid;
     align-content: start;
-    gap: var(--e-16);
+    gap: var(--e-8);
     margin: 0;
-    font-size: var(--t-16);
+    padding-left: var(--e-16);
+    border-left: var(--medio) solid var(--destaque);
     line-height: 1.5;
   }
 
   dt {
     color: var(--texto-suave);
+    font-family: var(--fonte-cota);
+    font-size: var(--t-14);
   }
 
   dd {
     margin: 0;
+    color: var(--titulo);
+    font-family: var(--fonte-titulo);
+    font-size: var(--t-18);
   }
 
   @media (min-width: 48rem) {

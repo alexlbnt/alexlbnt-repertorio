@@ -1,19 +1,18 @@
 ---
 import Abertura from '../../components/conteudo/Abertura.astro';
 import CardProjeto from '../../components/conteudo/CardProjeto.astro';
+import Fechamento from '../../components/conteudo/Fechamento.astro';
 import Lista from '../../components/conteudo/Lista.astro';
 import VitrineProjeto from '../../components/conteudo/VitrineProjeto.astro';
 import RelogioEzio from '../../components/ilustracoes/RelogioEzio.astro';
 import { paginas } from '../../config/paginas';
+import { site } from '../../config/site';
 import Base from '../../layouts/Base.astro';
-import { listarProjetos, slugDe } from '../../lib/repertorio';
+import { listarProjetos, ordenarProjetos, slugDe } from '../../lib/repertorio';
 
 const projetos = await listarProjetos();
 const vitrine = projetos.find(({ data }) => data.vitrine);
-// Projetos com cliente real abrem a lista; o resto segue a ordem por data.
-const demais = projetos
-  .filter((projeto) => projeto !== vitrine)
-  .sort((a, b) => Number(!!b.data.cliente) - Number(!!a.data.cliente));
+const lista = ordenarProjetos(projetos.filter((projeto) => projeto !== vitrine));
 
 /** Ilustração da vitrine, por projeto. Sem uma, a vitrine fica só com o texto. */
 const ilustracoes: Record<string, typeof RelogioEzio> = { ezio: RelogioEzio };
@@ -22,8 +21,26 @@ const Ilustracao = vitrine && ilustracoes[slugDe(vitrine)];
 
 <Base {...paginas.projetos}>
   <Abertura titulo="Projetos">
-    <p>Projetos que desenvolvo, com o código disponível no GitHub.</p>
+    <p>
+      Software que desenvolvo além do trabalho na Centi, do levantamento de requisitos à produção.
+      Um deles já está em uso por um cliente real.
+    </p>
   </Abertura>
+
+  <!-- Ritmo: marinho (abertura), papel (lista), marinho (vitrine), papel (fechamento). -->
+  <section class="faixa">
+    <div class="conteudo">
+      <Lista>
+        {
+          lista.map((projeto) => (
+            <li>
+              <CardProjeto projeto={projeto} />
+            </li>
+          ))
+        }
+      </Lista>
+    </div>
+  </section>
 
   {
     vitrine && (
@@ -31,18 +48,12 @@ const Ilustracao = vitrine && ilustracoes[slugDe(vitrine)];
     )
   }
 
-  <section class="faixa" aria-labelledby={vitrine ? 'outros' : undefined}>
-    <div class="conteudo">
-      {vitrine && <h2 id="outros">Outros projetos</h2>}
-      <Lista>
-        {
-          demais.map((projeto) => (
-            <li>
-              <CardProjeto projeto={projeto} titulo={vitrine ? 'h3' : 'h2'} />
-            </li>
-          ))
-        }
-      </Lista>
-    </div>
-  </section>
+  <Fechamento
+    titulo="Código aberto"
+    texto="O código destes projetos está no GitHub. Para conversar sobre algum deles, ou sobre uma oportunidade, fale comigo."
+    acoes={[
+      { texto: 'Ver o GitHub', href: site.contatos.github },
+      { texto: 'Entrar em contato', href: '/contato/' },
+    ]}
+  />
 </Base>

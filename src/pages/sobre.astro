@@ -1,43 +1,55 @@
 ---
+import LinhaDeCota, { type Trecho } from '../components/blueprint/LinhaDeCota.astro';
 import Abertura from '../components/conteudo/Abertura.astro';
+import Fechamento from '../components/conteudo/Fechamento.astro';
+import Notas from '../components/conteudo/Notas.astro';
 import Quadro from '../components/conteudo/Quadro.astro';
 import { paginas } from '../config/paginas';
 import Base from '../layouts/Base.astro';
 
-const formacao = [
+const graduacao = [
   {
     termo: 'Ciência da Computação, PUC Goiás',
     detalhe: 'Em curso, com formatura prevista para 2027',
   },
-  { termo: 'Certificado de Gestão de Projetos do Google', detalhe: 'Em curso' },
-  { termo: 'PSM I', detalhe: 'Planejada' },
-  { termo: 'CAPM', detalhe: 'Planejada' },
-  { termo: 'PMP', detalhe: 'Planejada' },
+];
+
+/** Trilha de certificações em gestão de projetos, na ordem em que vou tirá-las. */
+const trilha: Trecho[] = [
+  {
+    medida: 'em curso',
+    titulo: 'Google PM',
+    detalhe: 'Certificado de Gestão de Projetos do Google',
+    destaque: true,
+  },
+  { medida: 'planejada', titulo: 'PSM I', detalhe: 'Scrum.org' },
+  { medida: 'planejada', titulo: 'CAPM', detalhe: 'PMI' },
+  { medida: 'planejada', titulo: 'PMP', detalhe: 'PMI' },
 ];
 
 const ladoB = [
   {
-    termo: 'Música',
+    titulo: 'Música',
     detalhe:
       'Rock, Pink Floyd e MPB. Wish You Were Here, do Pink Floyd, é tão importante para mim que virou tatuagem no braço.',
   },
   {
-    termo: 'Estrada',
+    titulo: 'Estrada',
     detalhe:
       'Motociclismo. A Royal Enfield Shotgun 650 é a próxima da garagem e a desculpa perfeita para pegar a estrada sem destino.',
   },
   {
-    termo: 'Cozinha',
+    titulo: 'Cozinha',
     detalhe: 'Italiana. Meu macarrão com molho caseiro muda toda vez, mas sempre sai bom.',
     link: { texto: 'Ver meu cardápio', href: 'https://la-cucina-brasiliana.vercel.app' },
   },
   {
-    termo: 'RPG',
+    titulo: 'RPG',
     detalhe:
       'Honra & Egoísmo, de minha autoria. Nasceu da vontade de criar um mundo meu para jogar com os amigos, em que cada personagem escolhe entre o que deve aos outros e o que quer para si. Cresceu até ganhar wiki e um painel próprio para o mestre e os jogadores.',
   },
   {
-    termo: 'História',
+    titulo: 'História',
     detalhe:
       'Alexandre, o Grande, pela coragem de liderar à frente da tropa, sem mandar de longe. Os Templários pela disciplina, pela organização e por seguirem um código de honra.',
   },
@@ -47,8 +59,8 @@ const ladoB = [
 <Base {...paginas.sobre} pessoa>
   <Abertura titulo="Sobre">
     <p>
-      Sou Alexandre Lopes, ou alexlbnt. Trabalho com sistemas de gestão pública, estudo Ciência da
-      Computação e me preparo para ser Gerente de Projetos.
+      Sou Alexandre Lopes, ou alexlbnt. Trabalho com sistemas de gestão pública, lidero
+      implantações e estudo Ciência da Computação.
     </p>
   </Abertura>
 
@@ -63,35 +75,47 @@ const ladoB = [
           lidero implantações.
         </p>
         <p>
-          Quero ser Gerente de Projetos porque descobri que gosto mais de conduzir do que só de
-          executar. Gosto de levantar requisitos, alinhar quem decide com quem faz e levar o projeto
-          até o fim. Senti isso nas implantações que liderei e na coordenação de cerca de 80 colegas
-          no Meet Up 2026.
-        </p>
-        <p>
-          Ter o lado técnico e a gestão juntos é o meu diferencial: traduzo o técnico em valor para
-          quem decide.
+          O que me move é conduzir: levantar requisitos, alinhar quem decide com quem faz e levar o
+          projeto até o fim. Faço isso nas implantações que lidero e na equipe de analistas, e fiz na
+          coordenação de cerca de 80 colegas no Meet Up 2026. A gestão de projetos é o próximo passo
+          natural desse caminho, e ter o lado técnico e a gestão juntos é o meu diferencial.
         </p>
         <p><a href="/trabalho/">Ver minha atuação em detalhe</a></p>
       </section>
 
       <section>
         <h2>Formação</h2>
-        <Quadro itens={formacao} />
+        <Quadro itens={graduacao} />
+        <h3>Trilha em gestão de projetos</h3>
+        <LinhaDeCota trechos={trilha} />
       </section>
 
       <section>
         <h2>Lado B</h2>
         <p>O que ocupa o meu repertório fora do trabalho.</p>
-        <Quadro itens={ladoB} />
+        <Notas itens={ladoB} />
       </section>
     </div>
   </div>
+
+  <Fechamento
+    titulo="Vamos conversar?"
+    texto="Aberto a oportunidades em gestão de projetos e PMO. Veja como trabalho ou fale comigo."
+    acoes={[
+      { texto: 'Entrar em contato', href: '/contato/' },
+      { texto: 'Ver meu trabalho', href: '/trabalho/' },
+    ]}
+  />
 </Base>
 
 <style>
   section + section {
     margin-top: var(--e-64);
+  }
+
+  h3 {
+    margin-top: var(--e-48);
+    margin-bottom: var(--e-24);
   }
 
   section > p > a {

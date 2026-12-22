@@ -1,0 +1,65 @@
+---
+/**
+ * Faixa de papel que fecha a página com o próximo passo do visitante. A primeira ação é a
+ * principal (botão contornado); as demais são links.
+ */
+interface Props {
+  /** `id` do título, usado no `aria-labelledby` da seção. */
+  id?: string;
+  titulo: string;
+  texto: string;
+  acoes: { texto: string; href: string }[];
+}
+
+const { id = 'fechamento', titulo, texto, acoes } = Astro.props;
+const [principal, ...demais] = acoes;
+---
+
+<section class="faixa fechamento" aria-labelledby={id}>
+  <div class="conteudo">
+    <h2 id={id}>{titulo}</h2>
+    <p>{texto}</p>
+    <p class="acoes">
+      {principal && (
+        <a class="principal" href={principal.href}>
+          {principal.texto}
+        </a>
+      )}
+      {demais.map(({ texto, href }) => <a href={href}>{texto}</a>)}
+    </p>
+  </div>
+</section>
+
+<style>
+  .fechamento {
+    border-top: var(--fino) solid var(--linha);
+  }
+
+  h2 {
+    margin-bottom: var(--e-8);
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-8) var(--e-24);
+    margin: var(--e-24) 0 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .principal {
+    padding: var(--e-8) var(--e-24);
+    border: var(--medio) solid var(--acao);
+    text-decoration: none;
+  }
+
+  .principal:hover {
+    background: var(--marinho);
+    color: var(--branco);
+  }
+</style>
