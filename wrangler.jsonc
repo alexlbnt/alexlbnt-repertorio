@@ -7,5 +7,8 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "routes": [{ "pattern": "alexlbnt.dev", "custom_domain": true }]
+  "routes": [{ "pattern": "alexlbnt.dev", "custom_domain": true }],
+  // Exigido pelo `npx wrangler preview`, o comando de deploy dos PRs no Workers Builds.
+  // Vazio: o preview herda assets e compatibilidade do topo. Não afeta o `wrangler deploy`.
+  "previews": {}
 }
