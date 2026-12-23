@@ -39,6 +39,11 @@ projetos vira o próximo passo, não uma meta.
   implantação passou a se chamar "Implantação da Folha de Pagamento numa prefeitura".
 - Prévia de link do Início assinada "Analista de Sistemas · Centi".
 
+### Corrigido
+
+- Check "Workers Builds" dos pull requests: o `wrangler.jsonc` ganhou o bloco `previews`, exigido
+  pelo `npx wrangler preview`. O deploy de produção não muda.
+
 ### Removido
 
 - A frase-guia "Traduzir o técnico em valor para quem decide.", da capa, do Sobre e da prévia.

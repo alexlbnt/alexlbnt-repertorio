@@ -54,6 +54,17 @@ src/
 CSS próprio com variáveis, sem Tailwind. Seções futuras são páginas novas que filtram a mesma
 coleção.
 
+### Deploy (Workers Builds)
+
+| Branch | Build | Deploy | Resultado |
+|---|---|---|---|
+| `main` (produção) | `npm run build` | `npx wrangler deploy` | Publica em `alexlbnt.dev` |
+| Demais (pull requests) | `npm run build` | `npx wrangler preview` | Preview com URL própria; não toca a produção |
+
+O `wrangler preview` (beta aberto) exige o bloco `"previews": {}` no `wrangler.jsonc`; sem ele, o
+check "Workers Builds" falhava em todo PR (#8 a #11). O bloco fica vazio: o preview herda assets e
+compatibilidade do topo do arquivo. Corrigido em 2026-12-22.
+
 ## Schema (Sprint 2)
 
 O código vigente está em `src/lib/schema.ts`; a coleção, em `src/content.config.ts`.
