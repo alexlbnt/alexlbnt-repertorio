@@ -162,6 +162,8 @@ Destaques do Início: 1) uma implantação, 2) painel-de-implantacao, 3) live do
 - O projeto é gerenciado como vitrine de GP: roadmap em sprints curtas, issues e board
   Kanban no GitHub Projects, `CHANGELOG.md` atualizado a cada entrega.
 - Commits no padrão Conventional Commits.
+- Uma branch por entrega, integrada à `main` por PR com merge commit. O GitHub apaga a branch
+  remota após o merge (exclusão automática, desde 2026-12-22); a local sai com `git branch -d`.
 - Plano, roadmap e situação das sprints em `docs/PLANO.md`. Uma sessão por sprint.
 - Antes de concluir uma entrega: `npm run verify` (tipos, build e testes).
 
